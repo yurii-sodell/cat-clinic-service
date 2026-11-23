@@ -12,7 +12,7 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     private static HashSet<CatOwner> catOwners = new HashSet<>();
 
     @Override
-    public void saveOwner(CatOwner catOwner){
+    public void save(CatOwner catOwner){
         catOwners.remove(catOwner);
         catOwners.add(catOwner);
     }

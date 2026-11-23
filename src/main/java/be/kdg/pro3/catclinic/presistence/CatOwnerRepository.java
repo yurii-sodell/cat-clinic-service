@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CatOwnerRepository{
-    void saveOwner(CatOwner catOwner);
+    void save(CatOwner catOwner);
     void saveOwners(List<CatOwner> owners);
     List<CatOwner> getCatOwners();
     List<CatOwner> getCatOwnerByItsName(String name);
