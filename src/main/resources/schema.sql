@@ -1,6 +1,7 @@
-DROP TABLE IF EXISTS cats;
-DROP TABLE IF EXISTS cat_owners;
-
+DROP TABLE IF EXISTS cats CASCADE;
+DROP TABLE IF EXISTS cat_owners CASCADE;
+DROP TABLE IF EXISTS medications CASCADE;
+DROP TABLE IF EXISTS prescriptions CASCADE;
 
 CREATE TABLE cats
 (
@@ -52,4 +53,45 @@ CREATE TABLE cat_owners
         CONSTRAINT nn_cat_owners_smokes_at_home NOT NULL,
     preferred_communication_language VARCHAR(30)
         CONSTRAINT nn_cat_owners_language NOT NULL
+        CONSTRAINT ch_preffered_communication_language CHECK (
+            preferred_communication_language IN ('NL', 'FR', 'DE', 'EN', 'OTHER'))
+);
+
+
+CREATE TABLE medications
+(
+    product_id                            UUID
+        CONSTRAINT pk_medications PRIMARY KEY,
+    title                                 VARCHAR(100)
+        CONSTRAINT nn_medications_title NOT NULL
+        CONSTRAINT ch_medications_title CHECK (title <> ''),
+    price                                 DECIMAL(10, 2)
+        CONSTRAINT nn_medications_price NOT NULL
+        CONSTRAINT ch_medications_price CHECK (price >= 0),
+    weeks_after_birth_to_start_medication INT          DEFAULT 0
+        CONSTRAINT nn_medications_weeks NOT NULL
+        CONSTRAINT ch_medications_weeks CHECK (weeks_after_birth_to_start_medication >= 0),
+    market_release_date                   DATE
+        CONSTRAINT nn_medications_release_date NOT NULL,
+    medication_type                       VARCHAR(30)
+        CONSTRAINT nn_medications_type NOT NULL
+        CONSTRAINT ch_medication_type CHECK (
+            medication_type IN ('PILLS','OINTMENT','DROPS','SYRUP','POWDER','INJECTION')),
+    is_prescription_needed                BOOLEAN      DEFAULT FALSE
+        CONSTRAINT nn_medications_prescription NOT NULL,
+    can_be_gifted_on_cats_birthday        BOOLEAN      DEFAULT FALSE
+        CONSTRAINT nn_medications_giftable NOT NULL,
+    photo                                 VARCHAR(500) DEFAULT ''
+        CONSTRAINT nn_medications_photo NOT NULL
+);
+
+CREATE TABLE prescriptions
+(
+    cat_id        UUID
+        CONSTRAINT nn_cat_medications_cat_id NOT NULL
+        CONSTRAINT fk_cat_medications_cats REFERENCES cats (cat_id) ON DELETE CASCADE,
+    medication_id UUID
+        CONSTRAINT nn_cat_medications_medication_id NOT NULL
+        CONSTRAINT fk_cat_medications_medications REFERENCES medications (product_id) ON DELETE CASCADE,
+    CONSTRAINT pk_cat_medications PRIMARY KEY (cat_id, medication_id)
 );
