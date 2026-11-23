@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
-@Repository
 public class InMemoryCatRepository implements CatRepository{
     //unique by UUID's
     private static HashSet<Cat> cats = new HashSet<>();

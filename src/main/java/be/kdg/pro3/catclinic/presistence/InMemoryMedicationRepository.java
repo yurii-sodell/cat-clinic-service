@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.util.*;
 
-@Repository
 public class InMemoryMedicationRepository implements MedicationRepository{
     private static HashSet<Medication> medications = new HashSet<>();
 

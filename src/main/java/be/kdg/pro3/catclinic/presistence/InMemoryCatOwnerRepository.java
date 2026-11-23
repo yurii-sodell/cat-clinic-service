@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Predicate;
 
-@Repository
+
 public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     private static HashSet<CatOwner> catOwners = new HashSet<>();
 
