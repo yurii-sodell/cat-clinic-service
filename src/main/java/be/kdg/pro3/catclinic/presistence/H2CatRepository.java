@@ -37,7 +37,7 @@ public class H2CatRepository implements CatRepository{
 
     @Override
     public void saveCats(List<Cat> cats){
-
+        cats.forEach(this::save);
     }
 
     @Override

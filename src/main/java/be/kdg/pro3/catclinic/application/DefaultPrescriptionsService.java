@@ -4,7 +4,7 @@ import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
-import be.kdg.pro3.catclinic.application.dto.PrescriptionResponseEntity;
+import be.kdg.pro3.catclinic.application.dto.GroupedPrescriptionResponseEntity;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
@@ -24,11 +24,11 @@ public class DefaultPrescriptionsService implements PrescriptionService{
 
     //still not the best solution, could be better with subtable
     @Override
-    public PrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
+    public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
 
-        PrescriptionResponseEntity prescriptionEntity = new PrescriptionResponseEntity();
+        GroupedPrescriptionResponseEntity prescriptionEntity = new GroupedPrescriptionResponseEntity();
 
         cat.getMedicationsThatWasAssignedToCat().stream()
                 .map(medicationRepository::getMedicationIdById)

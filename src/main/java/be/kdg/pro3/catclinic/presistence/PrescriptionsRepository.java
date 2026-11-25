@@ -1,0 +1,9 @@
+package be.kdg.pro3.catclinic.presistence;
+
+import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.domain.Medication;
+import java.util.List;
+
+public interface PrescriptionsRepository{
+    List<Medication> getMedicationPrescriptedByCatId(CatId catId);
+}
