@@ -12,7 +12,7 @@ import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-@Service
+
 public class DefaultPrescriptionsService implements PrescriptionService{
     private MedicationRepository medicationRepository;
     private CatRepository catRepository;

@@ -4,6 +4,7 @@ import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
+import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -132,14 +133,16 @@ public class H2MedicationRepository implements MedicationRepository{
         Map<MedicationId, Medication> medicationsById = medications.stream()
                 .collect(Collectors.toMap(Medication::getProductId, Function.identity()));
 
-        client.sql("SELECT cat_id, medication_id FROM prescriptions WHERE medication_id IN (:medication_ids)")
+        client.sql("SELECT cat_id, medication_id, quantity FROM prescriptions WHERE medication_id IN (:medication_ids)")
                 .param("medication_ids", medicationsById.keySet().stream().map(MedicationId::uuid).toList())
-                .query((rs, rowNum) -> Map.entry(
-                        rs.getObject("medication_id", UUID.class),
-                        rs.getObject("cat_id", UUID.class)))
-                .list()
-                .forEach(pair -> medicationsById.get(new MedicationId(pair.getKey()))
-                        .prescribeTo(new CatId(pair.getValue())));
+                .query((RowCallbackHandler) rs -> {
+                    Medication medication = medicationsById.get(new MedicationId(rs.getObject("medication_id", UUID.class)));
+                    CatId catId = new CatId(rs.getObject("cat_id", UUID.class));
+                    int quantity = rs.getInt("quantity");
+                    for(int i = 0; i < quantity; i++){
+                        medication.prescribeTo(catId);
+                    }
+                });
 
         return medications;
     }

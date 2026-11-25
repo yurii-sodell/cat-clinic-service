@@ -90,8 +90,11 @@ CREATE TABLE prescriptions
     cat_id        UUID
         CONSTRAINT nn_cat_medications_cat_id NOT NULL
         CONSTRAINT fk_cat_medications_cats REFERENCES cats (cat_id) ON DELETE CASCADE,
+    quantity      INT DEFAULT 1
+        CONSTRAINT nn_cat_medications_quantity NOT NULL
+        CONSTRAINT ch_cat_medications_quantity CHECK (quantity > 0),
     medication_id UUID
         CONSTRAINT nn_cat_medications_medication_id NOT NULL
         CONSTRAINT fk_cat_medications_medications REFERENCES medications (product_id) ON DELETE CASCADE,
-    CONSTRAINT pk_cat_medications PRIMARY KEY (cat_id, medication_id)
+    CONSTRAINT pk_cat_medications_pr PRIMARY KEY (cat_id, medication_id)
 );

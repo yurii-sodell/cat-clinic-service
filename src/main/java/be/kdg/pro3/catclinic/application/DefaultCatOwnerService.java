@@ -61,7 +61,7 @@ public class DefaultCatOwnerService implements CatOwnerService{
                                  String ownerPersonsPhone, String photoOfOwnersIdCard,
                                  PreferredCommunicationLanguage preferredCommunicationLanguage,
                                  boolean smokesAtHome){
-        catOwnerRepository.saveOwner(
+        catOwnerRepository.save(
                 new CatOwner(
                         amountOfKids,
                         familyName,
