@@ -1,13 +1,15 @@
 package be.kdg.pro3.catclinic.presistence;
 
 import be.kdg.pro3.catclinic.domain.*;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Predicate;
 
-
+@Profile("list")
+@Repository
 public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     private static HashSet<CatOwner> catOwners = new HashSet<>();
 

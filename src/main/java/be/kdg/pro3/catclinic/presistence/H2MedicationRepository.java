@@ -4,6 +4,7 @@ import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
+import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+@Profile("h2")
 @Repository
 public class H2MedicationRepository implements MedicationRepository{
     private final JdbcClient client;

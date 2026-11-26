@@ -9,10 +9,13 @@ import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Profile("list")
+@Service
 public class DefaultPrescriptionsService implements PrescriptionService{
     private MedicationRepository medicationRepository;
     private CatRepository catRepository;

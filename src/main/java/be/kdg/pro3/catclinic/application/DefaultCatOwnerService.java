@@ -5,12 +5,14 @@ import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class DefaultCatOwnerService implements CatOwnerService{
     private final CatOwnerRepository catOwnerRepository;
@@ -27,9 +29,8 @@ public class DefaultCatOwnerService implements CatOwnerService{
     }
 
     @Override
-    public List<CatOwner> getCatOwnerByCatsName(String name) throws CatNotFoundException{
+    public List<CatOwner> getCatOwnerByCatsName(String name){
         List<Cat> foundCats = catRepository.getCatByName(name);
-        if(foundCats.isEmpty()) throw new CatNotFoundException();
         return foundCats.stream()
                 .map(Cat::getBelongingOwnerId)
                 .map(catOwnerRepository::getCatOwnerById)
@@ -37,7 +38,6 @@ public class DefaultCatOwnerService implements CatOwnerService{
                 .map(Optional::get)
                 .toList();
     }
-
 
 
     @Override
