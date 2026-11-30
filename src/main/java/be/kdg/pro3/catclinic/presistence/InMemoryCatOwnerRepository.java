@@ -60,4 +60,9 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
                 .findFirst();
     }
 
+    @Override
+    public void deleteOwner(CatOwnerId catOwnerId){
+
+    }
+
 }

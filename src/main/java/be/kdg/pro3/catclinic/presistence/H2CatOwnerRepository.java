@@ -33,8 +33,7 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
             rs.getString("photo_of_owners_id_card"),
             PreferredCommunicationLanguage.valueOf(rs.getString("preferred_communication_language")),
             rs.getObject("registration_date", LocalDate.class),
-            rs.getBoolean("smokes_at_home"),
-            new ArrayList<>()
+            rs.getBoolean("smokes_at_home")
     );
 
     public H2CatOwnerRepository(JdbcClient client){
@@ -106,6 +105,13 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
                 .param("owner_id", id.id())
                 .query(catOwnerRowMapper)
                 .list().stream().findFirst();
+    }
+
+    @Override
+    public void deleteOwner(CatOwnerId catOwnerId){
+        client.sql("DELETE FROM cat_owners WHERE owner_id = :owner_id")
+                .param("owner_id", catOwnerId.id())
+                .query(catOwnerRowMapper);
     }
 
 }

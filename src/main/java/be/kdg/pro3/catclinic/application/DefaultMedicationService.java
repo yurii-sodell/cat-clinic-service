@@ -5,7 +5,6 @@ import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -27,7 +26,7 @@ public class DefaultMedicationService implements MedicationService{
 
     @Override
     public Medication getMedicationById(MedicationId medicationId){
-        return medicationRepository.getMedicationIdById(medicationId)
+        return medicationRepository.getMedicationById(medicationId)
                 .orElseThrow(MedicationNotFoundException::new);
     }
 

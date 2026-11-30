@@ -79,4 +79,9 @@ public class InMemoryCatRepository implements CatRepository{
                 .toList();
     }
 
+    @Override
+    public void deleteCatWithAllPrescriptions(CatId catId){
+
+    }
+
 }

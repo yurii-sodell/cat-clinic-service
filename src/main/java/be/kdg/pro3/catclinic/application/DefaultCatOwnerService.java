@@ -72,8 +72,7 @@ public class DefaultCatOwnerService implements CatOwnerService{
                         photoOfOwnersIdCard,
                         preferredCommunicationLanguage,
                         LocalDate.now(),
-                        smokesAtHome,
-                        new ArrayList<>()
+                        smokesAtHome
                 ));
 
     }

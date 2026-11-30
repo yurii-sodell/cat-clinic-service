@@ -157,6 +157,13 @@ public class H2CatRepository implements CatRepository{
         return withPrescriptions(cats);
     }
 
+    @Override
+    public void deleteCatWithAllPrescriptions(CatId catId){
+        client.sql("DELETE FROM CATS WHERE CAT_ID = :cat_id")
+                .param("cat_id", catId.id())
+                .query(catRowMapper);
+    }
+
     private List<Cat> withPrescriptions(List<Cat> cats){
         if(cats.isEmpty()) return cats;
 

@@ -2,7 +2,6 @@ package be.kdg.pro3.catclinic.domain;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Objects;
 
 public class CatOwner{
@@ -16,12 +15,11 @@ public class CatOwner{
     private LocalDate registrationDate;
     private boolean smokesAtHome;
     private PreferredCommunicationLanguage preferredCommunicationLanguage;
-    private List<CatId> cats;
 
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,
                     CatOwnerId ownerId, String ownerPersonsPhone, String photoOfOwnersIdCard,
                                              PreferredCommunicationLanguage preferredCommunicationLanguage,
-                                             LocalDate registrationDate, boolean smokesAtHome, List<CatId> cats){
+                                             LocalDate registrationDate, boolean smokesAtHome){
 
         this.amountOfKids = amountOfKids;
         this.familyName = familyName;
@@ -33,7 +31,6 @@ public class CatOwner{
         this.preferredCommunicationLanguage = preferredCommunicationLanguage;
         this.registrationDate = registrationDate;
         this.smokesAtHome = smokesAtHome;
-        this.cats = cats;
     }
 
     public int getAmountOfKids(){

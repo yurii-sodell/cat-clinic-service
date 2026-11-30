@@ -54,7 +54,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public Optional<Medication> getMedicationIdById(MedicationId medicationId){
+    public Optional<Medication> getMedicationById(MedicationId medicationId){
         return medications.stream()
                 .filter(medication -> medication.getProductId().equals(medicationId))
                 .findAny();
@@ -67,5 +67,10 @@ public class InMemoryMedicationRepository implements MedicationRepository{
                                 !medication.isPrescriptionNeeded() ||
                         catAgeInWeeks > medication.getWeeksAfterBirthToStartMedication())
                 .toList();
+    }
+
+    @Override
+    public void deleteMedicationWithAllPrescription(MedicationId id){
+
     }
 }

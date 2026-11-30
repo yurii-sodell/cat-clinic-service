@@ -12,6 +12,7 @@ import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Profile("list")
@@ -31,13 +32,13 @@ public class DefaultPrescriptionsService implements PrescriptionService{
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
 
-        GroupedPrescriptionResponseEntity prescriptionEntity = new GroupedPrescriptionResponseEntity();
+        HashMap<Medication, Integer> prescr = new HashMap<>();
 
         cat.getMedicationsThatWasAssignedToCat().stream()
-                .map(medicationRepository::getMedicationIdById)
+                .map(medicationRepository::getMedicationById)
                 .map(optional -> optional.orElseThrow(MedicationNotFoundException::new))
-                .forEach(prescriptionEntity::add);
-        return prescriptionEntity;
+                .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
+        return  new GroupedPrescriptionResponseEntity(prescr);
     }
 
     @Override
@@ -45,15 +46,12 @@ public class DefaultPrescriptionsService implements PrescriptionService{
             throws CatNotFoundException, MedicationNotFoundException{
         //not a best solution, but we don't have subtable that would solve many to many, so it is what it is
 
-        Medication medication = medicationRepository.getMedicationIdById(medicationId)
+        Medication medication = medicationRepository.getMedicationById(medicationId)
                 .orElseThrow(MedicationNotFoundException::new);
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
 
-        medication.prescribeTo(cat.getCatId());
         cat.prescribe(medication.getProductId());
-
-        medicationRepository.save(medication);
         catRepository.save(cat);
     }
 

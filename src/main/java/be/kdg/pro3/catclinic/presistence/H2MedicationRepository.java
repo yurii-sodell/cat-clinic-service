@@ -1,11 +1,7 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.CatId;
-import be.kdg.pro3.catclinic.domain.Medication;
-import be.kdg.pro3.catclinic.domain.MedicationId;
-import be.kdg.pro3.catclinic.domain.MedicationType;
+import be.kdg.pro3.catclinic.domain.*;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -13,11 +9,8 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Profile("h2")
 @Repository
@@ -64,26 +57,22 @@ public class H2MedicationRepository implements MedicationRepository{
 
     @Override
     public List<Medication> getMedications(){
-        List<Medication> medications = client.sql("SELECT * FROM medications")
+        return client.sql("SELECT * FROM medications")
                 .query(medicationRowMapper)
                 .list();
-
-        return withAssignedCats(medications);
     }
 
     @Override
     public List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded){
-        List<Medication> medications = client.sql("SELECT * FROM medications WHERE is_prescription_needed = :is_prescription_needed")
+        return client.sql("SELECT * FROM medications WHERE is_prescription_needed = :is_prescription_needed")
                 .param("is_prescription_needed", isPrescriptionNeeded)
                 .query(medicationRowMapper)
                 .list();
-
-        return withAssignedCats(medications);
     }
 
     @Override
     public List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice){
-        List<Medication> medications = client.sql("""
+        return client.sql("""
                         SELECT * FROM medications
                         WHERE price BETWEEN :min_price AND :max_price
                         ORDER BY price
@@ -92,60 +81,43 @@ public class H2MedicationRepository implements MedicationRepository{
                 .param("max_price", maxPrice)
                 .query(medicationRowMapper)
                 .list();
-
-        return withAssignedCats(medications);
     }
 
     @Override
     public Optional<Medication> getMedicationIdByName(String name){
-        List<Medication> medications = client.sql("SELECT * FROM medications WHERE LOWER(title) = LOWER(:title) LIMIT 1")
+        return client.sql("SELECT * FROM medications WHERE LOWER(title) = LOWER(:title) LIMIT 1")
                 .param("title", name.trim())
                 .query(medicationRowMapper)
-                .list();
-
-        return withAssignedCats(medications).stream().findFirst();
+                .optional();
     }
 
     @Override
-    public Optional<Medication> getMedicationIdById(MedicationId medicationId){
-        List<Medication> medications = client.sql("SELECT * FROM medications WHERE product_id = :product_id")
+    public Optional<Medication> getMedicationById(MedicationId medicationId){
+        return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
                 .param("product_id", medicationId.uuid())
                 .query(medicationRowMapper)
-                .list();
-
-        return withAssignedCats(medications).stream().findFirst();
+                .optional();
     }
 
     @Override
     public List<Medication> getMedicationsByAgeAllowance(long weeks){
-        List<Medication> medications = client.sql("""
+        return client.sql("""
                         SELECT * FROM medications
                         WHERE weeks_after_birth_to_start_medication <= :weeks
                         """)
                 .param("weeks", weeks)
                 .query(medicationRowMapper)
                 .list();
-
-        return withAssignedCats(medications);
     }
 
-    private List<Medication> withAssignedCats(List<Medication> medications){
-        if(medications.isEmpty()) return medications;
+    @Override
+    public void deleteMedicationWithAllPrescription(MedicationId id){
+        client.sql("DELETE FROM cat_medications WHERE medication_id = :medication_id")
+                .param("medication_id", id.uuid())
+                .update();
 
-        Map<MedicationId, Medication> medicationsById = medications.stream()
-                .collect(Collectors.toMap(Medication::getProductId, Function.identity()));
-
-        client.sql("SELECT cat_id, medication_id, quantity FROM prescriptions WHERE medication_id IN (:medication_ids)")
-                .param("medication_ids", medicationsById.keySet().stream().map(MedicationId::uuid).toList())
-                .query((RowCallbackHandler) rs -> {
-                    Medication medication = medicationsById.get(new MedicationId(rs.getObject("medication_id", UUID.class)));
-                    CatId catId = new CatId(rs.getObject("cat_id", UUID.class));
-                    int quantity = rs.getInt("quantity");
-                    for(int i = 0; i < quantity; i++){
-                        medication.prescribeTo(catId);
-                    }
-                });
-
-        return medications;
+        client.sql("DELETE FROM medications WHERE product_id = :product_id")
+                .param("product_id", id.uuid())
+                .update();
     }
 }
