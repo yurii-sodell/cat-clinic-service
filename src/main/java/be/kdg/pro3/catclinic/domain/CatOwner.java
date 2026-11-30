@@ -80,10 +80,6 @@ public class CatOwner{
         return smokesAtHome;
     }
 
-    public List<CatId> getCats(){
-        return cats;
-    }
-
     @Override
     public String toString(){
         DateTimeFormatter registrationFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy");

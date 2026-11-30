@@ -88,10 +88,10 @@ public class DataFactory{
                 8.9, 11, true, "shadow.jpg", ownerId4);
 
 
-        catOwner1.getCats().addAll(List.of(cat1.getCatId(), cat2.getCatId(), cat3.getCatId()));
-        catOwner2.getCats().addAll(List.of(cat4.getCatId(), cat5.getCatId()));
-        catOwner3.getCats().addAll(List.of(cat6.getCatId(), cat7.getCatId(), cat11.getCatId()));
-        catOwner4.getCats().addAll(List.of(cat8.getCatId(), cat9.getCatId(), cat10.getCatId()));
+//        catOwner1.getCats().addAll(List.of(cat1.getCatId(), cat2.getCatId(), cat3.getCatId()));
+//        catOwner2.getCats().addAll(List.of(cat4.getCatId(), cat5.getCatId()));
+//        catOwner3.getCats().addAll(List.of(cat6.getCatId(), cat7.getCatId(), cat11.getCatId()));
+//        catOwner4.getCats().addAll(List.of(cat8.getCatId(), cat9.getCatId(), cat10.getCatId()));
 
         catOwnerRepository.saveOwners(List.of(catOwner1, catOwner2, catOwner3, catOwner4));
 

@@ -66,16 +66,14 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
 
     @Override
     public List<CatOwner> getCatOwners(){
-        List<CatOwner> owners = client.sql("SELECT * FROM cat_owners")
+        return client.sql("SELECT * FROM cat_owners")
                 .query(catOwnerRowMapper)
                 .list();
-
-        return withCats(owners);
     }
 
     @Override
     public List<CatOwner> getCatOwnerByItsName(String name){
-        List<CatOwner> owners = client.sql("""
+        return client.sql("""
                         SELECT * FROM cat_owners
                         WHERE LOWER(name) LIKE :name
                            OR LOWER(family_name) LIKE :name
@@ -84,71 +82,30 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
                 .param("name", "%" + name.trim().toLowerCase() + "%")
                 .query(catOwnerRowMapper)
                 .list();
-
-        return withCats(owners);
     }
 
     @Override
     public List<CatOwner> getCatOwnerByItsLanguage(PreferredCommunicationLanguage language){
-        List<CatOwner> owners = client.sql("SELECT * FROM cat_owners WHERE preferred_communication_language = :language")
+       return client.sql("SELECT * FROM cat_owners WHERE preferred_communication_language = :language")
                 .param("language", language.name())
                 .query(catOwnerRowMapper)
                 .list();
-
-        return withCats(owners);
     }
 
     @Override
     public List<CatOwner> getOwnersByRegistrationDate(LocalDate registrationDate){
-        List<CatOwner> owners = client.sql("SELECT * FROM cat_owners WHERE registration_date = :registration_date")
+        return client.sql("SELECT * FROM cat_owners WHERE registration_date = :registration_date")
                 .param("registration_date", registrationDate)
                 .query(catOwnerRowMapper)
                 .list();
-
-        return withCats(owners);
-    }
-
-    @Override
-    public List<CatOwner> getCatOwnerByCatsId(CatId id){
-        List<CatOwner> owners = client.sql("""
-                        SELECT o.*
-                        FROM cat_owners o
-                        JOIN cats c ON c.belonging_owner_id = o.owner_id
-                        WHERE c.cat_id = :cat_id
-                        """)
-                .param("cat_id", id.id())
-                .query(catOwnerRowMapper)
-                .list();
-
-        return withCats(owners);
     }
 
     @Override
     public Optional<CatOwner> getCatOwnerById(CatOwnerId id){
-        List<CatOwner> owners = client.sql("SELECT * FROM cat_owners WHERE owner_id = :owner_id")
+        return client.sql("SELECT * FROM cat_owners WHERE owner_id = :owner_id")
                 .param("owner_id", id.id())
                 .query(catOwnerRowMapper)
-                .list();
-
-        return withCats(owners).stream().findFirst();
+                .list().stream().findFirst();
     }
 
-    private List<CatOwner> withCats(List<CatOwner> owners){
-        if(owners.isEmpty()) return owners;
-
-        Map<CatOwnerId, CatOwner> ownersById = owners.stream()
-                .collect(Collectors.toMap(CatOwner::getOwnerId, Function.identity()));
-
-        client.sql("SELECT cat_id, belonging_owner_id FROM cats WHERE belonging_owner_id IN (:owner_ids)")
-                .param("owner_ids", ownersById.keySet().stream().map(CatOwnerId::id).toList())
-                .query((rs, rowNum) -> Map.entry(
-                        rs.getObject("belonging_owner_id", UUID.class),
-                        rs.getObject("cat_id", UUID.class)))
-                .list()
-                .forEach(pair -> ownersById.get(new CatOwnerId(pair.getKey()))
-                        .getCats()
-                        .add(new CatId(pair.getValue())));
-
-        return owners;
-    }
 }

@@ -30,17 +30,6 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     }
 
     @Override
-    public List<CatOwner> getCatOwnerByCatsId(CatId id){
-        Predicate<CatOwner> hasCat = owner -> owner.getCats().stream()
-                .anyMatch(catId -> catId.equals(id));
-
-        return catOwners.stream()
-                .filter(hasCat)
-                .sorted(Comparator.comparing(CatOwner::getName, String.CASE_INSENSITIVE_ORDER))
-                .toList();
-    }
-
-    @Override
     public List<CatOwner> getCatOwnerByItsName(String name){
         return catOwners.stream()
                 .filter(owner -> owner.getFamilyName().toLowerCase().contains(name.toLowerCase()))

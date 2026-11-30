@@ -116,9 +116,8 @@ public class Presenter implements CommandLineRunner{
                 case "1" -> showAllOwners();
                 case "2" -> filterOwnersByFamilyName();
                 case "3" -> filterOwnersByLanguage();
-                case "4" -> filterOwnersByCatName();
-                case "5" -> filterOwnersByRegistrationDate();
-                case "6" -> keepRunning = false;
+                case "4" -> filterOwnersByRegistrationDate();
+                case "5" -> keepRunning = false;
                 default -> view.showUnknownChoiceMessage();
             }
         }
@@ -160,25 +159,6 @@ public class Presenter implements CommandLineRunner{
             return;
         }
         owners.forEach(view::show);
-    }
-
-    private void filterOwnersByCatName() {
-        view.show("Enter the cat's name: ");
-        String catName =view.inputString();
-        List<CatOwner> filtered = catOwnerService.getCatOwnerByCatsName(catName);
-        if (filtered.isEmpty()){
-            view.showNoResultsMessage();
-            return;
-        }
-
-        catOwnerService.getCatOwnerByCatsName(catName).forEach(
-                owner -> {
-                    view.show(owner);
-                    view.show("Cat list:\n");
-                    owner.getCats().stream().map(catService::getCatById
-                    ).forEach(cat -> view.show(cat.getName() + " | " + cat.getGender()));
-                }
-        );
     }
 
     private void filterOwnersByRegistrationDate(){
