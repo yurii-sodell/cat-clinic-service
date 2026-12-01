@@ -17,6 +17,5 @@ public interface CatOwnerRepository{
     List<CatOwner> getCatOwnerByItsLanguage(PreferredCommunicationLanguage language);
     List<CatOwner> getOwnersByRegistrationDate(LocalDate registrationDate);
     Optional<CatOwner> getCatOwnerById(CatOwnerId id);
-
     void deleteOwner(CatOwnerId catOwnerId);
 }

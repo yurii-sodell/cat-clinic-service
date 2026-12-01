@@ -81,7 +81,7 @@ public class InMemoryCatRepository implements CatRepository{
 
     @Override
     public void deleteCatWithAllPrescriptions(CatId catId){
-
+        getCatById(catId).ifPresent(cats::remove);
     }
 
 }

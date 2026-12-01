@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.function.Predicate;
 
 @Profile("list")
 @Repository
@@ -62,7 +61,7 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
 
     @Override
     public void deleteOwner(CatOwnerId catOwnerId){
-
+        getCatOwnerById(catOwnerId).ifPresent(catOwners::remove);
     }
 
 }

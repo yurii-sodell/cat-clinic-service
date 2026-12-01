@@ -16,5 +16,5 @@ public interface MedicationRepository{
     Optional<Medication> getMedicationIdByName(String name);
     Optional<Medication> getMedicationById(MedicationId medicationId);
     List<Medication> getMedicationsByAgeAllowance(long weeks);
-    void deleteMedicationWithAllPrescription(MedicationId id);
+    void deleteMedicationById(MedicationId id);
 }

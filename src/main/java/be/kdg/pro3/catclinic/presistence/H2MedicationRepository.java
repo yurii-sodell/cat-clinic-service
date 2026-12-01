@@ -111,7 +111,7 @@ public class H2MedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public void deleteMedicationWithAllPrescription(MedicationId id){
+    public void deleteMedicationById(MedicationId id){
         client.sql("DELETE FROM cat_medications WHERE medication_id = :medication_id")
                 .param("medication_id", id.uuid())
                 .update();

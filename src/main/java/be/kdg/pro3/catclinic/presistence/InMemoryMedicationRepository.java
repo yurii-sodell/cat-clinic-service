@@ -70,7 +70,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public void deleteMedicationWithAllPrescription(MedicationId id){
-
+    public void deleteMedicationById(MedicationId id){
+        getMedicationById(id).ifPresent(medications::remove);
     }
 }

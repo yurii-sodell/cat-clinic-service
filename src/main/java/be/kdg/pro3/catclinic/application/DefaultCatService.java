@@ -71,4 +71,9 @@ public class DefaultCatService implements CatService{
         catRepository.save(theCat);
     }
 
+    @Override
+    public void deleteCatById(CatId catId){
+        catRepository.deleteCatWithAllPrescriptions(catId);
+    }
+
 }

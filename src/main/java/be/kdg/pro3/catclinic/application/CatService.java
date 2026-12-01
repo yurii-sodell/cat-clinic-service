@@ -15,4 +15,5 @@ public interface CatService{
     Cat getCatById(CatId id);
     void updateCat(CatId id, CatEditForm catEditForm);
     List<Cat> getCatsForOwner(CatOwnerId catOwnerId);
+    void deleteCatById(CatId catId);
 }

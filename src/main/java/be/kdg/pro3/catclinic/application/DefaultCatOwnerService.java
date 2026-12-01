@@ -83,4 +83,9 @@ public class DefaultCatOwnerService implements CatOwnerService{
         if(found.isPresent()) return found.get();
         throw new OwnerNotFoundException();
     }
+
+    @Override
+    public void deleteCatOwnerById(CatOwnerId catOwnerId){
+        catOwnerRepository.deleteOwner(catOwnerId);
+    }
 }
