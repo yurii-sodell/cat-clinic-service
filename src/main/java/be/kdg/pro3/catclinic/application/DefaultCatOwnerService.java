@@ -5,12 +5,14 @@ import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class DefaultCatOwnerService implements CatOwnerService{
     private final CatOwnerRepository catOwnerRepository;
@@ -27,9 +29,8 @@ public class DefaultCatOwnerService implements CatOwnerService{
     }
 
     @Override
-    public List<CatOwner> getCatOwnerByCatsName(String name) throws CatNotFoundException{
+    public List<CatOwner> getCatOwnerByCatsName(String name){
         List<Cat> foundCats = catRepository.getCatByName(name);
-        if(foundCats.isEmpty()) throw new CatNotFoundException();
         return foundCats.stream()
                 .map(Cat::getBelongingOwnerId)
                 .map(catOwnerRepository::getCatOwnerById)
@@ -37,7 +38,6 @@ public class DefaultCatOwnerService implements CatOwnerService{
                 .map(Optional::get)
                 .toList();
     }
-
 
 
     @Override
@@ -61,7 +61,7 @@ public class DefaultCatOwnerService implements CatOwnerService{
                                  String ownerPersonsPhone, String photoOfOwnersIdCard,
                                  PreferredCommunicationLanguage preferredCommunicationLanguage,
                                  boolean smokesAtHome){
-        catOwnerRepository.saveOwner(
+        catOwnerRepository.save(
                 new CatOwner(
                         amountOfKids,
                         familyName,
@@ -72,8 +72,7 @@ public class DefaultCatOwnerService implements CatOwnerService{
                         photoOfOwnersIdCard,
                         preferredCommunicationLanguage,
                         LocalDate.now(),
-                        smokesAtHome,
-                        new ArrayList<>()
+                        smokesAtHome
                 ));
 
     }
@@ -83,5 +82,10 @@ public class DefaultCatOwnerService implements CatOwnerService{
         Optional<CatOwner> found = catOwnerRepository.getCatOwnerById(id);
         if(found.isPresent()) return found.get();
         throw new OwnerNotFoundException();
+    }
+
+    @Override
+    public void deleteCatOwnerById(CatOwnerId catOwnerId){
+        catOwnerRepository.deleteOwner(catOwnerId);
     }
 }

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.service.annotation.DeleteExchange;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
@@ -22,6 +23,10 @@ import java.util.List;
 @Slf4j
 public class CatController{
     private CatService catService;
+
+    {
+
+    }
 
     public CatController(CatService catService){
         this.catService = catService;
@@ -41,7 +46,7 @@ public class CatController{
 
     @GetMapping
     public String getCats(
-            @Valid  @ModelAttribute("catSearchRequest") CatSearchRequest request,
+            @Valid @ModelAttribute("catSearchRequest") CatSearchRequest request,
             BindingResult bindingResult,
             Model model
     ){
@@ -101,11 +106,11 @@ public class CatController{
                           @Valid @ModelAttribute("catEditForm") CatEditForm catEditForm,
                           BindingResult bindingResult,
                           Model model,
-                          RedirectAttributes redirectAttributes) {
+                          RedirectAttributes redirectAttributes){
         log.info("The edit form was posted for id: " + catId.toString());
         model.addAttribute("catBeingEdited", catId);
 
-        if (bindingResult.hasErrors()) {
+        if(bindingResult.hasErrors()){
             log.error("Cat editing form was corrupted");
             return "cat-editing-page";
         }
@@ -120,4 +125,11 @@ public class CatController{
             return "redirect:/error";
         }
     }
+
+    @DeleteMapping("/{catId}")
+    public String deleteCat(@PathVariable("catId") CatId catId){
+        catService.deleteCatById(catId);
+        return "redirect:/cats";
+    }
+
 }

@@ -17,8 +17,6 @@ public class Medication{
     @Getter private boolean isPrescriptionNeeded;
     @Getter private boolean canBeGiftedOnCatsBirthday;
     @Getter private String photo;
-    private List<CatId> catsThatMedicationWasAssignedTo;
-
     public Medication(String title, BigDecimal price, MedicationId productId,
                       int weeksAfterBirthToStartMedication, LocalDate marketReleaseDate,
                       MedicationType medicationType, boolean isPrescriptionNeeded,
@@ -32,15 +30,6 @@ public class Medication{
         this.isPrescriptionNeeded = isPrescriptionNeeded;
         this.canBeGiftedOnCatsBirthday = canBeGiftedOnCatsBirthday;
         this.photo = photo;
-        this.catsThatMedicationWasAssignedTo = new ArrayList<>();
-    }
-
-    public void prescribeTo(CatId catId){
-        catsThatMedicationWasAssignedTo.add(catId);
-    }
-
-    public List<CatId> getCatsThatMedicationWasAssignedTo(){
-        return Collections.unmodifiableList(catsThatMedicationWasAssignedTo);
     }
 
     @Override

@@ -29,6 +29,7 @@
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{owners.tablename}">Name</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{owners.tablefamilyname}">Family Name</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4 text-end" th:text="#{owners.tablecats}">Page</th>
+                <th class="bg-indigo text-neutral fs-5 py-3 px-4 text-start" th:text="#{owners.delete}">Remove</th>
             </tr>
             </thead>
             <tbody>
@@ -38,6 +39,14 @@
                 <td class="py-3 px-4 text-end">
                     <a th:href="@{/owners/{ownerId}(ownerId=${owner.ownerId.id})}" th:text="#{owners.enter}"
                        class="btn btn-sm bg-soft-yellow text-indigo-dark fw-bold px-3 rounded-pill">View</a>
+                </td>
+                <td>
+                    <form th:action="@{/owners/{ownerId}(ownerId=${owner.ownerId.id})}" th:method="delete"
+                          class="m-0">
+                        <button type="submit" th:text="#{owners.delete}"
+                                class="btn btn-sm btn-outline-danger fw-bold px-3 rounded-pill">Delete
+                        </button>
+                    </form>
                 </td>
             </tr>
             </tbody>

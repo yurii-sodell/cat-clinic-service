@@ -17,5 +17,5 @@ public interface MedicationService{
                                int weeksAfterBirthToStartMedication, LocalDate marketReleaseDate,
                                MedicationType medicationType, boolean isPrescriptionNeeded,
                                boolean canBeGiftedOnCatsBirthday, String photo);
-
+    void deleteMedication(MedicationId medicationId);
 }

@@ -82,7 +82,7 @@
                     <form th:action="@{/prescriptions/{catId}(catId=${currentCat})}"
                           th:object="${prescriptionRequest}"
                           method="post">
-                        <input type="hidden" name="medicationId" th:value="${med.productId.uuid}">
+                        <input type="hidden" name="medicationId" th:value="${med.productId.id}">
                         <button type="submit" class="btn text-deep-green">Prescribe</button>
                     </form>
                 </td>

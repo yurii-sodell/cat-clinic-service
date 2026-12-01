@@ -2,11 +2,14 @@ package be.kdg.pro3.catclinic.presistence;
 
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.*;
 
+
+@Profile("list")
 @Repository
 public class InMemoryMedicationRepository implements MedicationRepository{
     private static HashSet<Medication> medications = new HashSet<>();
@@ -51,7 +54,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public Optional<Medication> getMedicationIdById(MedicationId medicationId){
+    public Optional<Medication> getMedicationById(MedicationId medicationId){
         return medications.stream()
                 .filter(medication -> medication.getProductId().equals(medicationId))
                 .findAny();
@@ -64,5 +67,10 @@ public class InMemoryMedicationRepository implements MedicationRepository{
                                 !medication.isPrescriptionNeeded() ||
                         catAgeInWeeks > medication.getWeeksAfterBirthToStartMedication())
                 .toList();
+    }
+
+    @Override
+    public void deleteMedicationById(MedicationId id){
+        getMedicationById(id).ifPresent(medications::remove);
     }
 }

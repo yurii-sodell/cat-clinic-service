@@ -71,14 +71,14 @@
         </div>
         <h2 th:text="#{owner-page.cats}" class="h3 fw-bold text-indigo-dark mb-3">Cats</h2>
 
-        <div th:if="*{cats.isEmpty()}"
+        <div th:if="${cats.isEmpty()}"
              class="card border-0 rounded-4 bg-soft-yellow text-indigo-dark text-center">
             <div class="card-body py-4">
                 <p class="h5 mb-0" th:text="#{owner-page.nocats}">No cats registered</p>
             </div>
         </div>
 
-        <div th:unless="*{cats.isEmpty()}" class="card border-0 shadow rounded-4 overflow-hidden">
+        <div th:unless="${cats.isEmpty()}" class="card border-0 shadow rounded-4 overflow-hidden">
             <table class="table table-hover align-middle mb-0">
                 <thead>
                 <tr>

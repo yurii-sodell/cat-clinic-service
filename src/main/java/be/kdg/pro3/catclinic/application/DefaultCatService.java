@@ -9,6 +9,7 @@ import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -34,9 +35,9 @@ public class DefaultCatService implements CatService{
     }
 
     @Override
-    public List<Cat> getCatsFilteredByMedicationName(String medicationName) throws MedicationNotFoundException{
+    public List<Cat> getCatsFilteredByMedicationName(String medicationName){
         Optional<Medication> medication = medicationRepository.getMedicationIdByName(medicationName);
-        if(medication.isEmpty()) throw new MedicationNotFoundException();
+        if(medication.isEmpty()) return List.of();
         return catRepository.getCatsFilteredByMedicationId(medication.get().getProductId());
     }
 
@@ -68,6 +69,11 @@ public class DefaultCatService implements CatService{
         theCat.setPhoto(catEditForm.getKeptPhoto());
         theCat.setWeightInKilos(catEditForm.getKeptWeightInKilos());
         catRepository.save(theCat);
+    }
+
+    @Override
+    public void deleteCatById(CatId catId){
+        catRepository.deleteCatWithAllPrescriptions(catId);
     }
 
 }

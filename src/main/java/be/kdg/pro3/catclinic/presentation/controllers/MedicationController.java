@@ -2,6 +2,7 @@ package be.kdg.pro3.catclinic.presentation.controllers;
 
 import be.kdg.pro3.catclinic.domain.Medication;
 
+import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
 import be.kdg.pro3.catclinic.application.MedicationService;
 import be.kdg.pro3.catclinic.presentation.web.MedicationRegistrationForm;
@@ -19,10 +20,12 @@ import java.util.List;
 @RequestMapping("/medications")
 @Slf4j
 public class MedicationController{
+    private final MedicationService medicationService;
     private MedicationService service;
 
-    public MedicationController(MedicationService service){
+    public MedicationController(MedicationService service, MedicationService medicationService){
         this.service = service;
+        this.medicationService = medicationService;
     }
 
     @GetMapping
@@ -70,6 +73,14 @@ public class MedicationController{
         );
 
         log.info("New medication is successfully registered");
+        return "redirect:/medications";
+    }
+
+    @DeleteMapping("/{medicationId}")
+    public String deleteMedication(
+            @PathVariable("medicationId")MedicationId medicationId
+            ){
+        medicationService.deleteMedication(medicationId);
         return "redirect:/medications";
     }
 }

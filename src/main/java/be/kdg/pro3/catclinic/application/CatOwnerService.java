@@ -18,4 +18,5 @@ public interface CatOwnerService{
                           PreferredCommunicationLanguage preferredCommunicationLanguage,
                           boolean smokesAtHome);
     CatOwner getCatOwnerById(CatOwnerId id);
+    void deleteCatOwnerById(CatOwnerId catOwnerId);
 }

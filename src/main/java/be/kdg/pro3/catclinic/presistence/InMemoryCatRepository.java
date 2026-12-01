@@ -5,10 +5,12 @@ import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.MedicationId;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
+@Profile("list")
 @Repository
 public class InMemoryCatRepository implements CatRepository{
     //unique by UUID's
@@ -75,6 +77,11 @@ public class InMemoryCatRepository implements CatRepository{
         return cats.stream()
                 .filter(cat -> cat.getBelongingOwnerId().equals(id))
                 .toList();
+    }
+
+    @Override
+    public void deleteCatWithAllPrescriptions(CatId catId){
+        getCatById(catId).ifPresent(cats::remove);
     }
 
 }

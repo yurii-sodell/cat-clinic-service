@@ -10,12 +10,12 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CatOwnerRepository{
-    void saveOwner(CatOwner catOwner);
+    void save(CatOwner catOwner);
     void saveOwners(List<CatOwner> owners);
     List<CatOwner> getCatOwners();
     List<CatOwner> getCatOwnerByItsName(String name);
     List<CatOwner> getCatOwnerByItsLanguage(PreferredCommunicationLanguage language);
     List<CatOwner> getOwnersByRegistrationDate(LocalDate registrationDate);
-    List<CatOwner> getCatOwnerByCatsId(CatId id);
     Optional<CatOwner> getCatOwnerById(CatOwnerId id);
+    void deleteOwner(CatOwnerId catOwnerId);
 }
