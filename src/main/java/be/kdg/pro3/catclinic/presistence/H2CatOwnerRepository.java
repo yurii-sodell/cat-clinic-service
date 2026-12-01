@@ -109,9 +109,13 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
 
     @Override
     public void deleteOwner(CatOwnerId catOwnerId){
+        client.sql("DELETE FROM CATS WHERE BELONGING_OWNER_ID = :owner_id")
+                .param("owner_id", catOwnerId.id())
+                .update();
+
         client.sql("DELETE FROM cat_owners WHERE owner_id = :owner_id")
                 .param("owner_id", catOwnerId.id())
-                .query(catOwnerRowMapper);
+                .update();
     }
 
 }

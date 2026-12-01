@@ -179,10 +179,6 @@ public class H2CatRepository implements CatRepository{
 
     @Override
     public void deleteCatWithAllPrescriptions(CatId catId){
-        client.sql("DELETE FROM cat_medications WHERE CAT_ID = :cat_id")
-                .param("cat_id", catId.id())
-                .update();
-
         client.sql("DELETE FROM CATS WHERE CAT_ID = :cat_id")
                 .param("cat_id", catId.id())
                 .update();

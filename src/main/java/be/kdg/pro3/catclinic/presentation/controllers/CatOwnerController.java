@@ -88,5 +88,10 @@ public class CatOwnerController{
         return "redirect:/owners";
     }
 
+    @DeleteMapping("/{ownerId}")
+    public String deleteOwner(@PathVariable("ownerId") CatOwnerId catOwnerId){
+        ownerService.deleteCatOwnerById(catOwnerId);
+        return "redirect:/owners";
+    }
 
 }

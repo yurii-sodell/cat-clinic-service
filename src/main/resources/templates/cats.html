@@ -13,50 +13,50 @@
 
     <form th:action="@{/cats}" th:object="${catSearchRequest}" th:method="get">
         <div class="card border-0 shadow rounded-4 mb-4">
-        <div class="card-body p-4">
-            <div class="row g-3">
-                <div class="col-12">
-                    <label for="cat-search-name" class="form-label fw-bold text-indigo-dark"
-                           th:text="#{cats.searchname}">Cats name</label>
-                    <input id="cat-search-name" name="name" type="search" class="form-control"
-                           th:field="*{catName}"/>
-                </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="cat-search-name" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cats.searchname}">Cats name</label>
+                        <input id="cat-search-name" name="name" type="search" class="form-control"
+                               th:field="*{catName}"/>
+                    </div>
 
-                <div class="col-6 col-md-3">
-                    <label for="cat-search-min-age" class="form-label fw-bold text-indigo-dark"
-                           th:text="#{cats.minage}">Min age</label>
-                    <input id="cat-search-min-age" name="minAge" type="number" min="0" max="99"
-                           class="form-control" th:field="*{minAge}"/>
-                </div>
+                    <div class="col-6 col-md-3">
+                        <label for="cat-search-min-age" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cats.minage}">Min age</label>
+                        <input id="cat-search-min-age" name="minAge" type="number" min="0" max="99"
+                               class="form-control" th:field="*{minAge}"/>
+                    </div>
 
-                <div class="col-6 col-md-3">
-                    <label for="cat-search-max-age" class="form-label fw-bold text-indigo-dark"
-                           th:text="#{cats.maxage}">Max age</label>
-                    <input id="cat-search-max-age" name="maxAge" type="number" min="0" max="99"
-                           class="form-control" th:field="*{maxAge}"/>
-                </div>
+                    <div class="col-6 col-md-3">
+                        <label for="cat-search-max-age" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cats.maxage}">Max age</label>
+                        <input id="cat-search-max-age" name="maxAge" type="number" min="0" max="99"
+                               class="form-control" th:field="*{maxAge}"/>
+                    </div>
 
-                <div class="col-6 col-md-3">
-                    <label for="cat-search-min-weight" class="form-label fw-bold text-indigo-dark"
-                           th:text="#{cats.minweight}">Min weight</label>
-                    <input id="cat-search-min-weight" name="minWeight" type="number" min="0" max="99"
-                           class="form-control" th:field="*{minWeight}"/>
-                </div>
+                    <div class="col-6 col-md-3">
+                        <label for="cat-search-min-weight" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cats.minweight}">Min weight</label>
+                        <input id="cat-search-min-weight" name="minWeight" type="number" min="0" max="99"
+                               class="form-control" th:field="*{minWeight}"/>
+                    </div>
 
-                <div class="col-6 col-md-3">
-                    <label for="cat-search-max-weight" class="form-label fw-bold text-indigo-dark"
-                           th:text="#{cats.maxweight}">Max weight</label>
-                    <input id="cat-search-max-weight" name="maxWeight" type="number" min="0" max="99"
-                           class="form-control" th:field="*{maxWeight}"/>
-                </div>
+                    <div class="col-6 col-md-3">
+                        <label for="cat-search-max-weight" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cats.maxweight}">Max weight</label>
+                        <input id="cat-search-max-weight" name="maxWeight" type="number" min="0" max="99"
+                               class="form-control" th:field="*{maxWeight}"/>
+                    </div>
 
-                <div class="col-12 text-end">
-                    <button type="submit" class="btn bg-indigo text-neutral fw-bold px-5 rounded-3"
-                            th:text="#{cats.submit}">Send
-                    </button>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn bg-indigo text-neutral fw-bold px-5 rounded-3"
+                                th:text="#{cats.submit}">Send
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
         </div>
         <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger rounded-3" role="alert">
             <ul class="mb-0">
@@ -95,6 +95,13 @@
                            class="btn btn-sm flex-fill fw-bold rounded-3 bg-soft-yellow text-neutral">
                             Edit
                         </a>
+                        <form th:action="@{/cats/{catId}(catId=${cat.catId})}" th:method="delete"
+                              class="flex-fill m-0">
+                            <button type="submit" th:text="#{cats.delete}"
+                                    class="btn btn-sm w-100 fw-bold rounded-3 btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
