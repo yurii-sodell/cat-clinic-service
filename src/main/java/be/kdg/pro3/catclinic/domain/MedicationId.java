@@ -3,9 +3,9 @@ package be.kdg.pro3.catclinic.domain;
 import java.util.Objects;
 import java.util.UUID;
 
-public record MedicationId(UUID uuid){
+public record MedicationId(UUID id){
     public MedicationId{
-        Objects.requireNonNull(uuid, "UUID cannot be empty");
+        Objects.requireNonNull(id, "UUID cannot be empty");
     }
 
     public static MedicationId random(){
@@ -16,4 +16,8 @@ public record MedicationId(UUID uuid){
         return new MedicationId(UUID.fromString(id));
     }
 
+    @Override
+    public String toString(){
+        return id.toString();
+    }
 }

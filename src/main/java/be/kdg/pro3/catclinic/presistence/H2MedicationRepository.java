@@ -38,7 +38,7 @@ public class H2MedicationRepository implements MedicationRepository{
         client.sql("MERGE INTO medications (product_id, title, price, weeks_after_birth_to_start_medication, market_release_date, medication_type, is_prescription_needed, can_be_gifted_on_cats_birthday, photo) " +
                         "KEY (product_id) " +
                         "VALUES (:product_id, :title, :price, :weeks_after_birth_to_start_medication, :market_release_date, :medication_type, :is_prescription_needed, :can_be_gifted_on_cats_birthday, :photo)")
-                .param("product_id", medication.getProductId().uuid())
+                .param("product_id", medication.getProductId().id())
                 .param("title", medication.getTitle())
                 .param("price", medication.getPrice())
                 .param("weeks_after_birth_to_start_medication", medication.getWeeksAfterBirthToStartMedication())
@@ -94,7 +94,7 @@ public class H2MedicationRepository implements MedicationRepository{
     @Override
     public Optional<Medication> getMedicationById(MedicationId medicationId){
         return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
-                .param("product_id", medicationId.uuid())
+                .param("product_id", medicationId.id())
                 .query(medicationRowMapper)
                 .optional();
     }
@@ -112,12 +112,8 @@ public class H2MedicationRepository implements MedicationRepository{
 
     @Override
     public void deleteMedicationById(MedicationId id){
-        client.sql("DELETE FROM cat_medications WHERE medication_id = :medication_id")
-                .param("medication_id", id.uuid())
-                .update();
-
-        client.sql("DELETE FROM medications WHERE product_id = :product_id")
-                .param("product_id", id.uuid())
+        client.sql("DELETE FROM medications WHERE product_id = :id")
+                .param("id", id.id())
                 .update();
     }
 }

@@ -16,4 +16,8 @@ public record CatOwnerId(UUID id){
         return new CatOwnerId(UUID.randomUUID());
     }
 
+    @Override
+    public String toString(){
+        return id.toString();
+    }
 }

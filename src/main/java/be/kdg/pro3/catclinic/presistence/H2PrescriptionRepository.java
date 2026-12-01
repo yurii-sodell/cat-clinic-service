@@ -70,13 +70,13 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
                         WHERE cat_id = :cat_id AND medication_id = :medication_id
                         """)
                 .param("cat_id", catId.id())
-                .param("medication_id", medicationId.uuid())
+                .param("medication_id", medicationId.id())
                 .update();
 
         if(updatedRows == 0){
             client.sql("INSERT INTO prescriptions (cat_id, medication_id, quantity) VALUES (:cat_id, :medication_id, 1)")
                     .param("cat_id", catId.id())
-                    .param("medication_id", medicationId.uuid())
+                    .param("medication_id", medicationId.id())
                     .update();
         }
     }

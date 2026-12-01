@@ -85,7 +85,7 @@ public class H2CatRepository implements CatRepository{
                         JOIN prescriptions p ON p.cat_id = c.cat_id
                         WHERE p.medication_id = :medication_id
                         """)
-                .param("medication_id", medicationId.uuid())
+                .param("medication_id", medicationId.id())
                 .query(catRowMapper)
                 .list();
 
