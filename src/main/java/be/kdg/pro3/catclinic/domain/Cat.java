@@ -20,7 +20,7 @@ public class Cat{
     @Getter private boolean isHospitalized;
     @Getter private String photo;
     @Getter private CatOwnerId BelongingOwnerId;
-    private final List<MedicationId> medicationsThatWasAssignedToCat;
+    private final List<Medication> medicationsThatWasAssignedToCat;
 
     public Cat(String name, LocalDate dateOfBirth, Gender gender, CatId catId,
                double weightInKilos, int visits, boolean isHospitalized,
@@ -68,12 +68,8 @@ public class Cat{
         this.weightInKilos = weightInKilos;
     }
 
-    public void prescribe(MedicationId medicationId ){
-        this.medicationsThatWasAssignedToCat.add(medicationId);
-    }
-
-    public void unprescribe(MedicationId medicationId){
-        this.medicationsThatWasAssignedToCat.remove(medicationId);
+    public void prescribe(Medication medication){
+        this.medicationsThatWasAssignedToCat.add(medication);
     }
 
     public long getAge() {
@@ -84,7 +80,7 @@ public class Cat{
         return ChronoUnit.WEEKS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public List<MedicationId> getMedicationsThatWasAssignedToCat(){
+    public List<Medication> getMedicationsThatWasAssignedToCat(){
         return Collections.unmodifiableList(medicationsThatWasAssignedToCat);
     }
 
