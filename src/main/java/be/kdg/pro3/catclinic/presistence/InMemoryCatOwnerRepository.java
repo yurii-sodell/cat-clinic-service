@@ -1,18 +1,19 @@
 package be.kdg.pro3.catclinic.presistence;
 
 import be.kdg.pro3.catclinic.domain.*;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.function.Predicate;
 
+@Profile("list")
 @Repository
 public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     private static HashSet<CatOwner> catOwners = new HashSet<>();
 
     @Override
-    public void saveOwner(CatOwner catOwner){
+    public void save(CatOwner catOwner){
         catOwners.remove(catOwner);
         catOwners.add(catOwner);
     }
@@ -25,17 +26,6 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
     @Override
     public List<CatOwner> getCatOwners(){
         return List.copyOf(catOwners);
-    }
-
-    @Override
-    public List<CatOwner> getCatOwnerByCatsId(CatId id){
-        Predicate<CatOwner> hasCat = owner -> owner.getCats().stream()
-                .anyMatch(catId -> catId.equals(id));
-
-        return catOwners.stream()
-                .filter(hasCat)
-                .sorted(Comparator.comparing(CatOwner::getName, String.CASE_INSENSITIVE_ORDER))
-                .toList();
     }
 
     @Override
@@ -67,6 +57,11 @@ public class InMemoryCatOwnerRepository implements CatOwnerRepository{
         return catOwners.stream()
                 .filter(owner -> owner.getOwnerId().equals(id))
                 .findFirst();
+    }
+
+    @Override
+    public void deleteOwner(CatOwnerId catOwnerId){
+        getCatOwnerById(catOwnerId).ifPresent(catOwners::remove);
     }
 
 }

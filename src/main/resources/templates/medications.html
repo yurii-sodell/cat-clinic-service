@@ -29,6 +29,7 @@
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.tabletitle}">Title</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.tableprice}">Price</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4 text-end" th:text="#{medications.tabletype}">Type</th>
+                <th class="bg-indigo text-neutral fs-5 py-3 px-4"></th>
             </tr>
             </thead>
             <tbody>
@@ -38,6 +39,13 @@
                 <td class="py-3 px-4 text-end">
                     <span class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill"
                           th:text="#{'medicationTypeEnum.' + ${medication.medicationType.displayName}}">type</span>
+                </td>
+                <td class="py-3 px-4 text-end">
+
+                    <form th:action="@{/medications/{id}(id=${medication.productId})}" th:method="delete">
+                        <input type="hidden" name="_method" value="delete"/>
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Delete</button>
+                    </form>
                 </td>
             </tr>
             </tbody>

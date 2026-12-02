@@ -20,7 +20,7 @@ public class Cat{
     @Getter private boolean isHospitalized;
     @Getter private String photo;
     @Getter private CatOwnerId BelongingOwnerId;
-    private List<MedicationId> medicationsThatWasAssignedToCat;
+    private final List<Medication> medicationsThatWasAssignedToCat;
 
     public Cat(String name, LocalDate dateOfBirth, Gender gender, CatId catId,
                double weightInKilos, int visits, boolean isHospitalized,
@@ -41,8 +41,6 @@ public class Cat{
         this.medicationsThatWasAssignedToCat = new ArrayList<>();
     }
 
-
-
     public void setDateOfBirth(LocalDate dateOfBirth){
         if(dateOfBirth.isAfter(LocalDate.now()))
             throw new IllegalArgumentException("Date of birth must be in the past");
@@ -53,7 +51,6 @@ public class Cat{
         if(gender == null) throw new IllegalArgumentException("Gender is not provided");
         this.gender = gender;
     }
-
 
 
     public void setName(String name){
@@ -71,8 +68,8 @@ public class Cat{
         this.weightInKilos = weightInKilos;
     }
 
-    public void prescribe(MedicationId medicationId ){
-        this.medicationsThatWasAssignedToCat.add(medicationId);
+    public void prescribe(Medication medication){
+        this.medicationsThatWasAssignedToCat.add(medication);
     }
 
     public long getAge() {
@@ -83,7 +80,7 @@ public class Cat{
         return ChronoUnit.WEEKS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public List<MedicationId> getMedicationsThatWasAssignedToCat(){
+    public List<Medication> getMedicationsThatWasAssignedToCat(){
         return Collections.unmodifiableList(medicationsThatWasAssignedToCat);
     }
 

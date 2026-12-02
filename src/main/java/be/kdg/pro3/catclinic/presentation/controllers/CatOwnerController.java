@@ -41,6 +41,7 @@ public class CatOwnerController{
         try{
             model.addAttribute("ownerOnPage", ownerService.getCatOwnerById(ownerId));
             model.addAttribute("catsOfOwnerOnPage", catService.getCatsForOwner(ownerId));
+            model.addAttribute("cats", catService.getCatsForOwner(ownerId));
         }catch (OwnerNotFoundException e) {
             log.error(e.getMessage());
             model.addAttribute("errorMessage", e.getMessage());
@@ -87,5 +88,10 @@ public class CatOwnerController{
         return "redirect:/owners";
     }
 
+    @DeleteMapping("/{ownerId}")
+    public String deleteOwner(@PathVariable("ownerId") CatOwnerId catOwnerId){
+        ownerService.deleteCatOwnerById(catOwnerId);
+        return "redirect:/owners";
+    }
 
 }

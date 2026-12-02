@@ -14,6 +14,7 @@ public interface MedicationRepository{
     List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded);
     List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice);
     Optional<Medication> getMedicationIdByName(String name);
-    Optional<Medication> getMedicationIdById(MedicationId medicationId);
+    Optional<Medication> getMedicationById(MedicationId medicationId);
     List<Medication> getMedicationsByAgeAllowance(long weeks);
+    void deleteMedicationById(MedicationId id);
 }

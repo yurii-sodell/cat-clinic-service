@@ -16,11 +16,7 @@ import java.util.List;
 public class SessionHistory{
     private final DateTimeFormatter formatter =
             DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneId.systemDefault());
-    private List<String> history;
-
-    public SessionHistory(){
-        this.history = new ArrayList<>();
-    }
+    private final List<String> history = new ArrayList<>();
 
     public void addLog(String eventInfo){
         history.add(formatter.format(Instant.now()) + " | " + eventInfo);

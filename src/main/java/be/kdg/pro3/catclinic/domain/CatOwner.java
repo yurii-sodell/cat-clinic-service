@@ -1,27 +1,27 @@
 package be.kdg.pro3.catclinic.domain;
 
+import lombok.Getter;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Objects;
 
 public class CatOwner{
-    private CatOwnerId ownerId;
-    private String name;
-    private String familyName;
-    private double livingSpaceSquareMeters;
-    private int amountOfKids;
-    private String ownerPersonsPhone;
-    private String photoOfOwnersIdCard;
-    private LocalDate registrationDate;
-    private boolean smokesAtHome;
-    private PreferredCommunicationLanguage preferredCommunicationLanguage;
-    private List<CatId> cats;
+    @Getter private CatOwnerId ownerId;
+    @Getter private String name;
+    @Getter private String familyName;
+    @Getter private double livingSpaceSquareMeters;
+    @Getter private int amountOfKids;
+    @Getter private String ownerPersonsPhone;
+    @Getter private String photoOfOwnersIdCard;
+    @Getter private LocalDate registrationDate;
+    @Getter private boolean smokesAtHome;
+    @Getter private PreferredCommunicationLanguage preferredCommunicationLanguage;
 
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,
                     CatOwnerId ownerId, String ownerPersonsPhone, String photoOfOwnersIdCard,
                                              PreferredCommunicationLanguage preferredCommunicationLanguage,
-                                             LocalDate registrationDate, boolean smokesAtHome, List<CatId> cats){
+                                             LocalDate registrationDate, boolean smokesAtHome){
 
         this.amountOfKids = amountOfKids;
         this.familyName = familyName;
@@ -33,55 +33,6 @@ public class CatOwner{
         this.preferredCommunicationLanguage = preferredCommunicationLanguage;
         this.registrationDate = registrationDate;
         this.smokesAtHome = smokesAtHome;
-        this.cats = cats;
-    }
-
-    public int getAmountOfKids(){
-        return amountOfKids;
-    }
-
-    public String getFamilyName(){
-        return familyName;
-    }
-
-    public String getConcatenatedName(){
-        return name + " " + familyName;
-    }
-
-    public String getName(){
-        return name;
-    }
-
-    public CatOwnerId getOwnerId(){
-        return ownerId;
-    }
-
-    public double getLivingSpaceSquareMeters(){
-        return livingSpaceSquareMeters;
-    }
-
-    public String getOwnerPersonsPhone(){
-        return ownerPersonsPhone;
-    }
-
-    public String getPhotoOfOwnersIdCard(){
-        return photoOfOwnersIdCard;
-    }
-
-    public PreferredCommunicationLanguage getPreferredCommunicationLanguage(){
-        return preferredCommunicationLanguage;
-    }
-
-    public LocalDate getRegistrationDate(){
-        return registrationDate;
-    }
-
-    public boolean isSmokesAtHome(){
-        return smokesAtHome;
-    }
-
-    public List<CatId> getCats(){
-        return cats;
     }
 
     @Override

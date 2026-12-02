@@ -16,5 +16,4 @@ public enum PreferredCommunicationLanguage{
     public String getLanguageName(){
         return languageName;
     }
-
 }

@@ -1,0 +1,203 @@
+package be.kdg.pro3.catclinic.presistence;
+
+import be.kdg.pro3.catclinic.domain.*;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.RowCallbackHandler;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@Profile("h2")
+@Repository
+public class H2CatRepository implements CatRepository{
+    private final JdbcClient client;
+
+    private final RowMapper<Cat> catRowMapper = (rs, rowNum) -> new Cat(
+            rs.getString("name"),
+            rs.getObject("date_of_birth", LocalDate.class),
+            Gender.valueOf(rs.getString("gender")),
+            new CatId(rs.getObject("cat_id", UUID.class)),
+            rs.getDouble("weight_in_kilos"),
+            rs.getInt("visits"),
+            rs.getBoolean("is_hospitalized"),
+            rs.getString("photo"),
+            new CatOwnerId(rs.getObject("belonging_owner_id", UUID.class))
+    );
+
+    private final RowMapper<Medication> medicationRowMapper = (rs, rowNum) -> new Medication(
+            rs.getString("title"),
+            rs.getBigDecimal("price"),
+            new MedicationId(rs.getObject("product_id", UUID.class)),
+            rs.getInt("weeks_after_birth_to_start_medication"),
+            rs.getObject("market_release_date", LocalDate.class),
+            MedicationType.valueOf(rs.getString("medication_type")),
+            rs.getBoolean("is_prescription_needed"),
+            rs.getBoolean("can_be_gifted_on_cats_birthday"),
+            rs.getString("photo")
+    );
+
+    public H2CatRepository(JdbcClient client){
+        this.client = client;
+    }
+
+    @Override
+    public void save(Cat cat){
+        client.sql("MERGE INTO cats (cat_id, name, date_of_birth, gender, weight_in_kilos, visits, is_hospitalized, photo, belonging_owner_id) " +
+                        "KEY (cat_id) " +
+                        "VALUES (:cat_id, :name, :date_of_birth, :gender, :weight_in_kilos, :visits, :is_hospitalized, :photo, :belonging_owner_id)")
+                .param("cat_id", cat.getCatId().id())
+                .param("name", cat.getName())
+                .param("date_of_birth", cat.getDateOfBirth())
+                .param("gender", cat.getGender().name())
+                .param("weight_in_kilos", cat.getWeightInKilos())
+                .param("visits", cat.getVisits())
+                .param("is_hospitalized", cat.isHospitalized())
+                .param("photo", cat.getPhoto())
+                .param("belonging_owner_id", cat.getBelongingOwnerId().id())
+                .update();
+    }
+
+    @Override
+    public void saveCats(List<Cat> cats){
+        cats.forEach(this::save);
+    }
+
+    @Override
+    public List<Cat> getCats(){
+        List<Cat> cats = client.sql("SELECT * FROM cats")
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats);
+    }
+
+    @Override
+    public List<Cat> getCatsFilteredByAgeAndByWeight(int minAge, int maxAge, int minWeight, int maxWeight){
+        return getCatsBySearchRequest(null, minAge, maxAge, minWeight, maxWeight);
+    }
+
+    @Override
+    public List<Cat> getCatsFilteredByMedicationId(MedicationId medicationId){
+        List<Cat> cats = client.sql("""
+                        SELECT c.*
+                        FROM cats c
+                        JOIN prescriptions p ON p.cat_id = c.cat_id
+                        WHERE p.medication_id = :medication_id
+                        """)
+                .param("medication_id", medicationId.id())
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats);
+    }
+
+    @Override
+    public List<Cat> getCatsBySearchRequest(String catName, Integer minAge, Integer maxAge, Integer minWeight, Integer maxWeight){
+        StringBuilder sql = new StringBuilder("SELECT * FROM cats WHERE 1 = 1");
+        Map<String, Object> params = new HashMap<>();
+        LocalDate today = LocalDate.now();
+
+        if(catName != null && !catName.isBlank()){
+            sql.append(" AND LOWER(name) LIKE :name");
+            params.put("name", "%" + catName.trim().toLowerCase() + "%");
+        }
+        if(minAge != null){
+            sql.append(" AND date_of_birth <= :latest_birth_date");
+            params.put("latest_birth_date", today.minusYears(minAge));
+        }
+        if(maxAge != null){
+            sql.append(" AND date_of_birth > :earliest_birth_date");
+            params.put("earliest_birth_date", today.minusYears(maxAge + 1L));
+        }
+        if(minWeight != null){
+            sql.append(" AND weight_in_kilos >= :min_weight");
+            params.put("min_weight", minWeight);
+        }
+        if(maxWeight != null){
+            sql.append(" AND weight_in_kilos <= :max_weight");
+            params.put("max_weight", maxWeight);
+        }
+
+        List<Cat> cats = client.sql(sql.toString())
+                .params(params)
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats);
+    }
+
+    @Override
+    public Optional<Cat> getCatById(CatId id){
+        List<Cat> cats = client.sql("SELECT * FROM cats WHERE cat_id = :cat_id")
+                .param("cat_id", id.id())
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats).stream().findFirst();
+    }
+
+    @Override
+    public List<Cat> getCatByName(String name){
+        List<Cat> cats = client.sql("SELECT * FROM cats WHERE LOWER(name) LIKE :name")
+                .param("name", "%" + name.trim().toLowerCase() + "%")
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats);
+    }
+
+    @Override
+    public List<Cat> getCatByIdOfOwner(CatOwnerId id){
+        List<Cat> cats = client.sql("SELECT * FROM cats WHERE belonging_owner_id = :owner_id")
+                .param("owner_id", id.id())
+                .query(catRowMapper)
+                .list();
+
+        return withPrescriptions(cats);
+    }
+
+    private List<Cat> withPrescriptions(List<Cat> cats){
+        if(cats.isEmpty()) return cats;
+
+        Map<CatId, Cat> catsById = cats.stream()
+                .collect(Collectors.toMap(Cat::getCatId, Function.identity()));
+
+        client.sql("SELECT cat_id, medication_id, quantity FROM prescriptions WHERE cat_id IN (:cat_ids)")
+                .param("cat_ids", catsById.keySet().stream().map(CatId::id).toList())
+                .query((RowCallbackHandler) rs -> {
+                    Cat cat = catsById.get(new CatId(rs.getObject("cat_id", UUID.class)));
+
+                    MedicationId medicationId = new MedicationId(rs.getObject("medication_id", UUID.class));
+                    int quantity = rs.getInt("quantity");
+                    for(int i = 0; i < quantity; i++){
+                        cat.prescribe(getMedicationById(medicationId).orElseGet(() -> new Medication("Unkown", BigDecimal.ZERO, MedicationId.random(), 0, LocalDate.now(), MedicationType.DROPS, false, true, "no photo")));
+                    }
+                });
+
+        return cats;
+    }
+
+    private Optional<Medication> getMedicationById(MedicationId medicationId){
+        return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
+                .param("product_id", medicationId.id())
+                .query(medicationRowMapper)
+                .optional();
+    }
+
+    @Override
+    public void deleteCatWithAllPrescriptions(CatId catId){
+        client.sql("DELETE FROM CATS WHERE CAT_ID = :cat_id")
+                .param("cat_id", catId.id())
+                .update();
+    }
+}
