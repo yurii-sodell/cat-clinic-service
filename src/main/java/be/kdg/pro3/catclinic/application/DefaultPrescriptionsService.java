@@ -34,9 +34,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
 
         HashMap<Medication, Integer> prescr = new HashMap<>();
 
-        cat.getMedicationsThatWasAssignedToCat().stream()
-                .map(medicationRepository::getMedicationById)
-                .map(optional -> optional.orElseThrow(MedicationNotFoundException::new))
+        cat.getMedicationsThatWasAssignedToCat()
                 .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
         return  new GroupedPrescriptionResponseEntity(prescr);
     }
@@ -51,7 +49,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
 
-        cat.prescribe(medication.getProductId());
+        cat.prescribe(medication);
         catRepository.save(cat);
     }
 

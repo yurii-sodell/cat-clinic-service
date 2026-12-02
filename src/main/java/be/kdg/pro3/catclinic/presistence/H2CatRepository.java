@@ -1,16 +1,13 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.Cat;
-import be.kdg.pro3.catclinic.domain.CatId;
-import be.kdg.pro3.catclinic.domain.CatOwnerId;
-import be.kdg.pro3.catclinic.domain.Gender;
-import be.kdg.pro3.catclinic.domain.MedicationId;
+import be.kdg.pro3.catclinic.domain.*;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -35,6 +32,18 @@ public class H2CatRepository implements CatRepository{
             rs.getBoolean("is_hospitalized"),
             rs.getString("photo"),
             new CatOwnerId(rs.getObject("belonging_owner_id", UUID.class))
+    );
+
+    private final RowMapper<Medication> medicationRowMapper = (rs, rowNum) -> new Medication(
+            rs.getString("title"),
+            rs.getBigDecimal("price"),
+            new MedicationId(rs.getObject("product_id", UUID.class)),
+            rs.getInt("weeks_after_birth_to_start_medication"),
+            rs.getObject("market_release_date", LocalDate.class),
+            MedicationType.valueOf(rs.getString("medication_type")),
+            rs.getBoolean("is_prescription_needed"),
+            rs.getBoolean("can_be_gifted_on_cats_birthday"),
+            rs.getString("photo")
     );
 
     public H2CatRepository(JdbcClient client){
@@ -167,14 +176,22 @@ public class H2CatRepository implements CatRepository{
                 .param("cat_ids", catsById.keySet().stream().map(CatId::id).toList())
                 .query((RowCallbackHandler) rs -> {
                     Cat cat = catsById.get(new CatId(rs.getObject("cat_id", UUID.class)));
+
                     MedicationId medicationId = new MedicationId(rs.getObject("medication_id", UUID.class));
                     int quantity = rs.getInt("quantity");
                     for(int i = 0; i < quantity; i++){
-                        cat.prescribe(medicationId);
+                        cat.prescribe(getMedicationById(medicationId).orElseGet(() -> new Medication("Unkown", BigDecimal.ZERO, MedicationId.random(), 0, LocalDate.now(), MedicationType.DROPS, false, true, "no photo")));
                     }
                 });
 
         return cats;
+    }
+
+    private Optional<Medication> getMedicationById(MedicationId medicationId){
+        return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
+                .param("product_id", medicationId.id())
+                .query(medicationRowMapper)
+                .optional();
     }
 
     @Override

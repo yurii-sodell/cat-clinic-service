@@ -31,7 +31,7 @@ public class DataFactory{
     }
 
     private static void prescribe(Cat cat, Medication medication){
-        cat.prescribe(medication.getProductId());
+        cat.prescribe(medication);
     }
 
     @PostConstruct
