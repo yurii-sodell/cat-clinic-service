@@ -50,7 +50,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
                 .orElseThrow(CatNotFoundException::new);
 
         cat.prescribe(medication);
-        catRepository.save(cat);
+        catRepository.save(cat); //tbh we don't even need it, since here it will work on "list" profile, so it is just a reference
     }
 
     @Override

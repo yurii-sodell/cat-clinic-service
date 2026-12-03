@@ -7,7 +7,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -172,26 +171,34 @@ public class H2CatRepository implements CatRepository{
         Map<CatId, Cat> catsById = cats.stream()
                 .collect(Collectors.toMap(Cat::getCatId, Function.identity()));
 
-        client.sql("SELECT cat_id, medication_id, quantity FROM prescriptions WHERE cat_id IN (:cat_ids)")
+        client.sql("""
+                    SELECT p.cat_id,
+                           p.quantity,
+                           m.title,
+                           m.price,
+                           m.product_id,
+                           m.weeks_after_birth_to_start_medication,
+                           m.market_release_date,
+                           m.medication_type,
+                           m.is_prescription_needed,
+                           m.can_be_gifted_on_cats_birthday,
+                           m.photo
+                    FROM prescriptions p
+                    JOIN medications m ON m.product_id = p.medication_id
+                    WHERE p.cat_id IN (:cat_ids)
+                    """)
                 .param("cat_ids", catsById.keySet().stream().map(CatId::id).toList())
                 .query((RowCallbackHandler) rs -> {
                     Cat cat = catsById.get(new CatId(rs.getObject("cat_id", UUID.class)));
+                    Medication medication = medicationRowMapper.mapRow(rs, rs.getRow());
 
-                    MedicationId medicationId = new MedicationId(rs.getObject("medication_id", UUID.class));
                     int quantity = rs.getInt("quantity");
                     for(int i = 0; i < quantity; i++){
-                        cat.prescribe(getMedicationById(medicationId).orElseGet(() -> new Medication("Unkown", BigDecimal.ZERO, MedicationId.random(), 0, LocalDate.now(), MedicationType.DROPS, false, true, "no photo")));
+                        cat.prescribe(medication);
                     }
                 });
 
         return cats;
-    }
-
-    private Optional<Medication> getMedicationById(MedicationId medicationId){
-        return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
-                .param("product_id", medicationId.id())
-                .query(medicationRowMapper)
-                .optional();
     }
 
     @Override

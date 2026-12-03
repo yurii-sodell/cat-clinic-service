@@ -38,7 +38,7 @@ public class H2MedicationRepository implements MedicationRepository{
         client.sql("MERGE INTO medications (product_id, title, price, weeks_after_birth_to_start_medication, market_release_date, medication_type, is_prescription_needed, can_be_gifted_on_cats_birthday, photo) " +
                         "KEY (product_id) " +
                         "VALUES (:product_id, :title, :price, :weeks_after_birth_to_start_medication, :market_release_date, :medication_type, :is_prescription_needed, :can_be_gifted_on_cats_birthday, :photo)")
-                .param("product_id", medication.getProductId().id())
+                .param("product_id", medication.getMedicationId().id())
                 .param("title", medication.getTitle())
                 .param("price", medication.getPrice())
                 .param("weeks_after_birth_to_start_medication", medication.getWeeksAfterBirthToStartMedication())

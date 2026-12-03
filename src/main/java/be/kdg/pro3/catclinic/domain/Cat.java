@@ -1,26 +1,54 @@
 package be.kdg.pro3.catclinic.domain;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
+@Entity
+@Table(name = "cats")
 public class Cat{
-    @Getter private String name;
-    @Getter private LocalDate dateOfBirth;
-    @Getter private Gender gender;
-    @Getter private CatId catId;
-    @Getter private double weightInKilos;
-    @Getter private int visits;
-    @Getter private boolean isHospitalized;
-    @Getter private String photo;
-    @Getter private CatOwnerId BelongingOwnerId;
-    private final List<Medication> medicationsThatWasAssignedToCat;
+
+    @Getter
+    @Embedded
+    @AttributeOverride(name = "value", column = @Column(name = "belonging_owner_id"))
+    private CatOwnerId BelongingOwnerId;
+
+    @ElementCollection
+    @CollectionTable(name = "prescriptions",
+            joinColumns = @JoinColumn(name = "cat_id"))
+    @MapKeyJoinColumn(name = "medication_id")
+    @Column(name = "quantity", nullable = false)
+    private Map<Medication, Integer> medicationsThatWasAssignedToCat = new HashMap<>();
+
+
+    @Getter
+    @EmbeddedId
+    @AttributeOverride(name="id", column = @Column(name = "cat_id", nullable = false))
+    private CatId catId;
+
+    @Getter
+    private String name;
+    @Getter
+    private LocalDate dateOfBirth;
+    @Getter
+    private Gender gender;
+
+    @Getter
+    private double weightInKilos;
+    @Getter
+    private int visits;
+    @Getter
+    private boolean isHospitalized;
+    @Getter
+    private String photo;
+
+    protected Cat(){
+
+    }
 
     public Cat(String name, LocalDate dateOfBirth, Gender gender, CatId catId,
                double weightInKilos, int visits, boolean isHospitalized,
@@ -38,7 +66,7 @@ public class Cat{
         setGender(gender);
         setWeightInKilos(weightInKilos);
         setPhoto(photo);
-        this.medicationsThatWasAssignedToCat = new ArrayList<>();
+        this.medicationsThatWasAssignedToCat = new HashMap<>();
     }
 
     public void setDateOfBirth(LocalDate dateOfBirth){
@@ -69,14 +97,14 @@ public class Cat{
     }
 
     public void prescribe(Medication medication){
-        this.medicationsThatWasAssignedToCat.add(medication);
+        this.medicationsThatWasAssignedToCat.merge(medication, 1, Integer::sum);
     }
 
-    public long getAge() {
+    public long getAge(){
         return ChronoUnit.YEARS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public long getAgeInWeeks() {
+    public long getAgeInWeeks(){
         return ChronoUnit.WEEKS.between(this.dateOfBirth, LocalDate.now());
     }
 

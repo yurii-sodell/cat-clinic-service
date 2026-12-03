@@ -56,7 +56,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     @Override
     public Optional<Medication> getMedicationById(MedicationId medicationId){
         return medications.stream()
-                .filter(medication -> medication.getProductId().equals(medicationId))
+                .filter(medication -> medication.getMedicationId().equals(medicationId))
                 .findAny();
     }
 

@@ -1,9 +1,13 @@
 package be.kdg.pro3.catclinic.domain;
 
+import jakarta.persistence.Embeddable;
+
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
-public record MedicationId(UUID id){
+@Embeddable
+public record MedicationId(UUID id) implements Serializable{
     public MedicationId{
         Objects.requireNonNull(id, "UUID cannot be empty");
     }

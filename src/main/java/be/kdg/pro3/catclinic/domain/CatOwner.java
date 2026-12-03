@@ -1,28 +1,43 @@
 package be.kdg.pro3.catclinic.domain;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
+@Entity
+@Getter
+@Table(name = "cat_owners")
 public class CatOwner{
-    @Getter private CatOwnerId ownerId;
-    @Getter private String name;
-    @Getter private String familyName;
-    @Getter private double livingSpaceSquareMeters;
-    @Getter private int amountOfKids;
-    @Getter private String ownerPersonsPhone;
-    @Getter private String photoOfOwnersIdCard;
-    @Getter private LocalDate registrationDate;
-    @Getter private boolean smokesAtHome;
-    @Getter private PreferredCommunicationLanguage preferredCommunicationLanguage;
+    @EmbeddedId
+    @AttributeOverride(name ="owner_id", column = @Column(name = "owner_id", nullable = false))
+    private CatOwnerId ownerId;
+    @Column(name="name", nullable = false, length = 100)
+    private String name;
+    @Column(name = "family_name", nullable = false, length = 100)
+    private String familyName;
+    @Column(name = "living_space_square_meters", nullable = false)
+    private double livingSpaceSquareMeters;
+    @Column(name = "amount_of_kids", nullable = false)
+    private int amountOfKids;
+    @Column(name = "owner_persons_phone", nullable = false, length = 30)
+    private String ownerPersonsPhone;
+    @Column(name = "photo_of_owners_id_card", nullable = false, length = 500)
+    private String photoOfOwnersIdCard;
+    @Column(name = "registration_date", nullable = false)
+    private LocalDate registrationDate;
+    @Column(name = "smokes_at_home", nullable = false)
+    private boolean smokesAtHome;
+    @Column(name = "preferred_communication_language", nullable = false, length = 10)
+    @Enumerated(EnumType.STRING)
+    private PreferredCommunicationLanguage preferredCommunicationLanguage;
 
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,
                     CatOwnerId ownerId, String ownerPersonsPhone, String photoOfOwnersIdCard,
-                                             PreferredCommunicationLanguage preferredCommunicationLanguage,
-                                             LocalDate registrationDate, boolean smokesAtHome){
-
+                    PreferredCommunicationLanguage preferredCommunicationLanguage,
+                    LocalDate registrationDate, boolean smokesAtHome){
         this.amountOfKids = amountOfKids;
         this.familyName = familyName;
         this.livingSpaceSquareMeters = livingSpaceSquareMeters;
@@ -34,6 +49,7 @@ public class CatOwner{
         this.registrationDate = registrationDate;
         this.smokesAtHome = smokesAtHome;
     }
+    protected CatOwner(){}
 
     @Override
     public String toString(){

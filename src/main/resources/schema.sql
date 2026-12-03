@@ -51,7 +51,7 @@ CREATE TABLE cat_owners
         CONSTRAINT nn_cat_owners_registration_date NOT NULL,
     smokes_at_home                   BOOLEAN          DEFAULT FALSE
         CONSTRAINT nn_cat_owners_smokes_at_home NOT NULL,
-    preferred_communication_language VARCHAR(30)
+    preferred_communication_language VARCHAR(10)
         CONSTRAINT nn_cat_owners_language NOT NULL
         CONSTRAINT ch_preffered_communication_language CHECK (
             preferred_communication_language IN ('NL', 'FR', 'DE', 'EN', 'OTHER'))

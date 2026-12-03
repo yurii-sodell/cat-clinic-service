@@ -38,7 +38,7 @@ public class DefaultCatService implements CatService{
     public List<Cat> getCatsFilteredByMedicationName(String medicationName){
         Optional<Medication> medication = medicationRepository.getMedicationIdByName(medicationName);
         if(medication.isEmpty()) return List.of();
-        return catRepository.getCatsFilteredByMedicationId(medication.get().getProductId());
+        return catRepository.getCatsFilteredByMedicationId(medication.get().getMedicationId());
     }
 
     @Override
