@@ -108,8 +108,8 @@ public class Cat{
         return ChronoUnit.WEEKS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public List<Medication> getMedicationsThatWasAssignedToCat(){
-        return Collections.unmodifiableList(medicationsThatWasAssignedToCat);
+    public Map<Medication, Integer> getMedicationsThatWasAssignedToCat(){
+        return Collections.unmodifiableMap(medicationsThatWasAssignedToCat);
     }
 
     @Override

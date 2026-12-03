@@ -1,8 +1,6 @@
 package be.kdg.pro3.catclinic.domain;
 
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -12,32 +10,40 @@ import java.util.*;
 
 @Entity
 @Table(name = "medications")
+@Getter
 public class Medication{
 
-
-    @Getter
     @EmbeddedId
-
+    @AttributeOverride(name = "id", column = @Column(name = "product_id"))
     private MedicationId medicationId;
 
-    @Getter
+    @Column(name = "title", nullable = false, length = 100)
     private String title;
-    @Getter
+
+    @Column(name = "price", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
-    @Getter
+
+    @Column(name = "weeks_after_birth_to_start_medication", nullable = false)
     private int weeksAfterBirthToStartMedication;
-    @Getter
+
+    @Column(name = "market_release_date", nullable = false)
     private LocalDate marketReleaseDate;
-    @Getter
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "medication_type", nullable = false, length = 30)
     private MedicationType medicationType;
-    @Getter
+
+    @Column(name = "is_prescription_needed", nullable = false)
     private boolean isPrescriptionNeeded;
-    @Getter
+
+    @Column(name = "can_be_gifted_on_cats_birthday", nullable = false)
     private boolean canBeGiftedOnCatsBirthday;
-    @Getter
+
+    @Column(name = "photo", nullable = false, length = 500)
     private String photo;
 
-
+    protected Medication() {
+    }
 
     public Medication(String title, BigDecimal price, MedicationId productId,
                       int weeksAfterBirthToStartMedication, LocalDate marketReleaseDate,
