@@ -11,7 +11,6 @@ import java.util.*;
 @Entity
 @Table(name = "cats")
 public class Cat{
-
     @Getter
     @Embedded
     @AttributeOverride(name = "value", column = @Column(name = "belonging_owner_id"))
