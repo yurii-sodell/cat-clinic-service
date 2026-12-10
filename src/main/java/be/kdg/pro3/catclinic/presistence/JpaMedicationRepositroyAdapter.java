@@ -12,9 +12,9 @@ import java.util.Optional;
 @Repository
 @Profile("jpa")
 public class JpaMedicationRepositroyAdapter implements MedicationRepository{
-    private JpaMedicationrepository jpaMedicationrepository;
+    private SpringDataMedicationrepository jpaMedicationrepository;
 
-    public JpaMedicationRepositroyAdapter(JpaMedicationrepository jpaMedicationrepository){
+    public JpaMedicationRepositroyAdapter(SpringDataMedicationrepository jpaMedicationrepository){
         this.jpaMedicationrepository = jpaMedicationrepository;
     }
 

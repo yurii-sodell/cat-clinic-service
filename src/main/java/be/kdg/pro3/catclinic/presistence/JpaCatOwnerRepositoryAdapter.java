@@ -14,49 +14,49 @@ import java.util.Optional;
 @Profile("jpa")
 public class JpaCatOwnerRepositoryAdapter implements CatOwnerRepository{
 
-    private JpaCatOwnerRepository jpa;
+    private SpringDataCatOwnerRepository jpa;
 
-    public JpaCatOwnerRepositoryAdapter(JpaCatOwnerRepository jpa){
+    public JpaCatOwnerRepositoryAdapter(SpringDataCatOwnerRepository jpa){
         this.jpa = jpa;
     }
 
     @Override
     public void save(CatOwner catOwner){
-
+        jpa.save(catOwner);
     }
 
     @Override
     public void saveOwners(List<CatOwner> owners){
-
+        jpa.saveAll(owners);
     }
 
     @Override
     public List<CatOwner> getCatOwners(){
-        return List.of();
+        return jpa.findAll();
     }
 
     @Override
     public List<CatOwner> getCatOwnerByItsName(String name){
-        return List.of();
+        return jpa.findByName(name);
     }
 
     @Override
     public List<CatOwner> getCatOwnerByItsLanguage(PreferredCommunicationLanguage language){
-        return List.of();
+        return jpa.findByPreferredCommunicationLanguage(language);
     }
 
     @Override
     public List<CatOwner> getOwnersByRegistrationDate(LocalDate registrationDate){
-        return List.of();
+        return jpa.findByRegistrationDate(registrationDate);
     }
 
     @Override
     public Optional<CatOwner> getCatOwnerById(CatOwnerId id){
-        return Optional.empty();
+        return jpa.findById(id);
     }
 
     @Override
     public void deleteOwner(CatOwnerId catOwnerId){
-
+        jpa.deleteById(catOwnerId);
     }
 }

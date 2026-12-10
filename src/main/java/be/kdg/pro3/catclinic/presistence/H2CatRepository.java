@@ -80,7 +80,7 @@ public class H2CatRepository implements CatRepository{
         return withPrescriptions(cats);
     }
 
-    @Override
+    @Override //console app
     public List<Cat> getCatsFilteredByAgeAndByWeight(int minAge, int maxAge, int minWeight, int maxWeight){
         return getCatsBySearchRequest(null, minAge, maxAge, minWeight, maxWeight);
     }

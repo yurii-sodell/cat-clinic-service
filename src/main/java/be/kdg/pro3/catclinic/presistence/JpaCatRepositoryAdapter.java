@@ -7,36 +7,54 @@ import be.kdg.pro3.catclinic.domain.MedicationId;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 @Profile("jpa")
 public class JpaCatRepositoryAdapter implements CatRepository{
-    private JpaCatRepository jpa;
+    private SpringDataCatRepository jpa;
 
-    public JpaCatRepositoryAdapter(JpaCatRepository jpa){
+    public JpaCatRepositoryAdapter(SpringDataCatRepository jpa){
         this.jpa = jpa;
     }
 
     @Override
     public void save(Cat cat){
-
+        jpa.save(cat);
     }
 
     @Override
     public void saveCats(List<Cat> cats){
-
+        jpa.saveAll(cats);
     }
 
     @Override
     public List<Cat> getCats(){
-        return List.of();
+        return jpa.findAll();
+    }
+
+    @Override  //console app
+    public List<Cat> getCatsFilteredByAgeAndByWeight(int minAge, int maxAge, int minWeight, int maxWeight){
+        return getCatsBySearchRequest(null, minAge, maxAge, minWeight, maxWeight);
     }
 
     @Override
-    public List<Cat> getCatsFilteredByAgeAndByWeight(int minAge, int maxAge, int minWeight, int maxWeight){
-        return List.of();
+    public List<Cat> getCatsBySearchRequest(String catName, Integer minAge, Integer maxAge, Integer minWeight, Integer maxWeight){
+        LocalDate today = LocalDate.now();
+
+        String name = catName == null ? "" : catName.trim();
+        LocalDate bornFrom = maxAge == null
+                ? LocalDate.of(1900, 1, 1)
+                : today.minusYears(maxAge + 1).plusDays(1);
+        LocalDate bornTo = minAge == null ? today : today.minusYears(minAge);
+        double weightFrom = minWeight == null ? 0 : minWeight;
+        double weightTo = maxWeight == null ? Double.MAX_VALUE : maxWeight;
+
+        return jpa.findByNameContainingIgnoreCaseAndDateOfBirthBetweenAndWeightInKilosBetween(
+                name, bornFrom, bornTo, weightFrom, weightTo);
     }
 
     @Override
@@ -44,10 +62,6 @@ public class JpaCatRepositoryAdapter implements CatRepository{
         return List.of();
     }
 
-    @Override
-    public List<Cat> getCatsBySearchRequest(String catName, Integer minAge, Integer maxAge, Integer minWeight, Integer maxWeight){
-        return List.of();
-    }
 
     @Override
     public Optional<Cat> getCatById(CatId id){
