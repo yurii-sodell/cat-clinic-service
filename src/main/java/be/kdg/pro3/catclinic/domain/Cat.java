@@ -15,7 +15,7 @@ public class Cat{
     @Embedded
     @AttributeOverride(name = "id", column = @Column(name = "owner_id",
             insertable = false, updatable = false, nullable = false))
-    private CatOwnerId BelongingOwnerId;
+    private CatOwnerId belongingOwnerId;
 
     @ElementCollection
     @CollectionTable(name = "prescriptions",
@@ -71,7 +71,7 @@ public class Cat{
         this.catId = catId;
         this.visits = visits;
         this.isHospitalized = isHospitalized;
-        this.BelongingOwnerId = belongingOwnerId;
+        this.belongingOwnerId = belongingOwnerId;
 
         setName(name);
         setDateOfBirth(dateOfBirth);
@@ -149,7 +149,7 @@ public class Cat{
                 this.visits,
                 this.isHospitalized ? "Hospitalized" : "Not hospitalized",
                 this.photo,
-                this.BelongingOwnerId
+                this.belongingOwnerId
         );
 
     }

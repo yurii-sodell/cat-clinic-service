@@ -7,7 +7,6 @@ import be.kdg.pro3.catclinic.domain.MedicationId;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -59,27 +58,26 @@ public class JpaCatRepositoryAdapter implements CatRepository{
 
     @Override
     public List<Cat> getCatsFilteredByMedicationId(MedicationId medicationId){
-        return List.of();
+        return jpa.findAllByMedicationId(medicationId);
     }
-
 
     @Override
     public Optional<Cat> getCatById(CatId id){
-        return Optional.empty();
+        return jpa.findById(id);
     }
 
     @Override
     public List<Cat> getCatByName(String name){
-        return List.of();
+        return jpa.findByName(name);
     }
 
     @Override
     public List<Cat> getCatByIdOfOwner(CatOwnerId id){
-        return List.of();
+        return jpa.findByBelongingOwnerId(id);
     }
 
     @Override
     public void deleteCatWithAllPrescriptions(CatId catId){
-
+        jpa.deleteById(catId);
     }
 }
