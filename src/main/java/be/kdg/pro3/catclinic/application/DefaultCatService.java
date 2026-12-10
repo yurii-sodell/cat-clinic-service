@@ -9,6 +9,7 @@ import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@Profile({"list", "jpa"})
 public class DefaultCatService implements CatService{
     private final CatRepository catRepository;
     private final MedicationRepository medicationRepository;
@@ -59,6 +61,7 @@ public class DefaultCatService implements CatService{
     }
 
     @Override
+    @Transactional
     public void updateCat(CatId catsId, CatEditForm catEditForm) throws CatNotFoundException, IllegalArgumentException{
         Optional<Cat> found = catRepository.getCatById(catsId);
         if(found.isEmpty()) throw new CatNotFoundException();

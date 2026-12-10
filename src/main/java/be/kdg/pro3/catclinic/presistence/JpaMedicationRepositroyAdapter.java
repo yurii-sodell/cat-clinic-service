@@ -2,11 +2,15 @@ package be.kdg.pro3.catclinic.presistence;
 
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
+@Profile("jpa")
 public class JpaMedicationRepositroyAdapter implements MedicationRepository{
     private JpaMedicationrepository jpaMedicationrepository;
 

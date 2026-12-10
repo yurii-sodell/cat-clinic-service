@@ -9,13 +9,14 @@ import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
 
-@Profile("list")
+@Profile({"list", "jpa"})
 @Service
 public class DefaultPrescriptionsService implements PrescriptionService{
     private MedicationRepository medicationRepository;
@@ -41,6 +42,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     }
 
     @Override
+    @Transactional
     public void assignMedicationFor(CatId catId, MedicationId medicationId)
             throws CatNotFoundException, MedicationNotFoundException{
         //not a best solution, but we don't have subtable that would solve many to many, so it is what it is

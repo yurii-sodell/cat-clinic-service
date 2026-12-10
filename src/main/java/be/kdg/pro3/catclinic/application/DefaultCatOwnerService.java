@@ -4,6 +4,7 @@ import be.kdg.pro3.catclinic.domain.*;
 import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@Profile({"list", "jpa"})
 public class DefaultCatOwnerService implements CatOwnerService{
     private final CatOwnerRepository catOwnerRepository;
     private final CatRepository catRepository;
