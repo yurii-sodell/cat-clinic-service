@@ -14,7 +14,7 @@ import java.util.*;
 public class Medication{
 
     @EmbeddedId
-    @AttributeOverride(name = "id", column = @Column(name = "product_id"))
+    @AttributeOverride(name = "id", column = @Column(name = "medication_id"))
     private MedicationId medicationId;
 
     @Column(name = "title", nullable = false, length = 100)

@@ -13,16 +13,16 @@ import java.util.*;
 public class Cat{
     @Getter
     @Embedded
-    @AttributeOverride(name = "value", column = @Column(name = "belonging_owner_id"))
+    @AttributeOverride(name = "id", column = @Column(name = "owner_id",
+            insertable = false, updatable = false, nullable = false))
     private CatOwnerId BelongingOwnerId;
 
     @ElementCollection
     @CollectionTable(name = "prescriptions",
-            joinColumns = @JoinColumn(name = "cat_id"))
-    @MapKeyJoinColumn(name = "medication_id")
+            joinColumns = @JoinColumn(name = "cat_id", nullable = false))
+    @MapKeyJoinColumn(name = "medication_id", nullable = false)
     @Column(name = "quantity", nullable = false)
     private Map<Medication, Integer> medicationsThatWasAssignedToCat = new HashMap<>();
-
 
     @Getter
     @EmbeddedId
@@ -30,19 +30,32 @@ public class Cat{
     private CatId catId;
 
     @Getter
+    @Column(name="name", nullable = false, length = 100)
     private String name;
+
     @Getter
+    @Column(name="date_of_birth", nullable = false, length = 100)
     private LocalDate dateOfBirth;
+
     @Getter
+    @Enumerated(EnumType.STRING)
+    @Column(name="gender", nullable = false, length = 100)
     private Gender gender;
 
     @Getter
+    @Column(name="weight_in_kilos", nullable = false)
     private double weightInKilos;
+
     @Getter
+    @Column(name="visits", nullable = false)
     private int visits;
+
     @Getter
+    @Column(name="is_hospitalized", nullable = false)
     private boolean isHospitalized;
+
     @Getter
+    @Column(name="photo", nullable = false)
     private String photo;
 
     protected Cat(){

@@ -35,6 +35,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
         HashMap<Medication, Integer> prescr = new HashMap<>();
 
         cat.getMedicationsThatWasAssignedToCat()
+                .keySet()
                 .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
         return  new GroupedPrescriptionResponseEntity(prescr);
     }

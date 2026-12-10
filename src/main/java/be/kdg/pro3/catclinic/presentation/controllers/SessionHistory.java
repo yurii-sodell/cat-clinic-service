@@ -1,4 +1,4 @@
-package be.kdg.pro3.catclinic.domain;
+package be.kdg.pro3.catclinic.presentation.controllers;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;

@@ -5,14 +5,18 @@ import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Getter
 @Table(name = "cat_owners")
 public class CatOwner{
     @EmbeddedId
-    @AttributeOverride(name ="owner_id", column = @Column(name = "owner_id", nullable = false))
+    @AttributeOverride(name ="id", column = @Column(name = "owner_id", nullable = false))
     private CatOwnerId ownerId;
     @Column(name="name", nullable = false, length = 100)
     private String name;
@@ -34,6 +38,10 @@ public class CatOwner{
     @Enumerated(EnumType.STRING)
     private PreferredCommunicationLanguage preferredCommunicationLanguage;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "owner_id", nullable = false)
+    private Set<Cat> cats = new HashSet<>();
+
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,
                     CatOwnerId ownerId, String ownerPersonsPhone, String photoOfOwnersIdCard,
                     PreferredCommunicationLanguage preferredCommunicationLanguage,
@@ -50,6 +58,10 @@ public class CatOwner{
         this.smokesAtHome = smokesAtHome;
     }
     protected CatOwner(){}
+
+    public void addCat(Cat cat){
+        cats.add(cat);
+    }
 
     @Override
     public String toString(){
