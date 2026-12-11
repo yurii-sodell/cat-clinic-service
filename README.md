@@ -13,9 +13,8 @@ DB_USER=username
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=h2'
 
 ##### H2 + Hibernate + DataFactory
-```bash
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=hibernate --spring.sql.init.mode=never --db.autofill=true'
-```
+
 ##### In-memory lists + DataFactory
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=list'
 
