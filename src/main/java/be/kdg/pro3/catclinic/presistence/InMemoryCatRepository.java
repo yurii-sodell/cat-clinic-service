@@ -75,7 +75,7 @@ public class InMemoryCatRepository implements CatRepository{
     @Override
     public List<Cat> getCatByIdOfOwner(CatOwnerId id){
         return cats.stream()
-                .filter(cat -> cat.getBelongingOwnerId().equals(id))
+                .filter(cat -> cat.getOwnerId().equals(id))
                 .toList();
     }
 

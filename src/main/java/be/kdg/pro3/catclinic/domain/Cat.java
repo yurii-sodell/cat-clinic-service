@@ -1,44 +1,83 @@
 package be.kdg.pro3.catclinic.domain;
 
+import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
+@Entity
+@Table(name = "cats")
 public class Cat{
-    @Getter private String name;
-    @Getter private LocalDate dateOfBirth;
-    @Getter private Gender gender;
-    @Getter private CatId catId;
-    @Getter private double weightInKilos;
-    @Getter private int visits;
-    @Getter private boolean isHospitalized;
-    @Getter private String photo;
-    @Getter private CatOwnerId BelongingOwnerId;
-    private final List<Medication> medicationsThatWasAssignedToCat;
+    @Getter
+    @Embedded
+    @AttributeOverride(name = "id", column = @Column(name = "owner_id", nullable = false))
+    private CatOwnerId ownerId;
+
+    @ElementCollection
+    @CollectionTable(name = "prescriptions",
+            joinColumns = @JoinColumn(name = "cat_id", nullable = false))
+    @MapKeyJoinColumn(name = "medication_id", nullable = false)
+    @Column(name = "quantity", nullable = false)
+    private Map<Medication, Integer> medicationsThatWasAssignedToCat = new HashMap<>();
+
+    @Getter
+    @EmbeddedId
+    @AttributeOverride(name="id", column = @Column(name = "cat_id", nullable = false))
+    private CatId catId;
+
+    @Getter
+    @Column(name="name", nullable = false, length = 100)
+    private String name;
+
+    @Getter
+    @Column(name="date_of_birth", nullable = false, length = 100)
+    private LocalDate dateOfBirth;
+
+    @Getter
+    @Enumerated(EnumType.STRING)
+    @Column(name="gender", nullable = false, length = 100)
+    private Gender gender;
+
+    @Getter
+    @Column(name="weight_in_kilos", nullable = false)
+    private double weightInKilos;
+
+    @Getter
+    @Column(name="visits", nullable = false)
+    private int visits;
+
+    @Getter
+    @Column(name="is_hospitalized", nullable = false)
+    private boolean isHospitalized;
+
+    @Getter
+    @Column(name="photo", nullable = false)
+    private String photo;
+
+    protected Cat(){
+
+    }
 
     public Cat(String name, LocalDate dateOfBirth, Gender gender, CatId catId,
                double weightInKilos, int visits, boolean isHospitalized,
-               String photo, CatOwnerId belongingOwnerId){
+               String photo, CatOwnerId ownerId){
         if(catId == null) throw new IllegalArgumentException("Cat id cannot be null");
-        if(belongingOwnerId == null) throw new IllegalArgumentException("Cat owners ids cannot be null");
+        if(ownerId == null) throw new IllegalArgumentException("Cat owners ids cannot be null");
         if(visits < 0) throw new IllegalArgumentException("Visits cannot be less then null");
         this.catId = catId;
         this.visits = visits;
         this.isHospitalized = isHospitalized;
-        this.BelongingOwnerId = belongingOwnerId;
+        this.ownerId = ownerId;
 
         setName(name);
         setDateOfBirth(dateOfBirth);
         setGender(gender);
         setWeightInKilos(weightInKilos);
         setPhoto(photo);
-        this.medicationsThatWasAssignedToCat = new ArrayList<>();
+        this.medicationsThatWasAssignedToCat = new HashMap<>();
     }
 
     public void setDateOfBirth(LocalDate dateOfBirth){
@@ -69,19 +108,19 @@ public class Cat{
     }
 
     public void prescribe(Medication medication){
-        this.medicationsThatWasAssignedToCat.add(medication);
+        this.medicationsThatWasAssignedToCat.merge(medication, 1, Integer::sum);
     }
 
-    public long getAge() {
+    public long getAge(){
         return ChronoUnit.YEARS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public long getAgeInWeeks() {
+    public long getAgeInWeeks(){
         return ChronoUnit.WEEKS.between(this.dateOfBirth, LocalDate.now());
     }
 
-    public List<Medication> getMedicationsThatWasAssignedToCat(){
-        return Collections.unmodifiableList(medicationsThatWasAssignedToCat);
+    public Map<Medication, Integer> getMedicationsThatWasAssignedToCat(){
+        return Collections.unmodifiableMap(medicationsThatWasAssignedToCat);
     }
 
     @Override
@@ -109,7 +148,7 @@ public class Cat{
                 this.visits,
                 this.isHospitalized ? "Hospitalized" : "Not hospitalized",
                 this.photo,
-                this.BelongingOwnerId
+                this.ownerId
         );
 
     }

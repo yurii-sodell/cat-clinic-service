@@ -47,7 +47,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public Optional<Medication> getMedicationIdByName(String name){
+    public Optional<Medication> getMedicationByName(String name){
         return medications.stream().filter(medication ->
                 medication.getTitle().equalsIgnoreCase(name))
                 .findAny();
@@ -56,7 +56,7 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     @Override
     public Optional<Medication> getMedicationById(MedicationId medicationId){
         return medications.stream()
-                .filter(medication -> medication.getProductId().equals(medicationId))
+                .filter(medication -> medication.getMedicationId().equals(medicationId))
                 .findAny();
     }
 

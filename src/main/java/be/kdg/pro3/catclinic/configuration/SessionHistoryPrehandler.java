@@ -1,6 +1,6 @@
 package be.kdg.pro3.catclinic.configuration;
 
-import be.kdg.pro3.catclinic.domain.SessionHistory;
+import be.kdg.pro3.catclinic.presentation.controllers.SessionHistory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
