@@ -51,7 +51,7 @@ CREATE TABLE cat_owners
         CONSTRAINT nn_cat_owners_registration_date NOT NULL,
     smokes_at_home                   BOOLEAN          DEFAULT FALSE
         CONSTRAINT nn_cat_owners_smokes_at_home NOT NULL,
-    preferred_communication_language VARCHAR(30)
+    preferred_communication_language VARCHAR(10)
         CONSTRAINT nn_cat_owners_language NOT NULL
         CONSTRAINT ch_preffered_communication_language CHECK (
             preferred_communication_language IN ('NL', 'FR', 'DE', 'EN', 'OTHER'))
@@ -60,7 +60,7 @@ CREATE TABLE cat_owners
 
 CREATE TABLE medications
 (
-    product_id                            UUID
+    medication_id                            UUID
         CONSTRAINT pk_medications PRIMARY KEY,
     title                                 VARCHAR(100)
         CONSTRAINT nn_medications_title NOT NULL
@@ -95,6 +95,6 @@ CREATE TABLE prescriptions
         CONSTRAINT ch_cat_medications_quantity CHECK (quantity > 0),
     medication_id UUID
         CONSTRAINT nn_cat_medications_medication_id NOT NULL
-        CONSTRAINT fk_cat_medications_medications REFERENCES medications (product_id) ON DELETE CASCADE,
+        CONSTRAINT fk_cat_medications_medications REFERENCES medications (medication_id) ON DELETE CASCADE,
     CONSTRAINT pk_cat_medications_pr PRIMARY KEY (cat_id, medication_id)
 );

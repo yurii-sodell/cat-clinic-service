@@ -7,7 +7,7 @@ VALUES ('a0000000-0000-0000-0000-000000000001', 'Emma',   'Johnson',  85.5,  2, 
        ('a0000000-0000-0000-0000-000000000003', 'Sofia',  'Martinez', 74.3,  1, '+32 493 345 678', 'id_martinez.jpg', DATE '2021-02-27', FALSE, 'NL'),
        ('a0000000-0000-0000-0000-000000000004', 'Noah',   'De Smet',  110.8, 3, '+32 478 456 789', 'id_desmet.jpg',   DATE '2018-11-09', FALSE, 'FR');
 
-INSERT INTO medications (product_id, title, price, weeks_after_birth_to_start_medication,
+INSERT INTO medications (medication_id, title, price, weeks_after_birth_to_start_medication,
                          market_release_date, medication_type, is_prescription_needed,
                          can_be_gifted_on_cats_birthday, photo)
 VALUES ('d0000000-0000-0000-0000-000000000001', 'Amoxicillin',       2.50,  4, DATE '2015-06-01', 'PILLS',     TRUE,  FALSE, 'amoxicillin.jpg'),

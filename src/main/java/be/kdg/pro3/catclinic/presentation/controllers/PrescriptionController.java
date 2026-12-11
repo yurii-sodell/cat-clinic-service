@@ -20,8 +20,6 @@ public class PrescriptionController{
         this.service = service;
     }
 
-     //since many to many is not solved I cannot add like expiration date
-    //to make some of prescriptions expirable
      @GetMapping("/{id}")
     public String showActivePrescriptions(
              @PathVariable("id") CatId catId,

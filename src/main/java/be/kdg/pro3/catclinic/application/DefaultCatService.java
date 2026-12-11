@@ -5,10 +5,10 @@ import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
-import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -36,9 +36,9 @@ public class DefaultCatService implements CatService{
 
     @Override
     public List<Cat> getCatsFilteredByMedicationName(String medicationName){
-        Optional<Medication> medication = medicationRepository.getMedicationIdByName(medicationName);
+        Optional<Medication> medication = medicationRepository.getMedicationByName(medicationName);
         if(medication.isEmpty()) return List.of();
-        return catRepository.getCatsFilteredByMedicationId(medication.get().getProductId());
+        return catRepository.getCatsFilteredByMedicationId(medication.get().getMedicationId());
     }
 
     @Override
@@ -59,6 +59,7 @@ public class DefaultCatService implements CatService{
     }
 
     @Override
+    @Transactional
     public void updateCat(CatId catsId, CatEditForm catEditForm) throws CatNotFoundException, IllegalArgumentException{
         Optional<Cat> found = catRepository.getCatById(catsId);
         if(found.isEmpty()) throw new CatNotFoundException();

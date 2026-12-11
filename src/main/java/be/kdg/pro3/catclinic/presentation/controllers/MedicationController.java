@@ -21,7 +21,7 @@ import java.util.List;
 @Slf4j
 public class MedicationController{
     private final MedicationService medicationService;
-    private MedicationService service;
+    private final MedicationService service;
 
     public MedicationController(MedicationService service, MedicationService medicationService){
         this.service = service;

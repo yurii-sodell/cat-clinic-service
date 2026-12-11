@@ -42,7 +42,7 @@
                 </td>
                 <td class="py-3 px-4 text-end">
 
-                    <form th:action="@{/medications/{id}(id=${medication.productId})}" th:method="delete">
+                    <form th:action="@{/medications/{id}(id=${medication.medicationId})}" th:method="delete">
                         <input type="hidden" name="_method" value="delete"/>
                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Delete</button>
                     </form>
