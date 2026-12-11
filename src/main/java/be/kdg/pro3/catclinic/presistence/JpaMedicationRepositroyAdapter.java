@@ -2,6 +2,7 @@ package be.kdg.pro3.catclinic.presistence;
 
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
@@ -12,54 +13,56 @@ import java.util.Optional;
 @Repository
 @Profile("jpa")
 public class JpaMedicationRepositroyAdapter implements MedicationRepository{
-    private SpringDataMedicationrepository jpaMedicationrepository;
+    private SpringDataMedicationrepository jpa;
 
     public JpaMedicationRepositroyAdapter(SpringDataMedicationrepository jpaMedicationrepository){
-        this.jpaMedicationrepository = jpaMedicationrepository;
+        this.jpa = jpaMedicationrepository;
     }
 
     @Override
     public void save(Medication medication){
-
+        jpa.save(medication);
     }
 
     @Override
     public void saveMedications(List<Medication> medications){
-
+        jpa.saveAll(medications);
     }
 
     @Override
     public List<Medication> getMedications(){
-        return List.of();
+        return jpa.findAll();
     }
 
     @Override
     public List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded){
-        return List.of();
+        return jpa.getMedicationsByIsPrescriptionNeeded(isPrescriptionNeeded);
     }
 
     @Override
     public List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice){
-        return List.of();
+        return jpa.findAllByPriceIsBetween(minPrice, maxPrice);
     }
 
     @Override
-    public Optional<Medication> getMedicationIdByName(String name){
-        return Optional.empty();
+    public Optional<Medication> getMedicationByName(String name){
+        return jpa.findByTitleIsIgnoreCase(name);
     }
 
     @Override
     public Optional<Medication> getMedicationById(MedicationId medicationId){
-        return Optional.empty();
+        return jpa.findById(medicationId);
     }
 
     @Override
     public List<Medication> getMedicationsByAgeAllowance(long weeks){
-        return List.of();
+        return jpa.findByWeeksAfterBirthToStartMedicationLessThanEqual(weeks);
     }
 
     @Override
+    @Transactional
     public void deleteMedicationById(MedicationId id){
-
+        jpa.deletePrescriptions(id);
+        jpa.deleteById(id);
     }
 }

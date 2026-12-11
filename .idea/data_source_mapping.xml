@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/src/main/resources/data.sql" value="d045ba3e-73c4-4b76-9d09-37388d2c34ca" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/schema.sql" value="d045ba3e-73c4-4b76-9d09-37388d2c34ca" />
   </component>
 </project>

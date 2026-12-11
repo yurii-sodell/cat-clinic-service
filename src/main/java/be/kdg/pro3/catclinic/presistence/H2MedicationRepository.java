@@ -84,7 +84,7 @@ public class H2MedicationRepository implements MedicationRepository{
     }
 
     @Override
-    public Optional<Medication> getMedicationIdByName(String name){
+    public Optional<Medication> getMedicationByName(String name){
         return client.sql("SELECT * FROM medications WHERE LOWER(title) = LOWER(:title) LIMIT 1")
                 .param("title", name.trim())
                 .query(medicationRowMapper)

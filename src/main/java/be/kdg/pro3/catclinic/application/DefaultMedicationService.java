@@ -13,7 +13,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
-@Profile({"list", "jpa"})
 public class DefaultMedicationService implements MedicationService{
     private final MedicationRepository medicationRepository;
     public DefaultMedicationService(MedicationRepository medicationRepository){

@@ -5,20 +5,20 @@ import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 
 @Component
 @ConditionalOnProperty(name = "db.autofill", havingValue = "true")
-@Profile("list")
+@Profile({"list", "jpa"})
+@Slf4j
 public class DataFactory{
     private final CatOwnerRepository catOwnerRepository;
     private final MedicationRepository medicationRepository;
@@ -28,6 +28,7 @@ public class DataFactory{
         this.catRepository = catRepository;
         this.medicationRepository = medicationRepository;
         this.catOwnerRepository = catOwnerRepository;
+        log.info("Data seeder is called");
     }
 
     private static void prescribe(Cat cat, Medication medication){
@@ -89,20 +90,12 @@ public class DataFactory{
         Cat cat10 = new Cat("Shadow", LocalDate.of(2016, 4, 8), Gender.MALE, CatId.random(),
                 8.9, 11, true, "shadow.jpg", ownerId4);
 
-
-//        catOwner1.getCats().addAll(List.of(cat1.getCatId(), cat2.getCatId(), cat3.getCatId()));
-//        catOwner2.getCats().addAll(List.of(cat4.getCatId(), cat5.getCatId()));
-//        catOwner3.getCats().addAll(List.of(cat6.getCatId(), cat7.getCatId(), cat11.getCatId()));
-//        catOwner4.getCats().addAll(List.of(cat8.getCatId(), cat9.getCatId(), cat10.getCatId()));
-
-        catOwnerRepository.saveOwners(List.of(catOwner1, catOwner2, catOwner3, catOwner4));
-
         Medication Amoxicillin =
                 new Medication("Amoxicillin", BigDecimal.valueOf(2.50), MedicationId.random(),
                         4, LocalDate.of(2015, 6, 1), MedicationType.PILLS,
                         true, false, "amoxicillin.jpg");
 
-        Medication FrontlinePlus = new Medication("Frontline Plus", BigDecimal.valueOf(24.99),MedicationId.random() ,
+        Medication FrontlinePlus = new Medication("Frontline Plus", BigDecimal.valueOf(24.99), MedicationId.random(),
                 8, LocalDate.of(2010, 3, 15), MedicationType.OINTMENT,
                 false, false, "frontline.jpg");
 
@@ -130,22 +123,20 @@ public class DataFactory{
                 0, LocalDate.of(2020, 2, 17), MedicationType.POWDER,
                 false, true, "hillszd.jpg");
 
+
         medicationRepository.saveMedications(List.of(
                 Amoxicillin, FrontlinePlus, Metacam, Revolution, VitaminCatTreats,
                 Panacur, ConvenIa, HillsZD));
-
-        catRepository.saveCats(List.of(
-                cat1, cat2, cat3, cat4, cat5, cat6, cat7, cat8, cat9, cat10, cat11));
 
         prescribe(cat1, VitaminCatTreats);
         prescribe(cat2, VitaminCatTreats);
         prescribe(cat3, Metacam);
 
         prescribe(cat4, Panacur);
-        prescribe(cat4, Panacur); //twice to check
-        prescribe(cat4, Panacur); //twice to check
-        prescribe(cat4, Panacur); //twice to check
-        prescribe(cat4, Panacur); //twice to check
+        prescribe(cat4, Panacur);
+        prescribe(cat4, Panacur);
+        prescribe(cat4, Panacur);
+        prescribe(cat4, Panacur);
 
         prescribe(cat5, FrontlinePlus);
         prescribe(cat6, Amoxicillin);
@@ -155,6 +146,18 @@ public class DataFactory{
         prescribe(cat9, VitaminCatTreats);
         prescribe(cat10, Metacam);
         prescribe(cat10, Panacur);
+
+
+        catOwner1.addCats(List.of(cat1, cat2, cat3));
+        catOwner2.addCats(List.of(cat4, cat5));
+        catOwner3.addCats(List.of(cat6, cat7, cat11));
+        catOwner4.addCats(List.of(cat8, cat9, cat10));
+
+
+        catOwnerRepository.saveOwners(List.of(catOwner1, catOwner2, catOwner3, catOwner4));
+
+        catRepository.saveCats(List.of(
+                cat1, cat2, cat3, cat4, cat5, cat6, cat7, cat8, cat9, cat10, cat11));
     }
 
 }

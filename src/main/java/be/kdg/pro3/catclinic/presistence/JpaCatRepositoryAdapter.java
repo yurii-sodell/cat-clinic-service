@@ -73,7 +73,7 @@ public class JpaCatRepositoryAdapter implements CatRepository{
 
     @Override
     public List<Cat> getCatByIdOfOwner(CatOwnerId id){
-        return jpa.findByBelongingOwnerId(id);
+        return jpa.findByOwnerId(id);
     }
 
     @Override

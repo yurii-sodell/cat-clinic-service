@@ -33,12 +33,12 @@ public class DefaultPrescriptionsService implements PrescriptionService{
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
 
-        HashMap<Medication, Integer> prescr = new HashMap<>();
-
-        cat.getMedicationsThatWasAssignedToCat()
-                .keySet()
-                .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
-        return  new GroupedPrescriptionResponseEntity(prescr);
+//        HashMap<Medication, Integer> prescr = new HashMap<>();
+//
+//        cat.getMedicationsThatWasAssignedToCat()
+//                .keySet()
+//                .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
+        return  new GroupedPrescriptionResponseEntity(cat.getMedicationsThatWasAssignedToCat());
     }
 
     @Override

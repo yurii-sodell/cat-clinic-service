@@ -62,7 +62,7 @@ public class H2CatRepository implements CatRepository{
                 .param("visits", cat.getVisits())
                 .param("is_hospitalized", cat.isHospitalized())
                 .param("photo", cat.getPhoto())
-                .param("belonging_owner_id", cat.getBelongingOwnerId().id())
+                .param("belonging_owner_id", cat.getOwnerId().id())
                 .update();
     }
 

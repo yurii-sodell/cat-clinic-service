@@ -13,9 +13,8 @@ import java.util.*;
 public class Cat{
     @Getter
     @Embedded
-    @AttributeOverride(name = "id", column = @Column(name = "owner_id",
-            insertable = false, updatable = false, nullable = false))
-    private CatOwnerId belongingOwnerId;
+    @AttributeOverride(name = "id", column = @Column(name = "owner_id", nullable = false))
+    private CatOwnerId ownerId;
 
     @ElementCollection
     @CollectionTable(name = "prescriptions",
@@ -64,14 +63,14 @@ public class Cat{
 
     public Cat(String name, LocalDate dateOfBirth, Gender gender, CatId catId,
                double weightInKilos, int visits, boolean isHospitalized,
-               String photo, CatOwnerId belongingOwnerId){
+               String photo, CatOwnerId ownerId){
         if(catId == null) throw new IllegalArgumentException("Cat id cannot be null");
-        if(belongingOwnerId == null) throw new IllegalArgumentException("Cat owners ids cannot be null");
+        if(ownerId == null) throw new IllegalArgumentException("Cat owners ids cannot be null");
         if(visits < 0) throw new IllegalArgumentException("Visits cannot be less then null");
         this.catId = catId;
         this.visits = visits;
         this.isHospitalized = isHospitalized;
-        this.belongingOwnerId = belongingOwnerId;
+        this.ownerId = ownerId;
 
         setName(name);
         setDateOfBirth(dateOfBirth);
@@ -149,7 +148,7 @@ public class Cat{
                 this.visits,
                 this.isHospitalized ? "Hospitalized" : "Not hospitalized",
                 this.photo,
-                this.belongingOwnerId
+                this.ownerId
         );
 
     }

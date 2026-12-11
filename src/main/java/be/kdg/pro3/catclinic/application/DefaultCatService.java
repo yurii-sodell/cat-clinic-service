@@ -5,7 +5,6 @@ import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
-import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
@@ -17,7 +16,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@Profile({"list", "jpa"})
 public class DefaultCatService implements CatService{
     private final CatRepository catRepository;
     private final MedicationRepository medicationRepository;
@@ -38,7 +36,7 @@ public class DefaultCatService implements CatService{
 
     @Override
     public List<Cat> getCatsFilteredByMedicationName(String medicationName){
-        Optional<Medication> medication = medicationRepository.getMedicationIdByName(medicationName);
+        Optional<Medication> medication = medicationRepository.getMedicationByName(medicationName);
         if(medication.isEmpty()) return List.of();
         return catRepository.getCatsFilteredByMedicationId(medication.get().getMedicationId());
     }

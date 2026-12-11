@@ -16,7 +16,7 @@ import java.util.Set;
 @Table(name = "cat_owners")
 public class CatOwner{
     @EmbeddedId
-    @AttributeOverride(name ="id", column = @Column(name = "owner_id", nullable = false))
+    @AttributeOverride(name ="id", column = @Column(name = "owner_id", nullable = false, insertable = false, updatable = false))
     private CatOwnerId ownerId;
     @Column(name="name", nullable = false, length = 100)
     private String name;
@@ -39,8 +39,8 @@ public class CatOwner{
     private PreferredCommunicationLanguage preferredCommunicationLanguage;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "owner_id", nullable = false)
-    private Set<Cat> cats = new HashSet<>();
+    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    private Set<Cat> cats  = new HashSet<>();
 
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,
                     CatOwnerId ownerId, String ownerPersonsPhone, String photoOfOwnersIdCard,
@@ -61,6 +61,10 @@ public class CatOwner{
 
     public void addCat(Cat cat){
         cats.add(cat);
+    }
+
+    public void addCats(List<Cat> cat){
+        cats.addAll(cat);
     }
 
     @Override
