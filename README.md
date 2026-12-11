@@ -12,9 +12,10 @@ DB_USER=username
 ##### H2 + schema.sql + data.sql
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=h2'
 
-##### H2 + Hibernate + data.sql
-./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=hibernate'
-
+##### H2 + Hibernate + DataFactory
+```bash
+./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=hibernate --spring.sql.init.mode=never --db.autofill=true'
+```
 ##### In-memory lists + DataFactory
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=list'
 
@@ -24,8 +25,8 @@ DB_USER=username
 ##### Postgres, recreate tables (wipes data)
 ./gradlew bootRun --args='--spring.profiles.active=prod --spring.jpa.hibernate.ddl-auto=create'
 
-##### Postgres, recreate tables and fill them (wipes data)
-./gradlew bootRun --args='--spring.profiles.active=prod --spring.jpa.hibernate.ddl-auto=create --db.autofill=true'
-
 ##### Postgres, fill existing empty tables
 ./gradlew bootRun --args='--spring.profiles.active=prod --db.autofill=true'
+
+##### Postgres, recreate tables and fill them (wipes data)
+./gradlew bootRun --args='--spring.profiles.active=prod --spring.jpa.hibernate.ddl-auto=create --db.autofill=true'
