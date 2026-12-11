@@ -13,7 +13,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
 import java.util.List;
 
 @Profile({"list", "jpa"})
@@ -27,17 +26,10 @@ public class DefaultPrescriptionsService implements PrescriptionService{
         this.medicationRepository = medicationRepository;
     }
 
-    //still not the best solution, could be better with subtable
     @Override
     public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
-
-//        HashMap<Medication, Integer> prescr = new HashMap<>();
-//
-//        cat.getMedicationsThatWasAssignedToCat()
-//                .keySet()
-//                .forEach(medication -> prescr.merge(medication, 1, Integer::sum));
         return  new GroupedPrescriptionResponseEntity(cat.getMedicationsThatWasAssignedToCat());
     }
 
@@ -45,7 +37,6 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     @Transactional
     public void assignMedicationFor(CatId catId, MedicationId medicationId)
             throws CatNotFoundException, MedicationNotFoundException{
-        //not a best solution, but we don't have subtable that would solve many to many, so it is what it is
 
         Medication medication = medicationRepository.getMedicationById(medicationId)
                 .orElseThrow(MedicationNotFoundException::new);
@@ -53,7 +44,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
                 .orElseThrow(CatNotFoundException::new);
 
         cat.prescribe(medication);
-        catRepository.save(cat); //tbh we don't even need it, since here it will work on "list" profile, so it is just a reference
+        catRepository.save(cat);
     }
 
     @Override
