@@ -8,6 +8,8 @@ import be.kdg.pro3.catclinic.application.MedicationService;
 import be.kdg.pro3.catclinic.presentation.web.MedicationRegistrationForm;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -29,9 +31,10 @@ public class MedicationController{
     }
 
     @GetMapping
-    public String showMedication(Model model){
+    public String showMedication(Model model,
+                                 @PageableDefault(size=9)Pageable pageable){
         log.info("All medications request entered");
-        List<Medication> list = service.getAllMedications();
+        List<Medication> list = service.getAllMedicationsPaged(pageable.getPageSize(),pageable.getPageNumber());
         model.addAttribute("medications", list);
         log.info("All medications are successfully returned");
         return "medications";

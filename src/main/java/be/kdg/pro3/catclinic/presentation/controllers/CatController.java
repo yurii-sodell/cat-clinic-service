@@ -24,9 +24,6 @@ import java.util.List;
 public class CatController{
     private CatService catService;
 
-    {
-
-    }
 
     public CatController(CatService catService){
         this.catService = catService;

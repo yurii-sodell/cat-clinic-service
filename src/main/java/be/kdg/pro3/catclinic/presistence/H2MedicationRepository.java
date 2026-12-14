@@ -20,7 +20,7 @@ public class H2MedicationRepository implements MedicationRepository{
     private final RowMapper<Medication> medicationRowMapper = (rs, rowNum) -> new Medication(
             rs.getString("title"),
             rs.getBigDecimal("price"),
-            new MedicationId(rs.getObject("product_id", UUID.class)),
+            new MedicationId(rs.getObject("medication_id", UUID.class)),
             rs.getInt("weeks_after_birth_to_start_medication"),
             rs.getObject("market_release_date", LocalDate.class),
             MedicationType.valueOf(rs.getString("medication_type")),
@@ -35,10 +35,10 @@ public class H2MedicationRepository implements MedicationRepository{
 
     @Override
     public void save(Medication medication){
-        client.sql("MERGE INTO medications (product_id, title, price, weeks_after_birth_to_start_medication, market_release_date, medication_type, is_prescription_needed, can_be_gifted_on_cats_birthday, photo) " +
-                        "KEY (product_id) " +
-                        "VALUES (:product_id, :title, :price, :weeks_after_birth_to_start_medication, :market_release_date, :medication_type, :is_prescription_needed, :can_be_gifted_on_cats_birthday, :photo)")
-                .param("product_id", medication.getMedicationId().id())
+        client.sql("MERGE INTO medications(medication_id, title, price, weeks_after_birth_to_start_medication, market_release_date, medication_type, is_prescription_needed, can_be_gifted_on_cats_birthday, photo) " +
+                        "KEY (medication_id) " +
+                        "VALUES (:medication_id, :title, :price, :weeks_after_birth_to_start_medication, :market_release_date, :medication_type, :is_prescription_needed, :can_be_gifted_on_cats_birthday, :photo)")
+                .param("medication_id", medication.getMedicationId().id())
                 .param("title", medication.getTitle())
                 .param("price", medication.getPrice())
                 .param("weeks_after_birth_to_start_medication", medication.getWeeksAfterBirthToStartMedication())
@@ -112,8 +112,19 @@ public class H2MedicationRepository implements MedicationRepository{
 
     @Override
     public void deleteMedicationById(MedicationId id){
-        client.sql("DELETE FROM medications WHERE product_id = :id")
+        client.sql("DELETE FROM medications WHERE medication_id = :id")
                 .param("id", id.id())
                 .update();
     }
+
+    @Override
+    public List<Medication> getMedicationsPaged(int size, int pageNumber){
+        return client.sql("SELECT * FROM medications OFFSET :offset LIMIT :size")
+                .param("offset", pageNumber*size)
+                .param("size", size)
+                .query(medicationRowMapper)
+                .list();
+    }
+
+
 }

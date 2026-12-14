@@ -73,4 +73,9 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     public void deleteMedicationById(MedicationId id){
         getMedicationById(id).ifPresent(medications::remove);
     }
+
+    @Override
+    public List<Medication> getMedicationsPaged(int size, int pageNumber){
+        return medications.stream().skip(pageNumber * size).limit(size).toList();
+    }
 }

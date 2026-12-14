@@ -10,6 +10,7 @@ import java.util.List;
 
 public interface MedicationService{
     List<Medication> getAllMedications();
+    List<Medication> getAllMedicationsPaged(int page, int offset);
     Medication getMedicationById(MedicationId medicationId);
     List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded);
     List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice);
