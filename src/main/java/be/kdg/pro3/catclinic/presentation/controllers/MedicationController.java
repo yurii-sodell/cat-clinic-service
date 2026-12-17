@@ -32,11 +32,17 @@ public class MedicationController{
 
     @GetMapping
     public String showMedication(Model model,
-                                 @PageableDefault(size=9)Pageable pageable){
-        log.info("All medications request entered");
-        List<Medication> list = service.getAllMedicationsPaged(pageable.getPageSize(),pageable.getPageNumber());
-        model.addAttribute("medications", list);
-        log.info("All medications are successfully returned");
+                                 @PageableDefault(size = 9) Pageable pageable) {
+        int size = pageable.getPageSize();
+        int page = pageable.getPageNumber();
+
+        List<Medication> medications = service.getAllMedicationsPaged(size,  page);
+        int medicationsAmount = service.getTotalAmountOfMedication();
+        int totalPages = medicationsAmount / size;
+
+        model.addAttribute("medications", medications);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
         return "medications";
     }
 

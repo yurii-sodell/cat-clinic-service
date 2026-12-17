@@ -18,4 +18,5 @@ public interface MedicationRepository{
     List<Medication> getMedicationsByAgeAllowance(long weeks);
     void deleteMedicationById(MedicationId id);
     List<Medication> getMedicationsPaged(int size, int pageNumber);
+    int getTotalAmountOfMedications();
 }

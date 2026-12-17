@@ -72,4 +72,9 @@ public class JpaMedicationRepositroyAdapter implements MedicationRepository{
     public List<Medication> getMedicationsPaged(int size, int pageNumber){
         return jpa.findAll(Pageable.ofSize(size).withPage(pageNumber)).toList();
     }
+
+    @Override
+    public int getTotalAmountOfMedications(){
+        return (int) jpa.count();
+    }
 }

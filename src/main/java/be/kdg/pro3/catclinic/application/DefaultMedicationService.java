@@ -55,4 +55,9 @@ public class DefaultMedicationService implements MedicationService{
         medicationRepository.deleteMedicationById(medicationId);
     }
 
+    @Override
+    public int getTotalAmountOfMedication(){
+       return medicationRepository.getTotalAmountOfMedications();
+    }
+
 }

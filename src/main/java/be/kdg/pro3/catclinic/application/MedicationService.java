@@ -19,4 +19,5 @@ public interface MedicationService{
                                MedicationType medicationType, boolean isPrescriptionNeeded,
                                boolean canBeGiftedOnCatsBirthday, String photo);
     void deleteMedication(MedicationId medicationId);
+    int getTotalAmountOfMedication();
 }

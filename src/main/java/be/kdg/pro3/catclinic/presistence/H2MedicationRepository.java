@@ -126,5 +126,10 @@ public class H2MedicationRepository implements MedicationRepository{
                 .list();
     }
 
+    @Override
+    public int getTotalAmountOfMedications(){
+        return (int) client.sql("SELECT COUNT(*) FROM medications").query().singleValue();
+    }
+
 
 }
