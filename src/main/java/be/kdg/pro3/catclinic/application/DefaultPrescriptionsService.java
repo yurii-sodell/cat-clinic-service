@@ -18,8 +18,8 @@ import java.util.List;
 @Profile({"list", "jpa"})
 @Service
 public class DefaultPrescriptionsService implements PrescriptionService{
-    private MedicationRepository medicationRepository;
-    private CatRepository catRepository;
+    private final MedicationRepository medicationRepository;
+    private final CatRepository catRepository;
 
     public DefaultPrescriptionsService(CatRepository catRepository, MedicationRepository medicationRepository){
         this.catRepository = catRepository;

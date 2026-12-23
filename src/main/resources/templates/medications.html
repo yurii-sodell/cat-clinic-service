@@ -9,6 +9,21 @@
 </header>
 
 <main class="container flex-grow-1 py-5">
+
+    <nav th:if="${totalPages > 1}"
+         class="d-flex justify-content-center align-items-center gap-3 mt-4">
+        <a class="btn btn-outline-dark rounded-3"
+           th:classappend="${currentPage == 0} ? 'disabled'"
+           th:href="@{/medications(page=${currentPage - 1})}">&laquo; Prev</a>
+
+        <span class="fw-semibold text-indigo-dark"
+              th:text="${currentPage + 1} + ' / ' + ${totalPages}">1 / 3</span>
+
+        <a class="btn btn-outline-dark rounded-3"
+           th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'"
+           th:href="@{/medications(page=${currentPage + 1})}">Next &raquo;</a>
+    </nav>
+
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <h1 th:text="#{medications.heading}" class="display-6 fw-bold text-indigo-dark mb-0">Medications catalog</h1>
         <a th:href="@{/medications/new}" th:text="#{medications.addnew}"

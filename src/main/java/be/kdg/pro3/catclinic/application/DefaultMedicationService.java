@@ -5,7 +5,6 @@ import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -22,6 +21,11 @@ public class DefaultMedicationService implements MedicationService{
     @Override
     public List<Medication> getAllMedications(){
         return medicationRepository.getMedications();
+    }
+
+    @Override
+    public List<Medication> getAllMedicationsPaged(int page, int offset){
+        return medicationRepository.getMedicationsPaged(page, offset);
     }
 
     @Override
@@ -49,6 +53,11 @@ public class DefaultMedicationService implements MedicationService{
     @Override
     public void deleteMedication(MedicationId medicationId){
         medicationRepository.deleteMedicationById(medicationId);
+    }
+
+    @Override
+    public int getTotalAmountOfMedication(){
+       return medicationRepository.getTotalAmountOfMedications();
     }
 
 }
