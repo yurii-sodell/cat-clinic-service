@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -124,9 +125,16 @@ public class DataFactory{
                 false, true, "hillszd.jpg");
 
 
-        medicationRepository.saveMedications(List.of(
+        List<Medication> medications = new ArrayList<>(List.of(
                 Amoxicillin, FrontlinePlus, Metacam, Revolution, VitaminCatTreats,
                 Panacur, ConvenIa, HillsZD));
+        medications.addAll(extraMedications());
+        medications.addAll(extraMedications());
+        medications.addAll(extraMedications());
+        medications.addAll(extraMedications());
+        medications.addAll(extraMedications());
+        //adding a lot of extra meds to test pagination
+        medicationRepository.saveMedications(medications);
 
         prescribe(cat1, VitaminCatTreats);
         prescribe(cat2, VitaminCatTreats);
@@ -158,6 +166,122 @@ public class DataFactory{
 
         catRepository.saveCats(List.of(
                 cat1, cat2, cat3, cat4, cat5, cat6, cat7, cat8, cat9, cat10, cat11));
+    }
+
+    private static Medication medication(String name, String price, int number, LocalDate date,
+                                         MedicationType type, boolean flag1, boolean flag2, String image) {
+        return new Medication(name, new BigDecimal(price), MedicationId.random(),
+                number, date, type, flag1, flag2, image);
+    }
+
+    private static List<Medication> extraMedications() {
+        return List.of(
+                // PILLS
+                medication("Clavamox", "12.40", 8, LocalDate.of(2001, 3, 12),
+                        MedicationType.PILLS, true, false, "clavamox.jpg"),
+                medication("Marbocyl", "19.90", 16, LocalDate.of(2005, 6, 20),
+                        MedicationType.PILLS, true, false, "marbocyl.jpg"),
+                medication("Doxycycline", "11.20", 12, LocalDate.of(2008, 2, 4),
+                        MedicationType.PILLS, true, false, "doxycycline.jpg"),
+                medication("Metronidazole", "8.60", 8, LocalDate.of(2007, 10, 15),
+                        MedicationType.PILLS, true, false, "metronidazole.jpg"),
+                medication("Prednisolone", "7.90", 12, LocalDate.of(2003, 5, 27),
+                        MedicationType.PILLS, true, false, "prednisolone.jpg"),
+                medication("Cerenia", "27.50", 16, LocalDate.of(2011, 9, 8),
+                        MedicationType.PILLS, true, false, "cerenia.jpg"),
+                medication("Gabapentin", "14.30", 12, LocalDate.of(2014, 1, 22),
+                        MedicationType.PILLS, true, false, "gabapentin.jpg"),
+                medication("Amlodipine", "13.80", 24, LocalDate.of(2012, 7, 30),
+                        MedicationType.PILLS, true, false, "amlodipine.jpg"),
+                medication("Felimazole", "23.60", 24, LocalDate.of(2009, 4, 16),
+                        MedicationType.PILLS, true, false, "felimazole.jpg"),
+                medication("Fortekor", "29.10", 24, LocalDate.of(2006, 11, 3),
+                        MedicationType.PILLS, true, false, "fortekor.jpg"),
+                medication("Mirtazapine", "16.70", 12, LocalDate.of(2015, 3, 19),
+                        MedicationType.PILLS, true, false, "mirtazapine.jpg"),
+                medication("Milbemax", "10.50", 6, LocalDate.of(2004, 8, 11),
+                        MedicationType.PILLS, true, false, "milbemax.jpg"),
+                medication("Drontal", "9.40", 6, LocalDate.of(2002, 12, 5),
+                        MedicationType.PILLS, true, false, "drontal.jpg"),
+                medication("Onsior", "21.80", 16, LocalDate.of(2013, 6, 14),
+                        MedicationType.PILLS, true, false, "onsior.jpg"),
+                // SYRUP
+                medication("Veraflox", "26.40", 6, LocalDate.of(2012, 4, 23),
+                        MedicationType.SYRUP, true, false, "veraflox.jpg"),
+                medication("Clindamycin Drops", "15.60", 8, LocalDate.of(2006, 1, 18),
+                        MedicationType.SYRUP, true, false, "clindamycindrops.jpg"),
+                medication("Semintra", "34.90", 24, LocalDate.of(2013, 2, 7),
+                        MedicationType.SYRUP, true, false, "semintra.jpg"),
+                medication("Lactulose", "8.20", 8, LocalDate.of(2005, 9, 29),
+                        MedicationType.SYRUP, true, false, "lactulose.jpg"),
+                medication("Elura", "48.00", 24, LocalDate.of(2021, 5, 10),
+                        MedicationType.SYRUP, true, false, "elura.jpg"),
+                medication("Thiafeline", "31.50", 24, LocalDate.of(2016, 10, 21),
+                        MedicationType.SYRUP, true, false, "thiafeline.jpg"),
+                medication("Itrafungol", "42.30", 10, LocalDate.of(2009, 3, 2),
+                        MedicationType.SYRUP, true, false, "itrafungol.jpg"),
+                medication("Azithromycin", "17.90", 12, LocalDate.of(2010, 6, 25),
+                        MedicationType.SYRUP, true, false, "azithromycin.jpg"),
+                // INJECTION
+                medication("Solensia", "65.00", 52, LocalDate.of(2021, 2, 15),
+                        MedicationType.INJECTION, true, false, "solensia.jpg"),
+                medication("Depo-Medrol", "22.40", 16, LocalDate.of(2002, 7, 9),
+                        MedicationType.INJECTION, true, false, "depomedrol.jpg"),
+                medication("Buprenorphine", "28.70", 12, LocalDate.of(2007, 4, 3),
+                        MedicationType.INJECTION, true, false, "buprenorphine.jpg"),
+                medication("Insulin Glargine", "54.20", 24, LocalDate.of(2015, 8, 17),
+                        MedicationType.INJECTION, true, false, "insulinglargine.jpg"),
+                medication("ProZinc", "58.90", 24, LocalDate.of(2013, 9, 12),
+                        MedicationType.INJECTION, true, false, "prozinc.jpg"),
+                medication("Darbepoetin", "72.50", 24, LocalDate.of(2017, 1, 26),
+                        MedicationType.INJECTION, true, false, "darbepoetin.jpg"),
+                medication("Adequan", "39.60", 16, LocalDate.of(2011, 5, 5),
+                        MedicationType.INJECTION, true, false, "adequan.jpg"),
+                medication("Cobalamin", "12.10", 8, LocalDate.of(2004, 2, 13),
+                        MedicationType.INJECTION, true, false, "cobalamin.jpg"),
+                medication("Dexamethasone", "10.80", 12, LocalDate.of(2003, 10, 28),
+                        MedicationType.INJECTION, true, false, "dexamethasone.jpg"),
+                medication("Butorphanol", "24.30", 8, LocalDate.of(2008, 12, 1),
+                        MedicationType.INJECTION, true, false, "butorphanol.jpg"),
+                // OINTMENT
+                medication("Advocate", "17.60", 9, LocalDate.of(2007, 3, 21),
+                        MedicationType.OINTMENT, false, false, "advocate.jpg"),
+                medication("Bravecto Spot-on", "36.80", 9, LocalDate.of(2016, 5, 30),
+                        MedicationType.OINTMENT, true, false, "bravectospoton.jpg"),
+                medication("Stronghold Plus", "29.40", 8, LocalDate.of(2017, 7, 14),
+                        MedicationType.OINTMENT, true, false, "strongholdplus.jpg"),
+                medication("Broadline", "27.90", 8, LocalDate.of(2014, 4, 8),
+                        MedicationType.OINTMENT, true, false, "broadline.jpg"),
+                medication("Profender", "19.20", 8, LocalDate.of(2006, 9, 19),
+                        MedicationType.OINTMENT, true, false, "profender.jpg"),
+                medication("Isathal", "18.30", 8, LocalDate.of(2012, 11, 27),
+                        MedicationType.OINTMENT, true, false, "isathal.jpg"),
+                medication("Tobradex", "14.90", 12, LocalDate.of(2010, 1, 11),
+                        MedicationType.OINTMENT, true, false, "tobradex.jpg"),
+                medication("Surolan", "16.20", 12, LocalDate.of(2005, 4, 6),
+                        MedicationType.OINTMENT, true, false, "surolan.jpg"),
+                medication("Mirataz", "44.70", 30, LocalDate.of(2019, 8, 22),
+                        MedicationType.OINTMENT, true, false, "mirataz.jpg"),
+                medication("Terramycin Eye Ointment", "11.70", 4, LocalDate.of(2001, 6, 18),
+                        MedicationType.OINTMENT, true, false, "terramycineyeointment.jpg"),
+                // POWDER
+                medication("FortiFlora", "23.50", 0, LocalDate.of(2008, 3, 31),
+                        MedicationType.POWDER, false, true, "fortiflora.jpg"),
+                medication("L-Lysine", "13.20", 0, LocalDate.of(2009, 9, 7),
+                        MedicationType.POWDER, false, true, "llysine.jpg"),
+                medication("Ipakitine", "25.80", 0, LocalDate.of(2011, 12, 2),
+                        MedicationType.POWDER, false, true, "ipakitine.jpg"),
+                medication("Cosequin", "28.60", 0, LocalDate.of(2007, 5, 24),
+                        MedicationType.POWDER, false, true, "cosequin.jpg"),
+                medication("Psyllium Husk", "7.50", 0, LocalDate.of(2014, 10, 13),
+                        MedicationType.POWDER, false, true, "psylliumhusk.jpg"),
+                medication("Taurine", "9.80", 0, LocalDate.of(2010, 8, 9),
+                        MedicationType.POWDER, false, true, "taurine.jpg"),
+                medication("Miralax", "12.90", 0, LocalDate.of(2016, 2, 29),
+                        MedicationType.POWDER, false, true, "miralax.jpg"),
+                medication("Royal Canin Renal", "32.40", 0, LocalDate.of(2018, 6, 4),
+                        MedicationType.POWDER, false, true, "royalcaninrenal.jpg")
+        );
     }
 
 }

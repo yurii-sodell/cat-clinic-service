@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/owners")
 @Slf4j
 public class CatOwnerController{
-    private CatOwnerService ownerService;
-    private CatService catService;
+    private final CatOwnerService ownerService;
+    private final CatService catService;
 
     public CatOwnerController(CatOwnerService ownerService, CatService catService){
         this.ownerService = ownerService;
