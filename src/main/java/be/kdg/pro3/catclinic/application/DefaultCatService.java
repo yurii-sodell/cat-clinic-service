@@ -4,12 +4,13 @@ import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
-import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
+import be.kdg.pro3.catclinic.domain.Gender;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -56,14 +57,15 @@ public class DefaultCatService implements CatService{
 
     @Override
     @Transactional
-    public void updateCat(CatId catsId, CatEditForm catEditForm) throws CatNotFoundException, IllegalArgumentException{
+    public void updateCat(CatId catsId, String name, LocalDate dateOfBirth, Gender gender,
+                          double weightInKilos, String photo) throws CatNotFoundException, IllegalArgumentException{
         Cat theCat = catRepository.getCatById(catsId)
                 .orElseThrow(CatNotFoundException::new);
-        theCat.setGender(catEditForm.getKeptGender());
-        theCat.setDateOfBirth(catEditForm.getKeptDateOfBirth());
-        theCat.setName(catEditForm.getKeptName());
-        theCat.setPhoto(catEditForm.getKeptPhoto());
-        theCat.setWeightInKilos(catEditForm.getKeptWeightInKilos());
+        theCat.setGender(gender);
+        theCat.setDateOfBirth(dateOfBirth);
+        theCat.setName(name);
+        theCat.setPhoto(photo);
+        theCat.setWeightInKilos(weightInKilos);
         catRepository.save(theCat);
     }
 

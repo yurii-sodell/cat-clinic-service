@@ -115,7 +115,12 @@ public class CatController{
         }
 
         try{
-            catService.updateCat(catId, catEditForm);
+            catService.updateCat(catId,
+                    catEditForm.getKeptName(),
+                    catEditForm.getKeptDateOfBirth(),
+                    catEditForm.getKeptGender(),
+                    catEditForm.getKeptWeightInKilos(),
+                    catEditForm.getKeptPhoto());
             redirectAttributes.addFlashAttribute("successMessage", "Cat updated.");
             log.info("Cat successfully updated");
             return "redirect:/cats/edit/" + catId;

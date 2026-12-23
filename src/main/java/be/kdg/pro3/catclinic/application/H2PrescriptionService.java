@@ -34,7 +34,7 @@ public class H2PrescriptionService implements PrescriptionService{
 
     @Override
     public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
-        return prescriptionsRepository.getMedicationPrescriptedByCatId(catId);
+        return new GroupedPrescriptionResponseEntity(prescriptionsRepository.getMedicationPrescriptedByCatId(catId));
     }
 
     @Override
