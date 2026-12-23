@@ -38,10 +38,12 @@ public class MedicationController{
                                  @PageableDefault(size = 9) Pageable pageable) {
         int size = pageable.getPageSize();
         int page = pageable.getPageNumber();
+        log.info("Received request for medications page {} with size {}", page, size);
 
         List<Medication> medications = service.getAllMedicationsPaged(size,  page);
         int medicationsAmount = service.getTotalAmountOfMedication();
         int totalPages = medicationsAmount / size;
+        log.debug("Medications total: {}, pages: {}", medicationsAmount, totalPages);
 
         model.addAttribute("medications", medications);
         model.addAttribute("currentPage", page);
@@ -92,6 +94,7 @@ public class MedicationController{
     public String deleteMedication(
             @PathVariable("medicationId")MedicationId medicationId
             ){
+        log.info("Received request to delete medication {}", medicationId);
         medicationService.deleteMedication(medicationId);
         return "redirect:/medications";
     }

@@ -56,7 +56,7 @@ public class CatController{
             log.error("some request fields were corrupted");
             return "cats";
         }
-        log.info("\n Params: " + request);
+        log.debug("Params: {}", request);
 
         List<Cat> cats = catService.getCatBySearchRequest(
                 request.getCatName(),
@@ -66,8 +66,8 @@ public class CatController{
                 request.getMaxWeight()
         );
 
-        log.info("\nFound cats: \n");
-        cats.forEach(cat -> log.info("\n" + cat));
+        log.debug("Found {} cats", cats.size());
+        cats.forEach(cat -> log.debug("{}", cat));
 
         model.addAttribute("cats", cats);
 
@@ -79,12 +79,12 @@ public class CatController{
             @PathVariable CatId catId,
             Model model
     ){
-        log.info("Get editing form page for ID: + {} \n", catId);
+        log.info("Get editing form page for ID: {}", catId);
         Cat cat;
         try{
             cat = catService.getCatById(catId);
         }catch (CatNotFoundException e) {
-            log.error("Editing page: " + e.getMessage());
+            log.error("Editing page: {}", e.getMessage());
             return "redirect:/error";
         }
 
@@ -106,7 +106,7 @@ public class CatController{
                           BindingResult bindingResult,
                           Model model,
                           RedirectAttributes redirectAttributes){
-        log.info("The edit form was posted for id: " + catId.toString());
+        log.info("The edit form was posted for id: {}", catId);
         model.addAttribute("catBeingEdited", catId);
 
         if(bindingResult.hasErrors()){
@@ -125,13 +125,14 @@ public class CatController{
             log.info("Cat successfully updated");
             return "redirect:/cats/edit/" + catId;
         }catch (CatNotFoundException | IllegalArgumentException e) {
-            log.error("Error occurred while editing cat" + e.getMessage());
+            log.error("Error occurred while editing cat: {}", e.getMessage());
             return "redirect:/error";
         }
     }
 
     @DeleteMapping("/{catId}")
     public String deleteCat(@PathVariable("catId") CatId catId){
+        log.info("Received request to delete cat {}", catId);
         catService.deleteCatById(catId);
         return "redirect:/cats";
     }

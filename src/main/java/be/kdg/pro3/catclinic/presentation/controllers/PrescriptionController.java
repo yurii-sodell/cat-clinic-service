@@ -37,7 +37,7 @@ public class PrescriptionController{
              model.addAttribute("prescriptionForCurrentCat", service.getAllPrescriptionsFor(catId));
              model.addAttribute("allowedToPrescribe", service.getMedicationThatCanBePrescribedFor(catId));
          }catch (CatNotFoundException | MedicationNotFoundException e){
-             log.info(e.getMessage());
+             log.error(e.getMessage());
          }
 
          log.info("Prescription page is returned");
@@ -54,7 +54,7 @@ public class PrescriptionController{
         try{
             service.assignMedicationFor(catId, req.getMedicationId());
         }catch (MedicationNotFoundException | CatNotFoundException e){
-            log.info(e.getMessage());
+            log.error(e.getMessage());
         }
         log.info("Prescription page is returned");
         return "redirect:/prescriptions/"+catId;

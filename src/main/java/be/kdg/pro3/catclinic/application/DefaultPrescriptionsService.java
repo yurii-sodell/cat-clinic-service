@@ -10,6 +10,7 @@ import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,7 @@ import java.util.List;
 
 @Profile({"list", "jpa"})
 @Service
+@Slf4j
 public class DefaultPrescriptionsService implements PrescriptionService{
     private final MedicationRepository medicationRepository;
     private final CatRepository catRepository;
@@ -28,6 +30,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
 
     @Override
     public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
+        log.debug("Getting all prescriptions for cat {}", catId);
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
         return  new GroupedPrescriptionResponseEntity(cat.getMedicationsThatWasAssignedToCat());
@@ -37,7 +40,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     @Transactional
     public void assignMedicationFor(CatId catId, MedicationId medicationId)
             throws CatNotFoundException, MedicationNotFoundException{
-
+        log.debug("Assigning medication {} to cat {}", medicationId, catId);
         Medication medication = medicationRepository.getMedicationById(medicationId)
                 .orElseThrow(MedicationNotFoundException::new);
         Cat cat = catRepository.getCatById(catId)
@@ -51,7 +54,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     public List<Medication> getMedicationThatCanBePrescribedFor(CatId catId){
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
-
+        log.debug("Getting medications allowed for cat {} aged {} weeks", catId, cat.getAgeInWeeks());
         return medicationRepository.getMedicationsByAgeAllowance(cat.getAgeInWeeks());
     }
 }

@@ -26,7 +26,7 @@ public class H2PrescriptionService implements PrescriptionService{
     public H2PrescriptionService(PrescriptionsRepository prescriptionsRepository,
                                  CatRepository catRepository,
                                  MedicationRepository medicationRepository){
-        log.info("H2 Service is used");
+        log.debug("H2 Service is used");
         this.prescriptionsRepository = prescriptionsRepository;
         this.catRepository = catRepository;
         this.medicationRepository = medicationRepository;
@@ -39,6 +39,7 @@ public class H2PrescriptionService implements PrescriptionService{
 
     @Override
     public void assignMedicationFor(CatId catId, MedicationId medicationId){
+        log.debug("Assigning medication {} to cat {}", medicationId, catId);
         prescriptionsRepository.assignPrescription(medicationId, catId);
     }
 
@@ -46,6 +47,7 @@ public class H2PrescriptionService implements PrescriptionService{
     public List<Medication> getMedicationThatCanBePrescribedFor(CatId catId){
         Cat cat = catRepository.getCatById(catId)
                 .orElseThrow(CatNotFoundException::new);
+        log.debug("Getting medications allowed for cat {} aged {} weeks", catId, cat.getAgeInWeeks());
         return medicationRepository.getMedicationsByAgeAllowance(cat.getAgeInWeeks());
     }
 }

@@ -74,7 +74,7 @@ public class CatOwnerController{
             @Valid @ModelAttribute("ownerRegistrationForm") CatOwnerRegistrationForm form,
             BindingResult bindingResult
     ){
-        log.info("Received request for new owner with following values: " + form.toString());
+        log.info("Received request for new owner with following values: {}", form);
         if(bindingResult.hasErrors()){
             log.error("The data in owner form where corrupted");
             return "cat-owner-registration-form";
@@ -95,6 +95,7 @@ public class CatOwnerController{
 
     @DeleteMapping("/{ownerId}")
     public String deleteOwner(@PathVariable("ownerId") CatOwnerId catOwnerId){
+        log.info("Received request to delete owner {}", catOwnerId);
         ownerService.deleteCatOwnerById(catOwnerId);
         return "redirect:/owners";
     }
