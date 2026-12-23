@@ -1,7 +1,13 @@
 package be.kdg.pro3.catclinic.presentation.console;
 
-import be.kdg.pro3.catclinic.domain.*;
-import be.kdg.pro3.catclinic.application.*;
+import be.kdg.pro3.catclinic.application.CatOwnerService;
+import be.kdg.pro3.catclinic.application.CatService;
+import be.kdg.pro3.catclinic.application.MedicationService;
+import be.kdg.pro3.catclinic.domain.Cat;
+import be.kdg.pro3.catclinic.domain.CatOwner;
+import be.kdg.pro3.catclinic.domain.Medication;
+import be.kdg.pro3.catclinic.domain.MedicationType;
+import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -12,6 +18,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.InputMismatchException;
 import java.util.List;
+import java.util.stream.IntStream;
 
 @Component
 @ConditionalOnProperty(name="control.cons", havingValue="true")
@@ -242,9 +249,9 @@ public class Presenter implements CommandLineRunner{
         view.show("Choose medication type:");
 
         MedicationType[] types = MedicationType.values();
-        for(int i = 0; i<types.length; i++){
-            view.show("\n" + (i + 1) + " - " + types[i].name().toLowerCase());
-        }
+        IntStream.range(0, types.length)
+                .mapToObj(i -> "\n" + (i + 1) + " - " + types[i].name().toLowerCase())
+                .forEach(view::show);
         view.show("\n");
 
         int typeChoice;

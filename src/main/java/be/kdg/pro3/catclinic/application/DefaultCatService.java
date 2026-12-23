@@ -1,18 +1,16 @@
 package be.kdg.pro3.catclinic.application;
 
+import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
-import be.kdg.pro3.catclinic.domain.Medication;
-import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
-import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
+import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class DefaultCatService implements CatService{
@@ -35,9 +33,9 @@ public class DefaultCatService implements CatService{
 
     @Override
     public List<Cat> getCatsFilteredByMedicationName(String medicationName){
-        Optional<Medication> medication = medicationRepository.getMedicationByName(medicationName);
-        if(medication.isEmpty()) return List.of();
-        return catRepository.getCatsFilteredByMedicationId(medication.get().getMedicationId());
+        return medicationRepository.getMedicationByName(medicationName)
+                .map(medication -> catRepository.getCatsFilteredByMedicationId(medication.getMedicationId()))
+                .orElse(List.of());
     }
 
     @Override
@@ -47,9 +45,8 @@ public class DefaultCatService implements CatService{
 
     @Override
     public Cat getCatById(CatId uuid) throws CatNotFoundException{
-        Optional<Cat> found = catRepository.getCatById(uuid);
-        if(found.isEmpty()) throw new CatNotFoundException();
-        return found.get();
+        return catRepository.getCatById(uuid)
+                .orElseThrow(CatNotFoundException::new);
     }
 
     @Override
@@ -60,9 +57,8 @@ public class DefaultCatService implements CatService{
     @Override
     @Transactional
     public void updateCat(CatId catsId, CatEditForm catEditForm) throws CatNotFoundException, IllegalArgumentException{
-        Optional<Cat> found = catRepository.getCatById(catsId);
-        if(found.isEmpty()) throw new CatNotFoundException();
-        Cat theCat = found.get();
+        Cat theCat = catRepository.getCatById(catsId)
+                .orElseThrow(CatNotFoundException::new);
         theCat.setGender(catEditForm.getKeptGender());
         theCat.setDateOfBirth(catEditForm.getKeptDateOfBirth());
         theCat.setName(catEditForm.getKeptName());

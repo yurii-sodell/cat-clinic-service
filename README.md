@@ -29,3 +29,8 @@ DB_USER=username
 
 ##### Postgres, recreate tables and fill them (wipes data)
 ./gradlew bootRun --args='--spring.profiles.active=prod --spring.jpa.hibernate.ddl-auto=create --db.autofill=true'
+
+## Console application
+The console menu is disabled by default. Add `--control.cons=true` to any scenario above, for example:
+
+./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=h2 --control.cons=true'

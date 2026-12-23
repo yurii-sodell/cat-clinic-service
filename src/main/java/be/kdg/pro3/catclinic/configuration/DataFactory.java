@@ -1,6 +1,14 @@
 package be.kdg.pro3.catclinic.configuration;
 
-import be.kdg.pro3.catclinic.domain.*;
+import be.kdg.pro3.catclinic.domain.Cat;
+import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.domain.CatOwner;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
+import be.kdg.pro3.catclinic.domain.Gender;
+import be.kdg.pro3.catclinic.domain.Medication;
+import be.kdg.pro3.catclinic.domain.MedicationId;
+import be.kdg.pro3.catclinic.domain.MedicationType;
+import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
@@ -14,6 +22,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 
 @Component
@@ -34,6 +43,10 @@ public class DataFactory{
 
     private static void prescribe(Cat cat, Medication medication){
         cat.prescribe(medication);
+    }
+
+    private static void prescribe(Cat cat, Medication medication, int quantity){
+        IntStream.range(0, quantity).forEach(i -> cat.prescribe(medication));
     }
 
     @PostConstruct
@@ -79,7 +92,6 @@ public class DataFactory{
                 4.9, 4, false, "luna.jpg", ownerId3);
         Cat cat7 = new Cat("Oliver", LocalDate.of(2017, 2, 11), Gender.MALE, CatId.random(),
                 7.3, 9, true, "oliver.jpg", ownerId3);
-        // cat11 -> catOwner3, то же имя, что у cat10
         Cat cat11 = new Cat("Shadow", LocalDate.of(2019, 4, 8), Gender.FEMALE, CatId.random(),
                 8.9, 11, true, "shadow.jpg", ownerId3);
 
@@ -91,69 +103,59 @@ public class DataFactory{
         Cat cat10 = new Cat("Shadow", LocalDate.of(2016, 4, 8), Gender.MALE, CatId.random(),
                 8.9, 11, true, "shadow.jpg", ownerId4);
 
-        Medication Amoxicillin =
+        Medication amoxicillin =
                 new Medication("Amoxicillin", BigDecimal.valueOf(2.50), MedicationId.random(),
                         4, LocalDate.of(2015, 6, 1), MedicationType.PILLS,
                         true, false, "amoxicillin.jpg");
 
-        Medication FrontlinePlus = new Medication("Frontline Plus", BigDecimal.valueOf(24.99), MedicationId.random(),
+        Medication frontlinePlus = new Medication("Frontline Plus", BigDecimal.valueOf(24.99), MedicationId.random(),
                 8, LocalDate.of(2010, 3, 15), MedicationType.OINTMENT,
                 false, false, "frontline.jpg");
 
-        Medication Metacam = new Medication("Metacam", BigDecimal.valueOf(18.75), MedicationId.random(),
+        Medication metacam = new Medication("Metacam", BigDecimal.valueOf(18.75), MedicationId.random(),
                 6, LocalDate.of(2018, 9, 10), MedicationType.SYRUP,
                 true, false, "metacam.jpg");
 
-        Medication Revolution = new Medication("Revolution", BigDecimal.valueOf(32.00), MedicationId.random(),
+        Medication revolution = new Medication("Revolution", BigDecimal.valueOf(32.00), MedicationId.random(),
                 6, LocalDate.of(2012, 1, 20), MedicationType.INJECTION,
                 true, false, "revolution.jpg");
 
-        Medication VitaminCatTreats = new Medication("Vitamin Cat Treats", BigDecimal.valueOf(9.99), MedicationId.random(),
+        Medication vitaminCatTreats = new Medication("Vitamin Cat Treats", BigDecimal.valueOf(9.99), MedicationId.random(),
                 0, LocalDate.of(2019, 4, 5), MedicationType.POWDER,
                 false, true, "vitamintreats.jpg");
 
-        Medication Panacur = new Medication("Panacur", BigDecimal.valueOf(15.30), MedicationId.random(),
+        Medication panacur = new Medication("Panacur", BigDecimal.valueOf(15.30), MedicationId.random(),
                 5, LocalDate.of(2016, 8, 12), MedicationType.PILLS,
                 true, false, "panacur.jpg");
 
-        Medication ConvenIa = new Medication("Convenia", BigDecimal.valueOf(45.00), MedicationId.random(),
+        Medication convenia = new Medication("Convenia", BigDecimal.valueOf(45.00), MedicationId.random(),
                 3, LocalDate.of(2013, 11, 2), MedicationType.INJECTION,
                 true, false, "convenia.jpg");
 
-        Medication HillsZD = new Medication("Hill's z/d Diet", BigDecimal.valueOf(21.40), MedicationId.random(),
+        Medication hillsZD = new Medication("Hill's z/d Diet", BigDecimal.valueOf(21.40), MedicationId.random(),
                 0, LocalDate.of(2020, 2, 17), MedicationType.POWDER,
                 false, true, "hillszd.jpg");
 
 
         List<Medication> medications = new ArrayList<>(List.of(
-                Amoxicillin, FrontlinePlus, Metacam, Revolution, VitaminCatTreats,
-                Panacur, ConvenIa, HillsZD));
-        medications.addAll(extraMedications());
-        medications.addAll(extraMedications());
-        medications.addAll(extraMedications());
-        medications.addAll(extraMedications());
-        medications.addAll(extraMedications());
+                amoxicillin, frontlinePlus, metacam, revolution, vitaminCatTreats,
+                panacur, convenia, hillsZD));
         //adding a lot of extra meds to test pagination
+        medications.addAll(extraMedications());
         medicationRepository.saveMedications(medications);
 
-        prescribe(cat1, VitaminCatTreats);
-        prescribe(cat2, VitaminCatTreats);
-        prescribe(cat3, Metacam);
-
-        prescribe(cat4, Panacur);
-        prescribe(cat4, Panacur);
-        prescribe(cat4, Panacur);
-        prescribe(cat4, Panacur);
-        prescribe(cat4, Panacur);
-
-        prescribe(cat5, FrontlinePlus);
-        prescribe(cat6, Amoxicillin);
-        prescribe(cat7, ConvenIa);
-        prescribe(cat7, Revolution);
-        prescribe(cat8, HillsZD);
-        prescribe(cat9, VitaminCatTreats);
-        prescribe(cat10, Metacam);
-        prescribe(cat10, Panacur);
+        prescribe(cat1, vitaminCatTreats);
+        prescribe(cat2, vitaminCatTreats);
+        prescribe(cat3, metacam);
+        prescribe(cat4, panacur, 5);
+        prescribe(cat5, frontlinePlus);
+        prescribe(cat6, amoxicillin);
+        prescribe(cat7, convenia);
+        prescribe(cat7, revolution);
+        prescribe(cat8, hillsZD);
+        prescribe(cat9, vitaminCatTreats);
+        prescribe(cat10, metacam);
+        prescribe(cat10, panacur);
 
 
         catOwner1.addCats(List.of(cat1, cat2, cat3));

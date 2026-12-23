@@ -1,7 +1,10 @@
 package be.kdg.pro3.catclinic.application;
 
-import be.kdg.pro3.catclinic.domain.*;
 import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
+import be.kdg.pro3.catclinic.domain.Cat;
+import be.kdg.pro3.catclinic.domain.CatOwner;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
+import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import org.springframework.stereotype.Service;

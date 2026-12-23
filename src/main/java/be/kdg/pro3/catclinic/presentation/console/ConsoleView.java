@@ -57,7 +57,7 @@ public class ConsoleView{
     }
 
     void show(String message) {
-        if(message != null) System.out.printf(message);
+        if(message != null) System.out.print(message);
     }
 
     void show(Cat cat) {

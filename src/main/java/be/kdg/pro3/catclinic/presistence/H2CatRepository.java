@@ -1,6 +1,12 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.*;
+import be.kdg.pro3.catclinic.domain.Cat;
+import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
+import be.kdg.pro3.catclinic.domain.Gender;
+import be.kdg.pro3.catclinic.domain.Medication;
+import be.kdg.pro3.catclinic.domain.MedicationId;
+import be.kdg.pro3.catclinic.domain.MedicationType;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
@@ -15,6 +21,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Profile("h2")
 @Repository
@@ -193,9 +200,7 @@ public class H2CatRepository implements CatRepository{
                     Medication medication = medicationRowMapper.mapRow(rs, rs.getRow());
 
                     int quantity = rs.getInt("quantity");
-                    for(int i = 0; i < quantity; i++){
-                        cat.prescribe(medication);
-                    }
+                    IntStream.range(0, quantity).forEach(i -> cat.prescribe(medication));
                 });
 
         return cats;

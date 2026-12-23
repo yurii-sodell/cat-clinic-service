@@ -1,14 +1,18 @@
 package be.kdg.pro3.catclinic.presentation.controllers;
 
-import be.kdg.pro3.catclinic.domain.CatId;
-import be.kdg.pro3.catclinic.presentation.web.PrescriptionCreationRequest;
 import be.kdg.pro3.catclinic.application.PrescriptionService;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
 import be.kdg.pro3.catclinic.application.exceptions.MedicationNotFoundException;
+import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.presentation.web.PrescriptionCreationRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @Slf4j
