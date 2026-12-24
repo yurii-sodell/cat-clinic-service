@@ -2,6 +2,7 @@
 <html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <th:block th:replace="~{components/general-imports :: head-common(#{cat-registration-form.title})}"/>
+    <script th:src="@{/js/cat-edit.js}" defer></script>
 </head>
 <body class="bg-milk d-flex flex-column min-vh-100">
 <header>
@@ -10,10 +11,10 @@
 
 <main class="container flex-grow-1 py-5">
     <div class="col-lg-8 mx-auto">
-        <h1 th:text="#{cat-registration-form.title}" class="display-6 fw-bold text-indigo-dark mb-4">Register cat</h1>
+        <h1 class="display-6 fw-bold text-indigo-dark mb-4" th:text="#{cat-registration-form.title}">Register cat</h1>
 
-        <form th:action="@{/cats/new/{ownerId}(ownerId=${ownerId.id})}" th:object="${catRegistrationForm}"
-              method="post" class="card border-0 shadow rounded-4">
+        <form th:action="@{/cats/new/{ownerId}(ownerId=${ownerId.id})}" th:object="${catRegistrationForm}" method="post"
+              class="card border-0 shadow rounded-4">
             <div class="card-body p-4">
 
                 <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger rounded-3" role="alert">
@@ -24,30 +25,35 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="cat-form-name" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-registration-form.name}">Name</label>
-                        <input id="cat-form-name" type="text" th:field="*{name}"
-                               class="form-control" required/>
+                        <label for="cats-name" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cat-registration-form.name}">Cats name</label>
+                        <input id="cats-name" type="text" th:field="*{name}"
+                               class="form-control" required>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="cat-form-date-of-birth" class="form-label fw-bold text-indigo-dark"
+                        <label for="date-of-birth" class="form-label fw-bold text-indigo-dark"
                                th:text="#{cat-registration-form.dateofbirth}">Date of birth</label>
-                        <input id="cat-form-date-of-birth" type="date" th:field="*{dateOfBirth}"
-                               class="form-control" required/>
+                        <input id="date-of-birth" type="date" th:field="*{dateOfBirth}"
+                               class="form-control" required>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="cat-form-weight" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-registration-form.weight}">Weight (kg)</label>
-                        <input id="cat-form-weight" type="number" step="0.1" min="0.1" max="29.9"
-                               th:field="*{weightInKilos}" class="form-control" required/>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="cat-form-photo" class="form-label fw-bold text-indigo-dark"
+                    <div class="col-12">
+                        <label for="photo" class="form-label fw-bold text-indigo-dark"
                                th:text="#{cat-registration-form.photo}">Photo</label>
-                        <input id="cat-form-photo" type="text" th:field="*{photo}" class="form-control"/>
+                        <input id="photo" type="text" th:field="*{photo}"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="weight-in-kilos" class="form-label fw-bold text-indigo-dark">
+                            <span th:text="#{cat-registration-form.weight}">Weight in kilos</span>
+                            <span class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill ms-2">
+                                <output id="weight-output" th:text="*{weightInKilos}">0</output> kg
+                            </span>
+                        </label>
+                        <input id="weight-in-kilos" type="range" min="0.1" max="30" step="0.1"
+                               th:field="*{weightInKilos}" class="form-range" required>
                     </div>
 
                     <div class="col-12">

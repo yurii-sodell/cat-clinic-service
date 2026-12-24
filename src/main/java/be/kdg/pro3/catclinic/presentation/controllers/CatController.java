@@ -146,7 +146,7 @@ public class CatController{
                          @Valid @ModelAttribute("catRegistrationForm") CatRegistrationForm form,
                          BindingResult bindingResult,
                          Model model){
-        log.info("Received request for new cat for owner {} with values: {}", ownerId, form);
+        log.info("Received request for new cat for owner {}", ownerId);
         model.addAttribute("ownerId", ownerId);
 
         if(bindingResult.hasErrors()){

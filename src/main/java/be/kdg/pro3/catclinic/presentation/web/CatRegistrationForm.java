@@ -17,37 +17,27 @@ import java.time.LocalDate;
 @Getter
 public class CatRegistrationForm{
 
-    @NotBlank(message = "Name cannot be empty")
-    @Size(max = 100, message = "Name is too long")
+    @NotBlank(message = "Name cannot contain only blanks")
+    @NotNull(message = "Name cannot be empty")
+    @Size(max = 100, message = "Cat name cannot be longer than 100 characters")
     private String name;
 
-    @NotNull(message = "Date of birth cannot be empty")
-    @PastOrPresent(message = "Date of birth cannot be in the future")
+    @NotNull(message = "Date cannot be empty")
+    @PastOrPresent(message = "Date must be in present or past")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dateOfBirth;
 
-    @NotNull(message = "Choose gender")
+    @NotNull(message = "Gender cannot be empty")
     private Gender gender;
 
     @NotNull(message = "Weight cannot be empty")
-    @DecimalMin(value = "0.0", inclusive = false, message = "Weight must be above 0")
-    @DecimalMax(value = "30.0", inclusive = false, message = "Weight must be below 30")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Weight cannot be negative")
+    @DecimalMax(value="30.0", inclusive = false, message = "Weight cannot be more than 30")
     private Double weightInKilos;
 
     private String photo;
 
     public CatRegistrationForm(){
 
-    }
-
-    @Override
-    public String toString(){
-        return "CatRegistrationForm{" +
-                "name='" + name + '\'' +
-                ", dateOfBirth=" + dateOfBirth +
-                ", gender=" + gender +
-                ", weightInKilos=" + weightInKilos +
-                ", photo='" + photo + '\'' +
-                '}';
     }
 }

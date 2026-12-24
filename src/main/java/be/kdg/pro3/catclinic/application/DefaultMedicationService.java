@@ -26,17 +26,16 @@ public class DefaultMedicationService implements MedicationService{
     }
 
     @Override
-    public List<Medication> getAllMedicationsPaged(int page, int offset){
-        log.debug("Getting medications page: {}, {}", page, offset);
-        return medicationRepository.getMedicationsPaged(page, offset);
+    public List<Medication> getMedicationBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int page){
+        log.debug("Searching medications: price {}-{}, prescription {}, page {}, size {}", minPrice, maxPrice, prescriptionNeeded, page, size);
+        return medicationRepository.getMedicationsBySearchRequest(minPrice, maxPrice, prescriptionNeeded, size, page);
     }
 
     @Override
-    public Medication getMedicationById(MedicationId medicationId){
-        return medicationRepository.getMedicationById(medicationId)
-                .orElseThrow(MedicationNotFoundException::new);
+    public int getTotalAmountOfMedicationBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded){
+        log.debug("Counting medications: price {}-{}, prescription {}", minPrice, maxPrice, prescriptionNeeded);
+        return medicationRepository.getTotalAmountOfMedicationsBySearchRequest(minPrice, maxPrice, prescriptionNeeded);
     }
-
     @Override
     public List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded){
         log.debug("Filtering medications by prescription need: {}", isPrescriptionNeeded);
@@ -60,11 +59,6 @@ public class DefaultMedicationService implements MedicationService{
     public void deleteMedication(MedicationId medicationId){
         log.debug("Deleting medication {}", medicationId);
         medicationRepository.deleteMedicationById(medicationId);
-    }
-
-    @Override
-    public int getTotalAmountOfMedication(){
-       return medicationRepository.getTotalAmountOfMedications();
     }
 
 }

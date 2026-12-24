@@ -50,6 +50,27 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     }
 
     @Override
+    public List<Medication> getMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int pageNumber){
+        return medications.stream()
+                .filter(medication -> minPrice == null || medication.getPrice().compareTo(minPrice) >= 0)
+                .filter(medication -> maxPrice == null || medication.getPrice().compareTo(maxPrice) <= 0)
+                .filter(medication -> prescriptionNeeded == null || medication.isPrescriptionNeeded() == prescriptionNeeded)
+                .sorted(Comparator.comparing(Medication::getTitle, String.CASE_INSENSITIVE_ORDER))
+                .skip((long) pageNumber * size)
+                .limit(size)
+                .toList();
+    }
+
+    @Override
+    public int getTotalAmountOfMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded){
+        return (int) medications.stream()
+                .filter(medication -> minPrice == null || medication.getPrice().compareTo(minPrice) >= 0)
+                .filter(medication -> maxPrice == null || medication.getPrice().compareTo(maxPrice) <= 0)
+                .filter(medication -> prescriptionNeeded == null || medication.isPrescriptionNeeded() == prescriptionNeeded)
+                .count();
+    }
+
+    @Override
     public Optional<Medication> getMedicationByName(String name){
         return medications.stream().filter(medication ->
                 medication.getTitle().equalsIgnoreCase(name))
@@ -75,15 +96,5 @@ public class InMemoryMedicationRepository implements MedicationRepository{
     @Override
     public void deleteMedicationById(MedicationId id){
         getMedicationById(id).ifPresent(medications::remove);
-    }
-
-    @Override
-    public List<Medication> getMedicationsPaged(int size, int pageNumber){
-        return medications.stream().skip(pageNumber * size).limit(size).toList();
-    }
-
-    @Override
-    public int getTotalAmountOfMedications(){
-        return medications.size();
     }
 }
