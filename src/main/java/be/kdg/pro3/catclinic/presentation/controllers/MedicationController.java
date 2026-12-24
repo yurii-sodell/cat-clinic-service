@@ -75,7 +75,7 @@ public class MedicationController{
                 request.getMaxPrice(),
                 request.getPrescriptionNeeded()
         );
-        int totalPages = medicationsAmount / size;
+        int totalPages = (int) Math.ceil((double) medicationsAmount / size);
         log.debug("Medications total: {}, pages: {}", medicationsAmount, totalPages);
 
         model.addAttribute("medications", medications);
