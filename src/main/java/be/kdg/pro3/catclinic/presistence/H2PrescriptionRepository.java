@@ -1,6 +1,5 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.application.dto.GroupedPrescriptionResponseEntity;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
@@ -41,8 +40,8 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
     }
 
     @Override
-    public GroupedPrescriptionResponseEntity getMedicationPrescriptedByCatId(CatId catId){
-        Map<Medication, Integer> medicationsWithQuantity = client.sql("""
+    public Map<Medication, Integer> getMedicationPrescriptedByCatId(CatId catId){
+        return client.sql("""
                         SELECT m.*, p.quantity
                         FROM prescriptions p
                         JOIN medications m ON m.product_id = p.medication_id
@@ -58,8 +57,6 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
                         Integer::sum,
                         LinkedHashMap::new
                 ));
-
-        return new GroupedPrescriptionResponseEntity(medicationsWithQuantity);
     }
 
     @Override

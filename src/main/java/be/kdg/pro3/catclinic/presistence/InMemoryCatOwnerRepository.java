@@ -1,11 +1,16 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.*;
+import be.kdg.pro3.catclinic.domain.CatOwner;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
+import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 
 @Profile("list")
 @Repository

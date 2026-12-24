@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class ErrorController{
     @GetMapping
     public String showError(){
+        log.info("Error page is returned");
         return "error";
     }
 }

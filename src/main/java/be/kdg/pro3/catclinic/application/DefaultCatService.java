@@ -1,27 +1,33 @@
 package be.kdg.pro3.catclinic.application;
 
+import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
+import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
+import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
-import be.kdg.pro3.catclinic.domain.Medication;
-import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
+import be.kdg.pro3.catclinic.domain.Gender;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
-import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 @Service
+@Slf4j
 public class DefaultCatService implements CatService{
     private final CatRepository catRepository;
     private final MedicationRepository medicationRepository;
+    private final CatOwnerRepository catOwnerRepository;
 
-    public DefaultCatService(CatRepository catRepository, MedicationRepository medicationRepository){
+    public DefaultCatService(CatRepository catRepository, MedicationRepository medicationRepository,
+                             CatOwnerRepository catOwnerRepository){
         this.catRepository = catRepository;
         this.medicationRepository = medicationRepository;
+        this.catOwnerRepository = catOwnerRepository;
     }
 
     public List<Cat> getAllCats(){
@@ -30,26 +36,28 @@ public class DefaultCatService implements CatService{
 
     @Override
     public List<Cat> getCatsFilteredByAgeAndByWeight(int minAge, int maxAge, int minWeight, int maxWeight){
+        log.debug("Filtering cats by age {}-{} and weight {}-{}", minAge, maxAge, minWeight, maxWeight);
         return catRepository.getCatsFilteredByAgeAndByWeight(minAge, maxAge, minWeight, maxWeight);
     }
 
     @Override
     public List<Cat> getCatsFilteredByMedicationName(String medicationName){
-        Optional<Medication> medication = medicationRepository.getMedicationByName(medicationName);
-        if(medication.isEmpty()) return List.of();
-        return catRepository.getCatsFilteredByMedicationId(medication.get().getMedicationId());
+        log.debug("Filtering cats by medication name: {}", medicationName);
+        return medicationRepository.getMedicationByName(medicationName)
+                .map(medication -> catRepository.getCatsFilteredByMedicationId(medication.getMedicationId()))
+                .orElse(List.of());
     }
 
     @Override
     public List<Cat> getCatBySearchRequest(String catName, Integer minAge, Integer maxAge, Integer minWeight, Integer maxWeight){
+        log.debug("Searching cats: name={}, age {}-{}, weight {}-{}", catName, minAge, maxAge, minWeight, maxWeight);
         return catRepository.getCatsBySearchRequest(catName, minAge, maxAge, minWeight, maxWeight);
     }
 
     @Override
     public Cat getCatById(CatId uuid) throws CatNotFoundException{
-        Optional<Cat> found = catRepository.getCatById(uuid);
-        if(found.isEmpty()) throw new CatNotFoundException();
-        return found.get();
+        return catRepository.getCatById(uuid)
+                .orElseThrow(CatNotFoundException::new);
     }
 
     @Override
@@ -59,20 +67,33 @@ public class DefaultCatService implements CatService{
 
     @Override
     @Transactional
-    public void updateCat(CatId catsId, CatEditForm catEditForm) throws CatNotFoundException, IllegalArgumentException{
-        Optional<Cat> found = catRepository.getCatById(catsId);
-        if(found.isEmpty()) throw new CatNotFoundException();
-        Cat theCat = found.get();
-        theCat.setGender(catEditForm.getKeptGender());
-        theCat.setDateOfBirth(catEditForm.getKeptDateOfBirth());
-        theCat.setName(catEditForm.getKeptName());
-        theCat.setPhoto(catEditForm.getKeptPhoto());
-        theCat.setWeightInKilos(catEditForm.getKeptWeightInKilos());
+    public void updateCat(CatId catsId, String name, LocalDate dateOfBirth, Gender gender,
+                          double weightInKilos, String photo) throws CatNotFoundException, IllegalArgumentException{
+        log.debug("Updating cat {}", catsId);
+        Cat theCat = catRepository.getCatById(catsId)
+                .orElseThrow(CatNotFoundException::new);
+        theCat.setGender(gender);
+        theCat.setDateOfBirth(dateOfBirth);
+        theCat.setName(name);
+        theCat.setPhoto(photo);
+        theCat.setWeightInKilos(weightInKilos);
         catRepository.save(theCat);
+        log.debug("Cat {} updated", catsId);
+    }
+
+    @Override
+    public void registerNewCat(CatOwnerId ownerId, String name, LocalDate dateOfBirth, Gender gender,
+                               double weightInKilos, String photo) throws OwnerNotFoundException, IllegalArgumentException{
+        log.debug("Registering new cat {} for owner {}", name, ownerId);
+        catOwnerRepository.getCatOwnerById(ownerId)
+                .orElseThrow(OwnerNotFoundException::new);
+        catRepository.save(new Cat(name, dateOfBirth, gender, CatId.random(),
+                weightInKilos, 0, false, photo, ownerId));
     }
 
     @Override
     public void deleteCatById(CatId catId){
+        log.debug("Deleting cat {} with all prescriptions", catId);
         catRepository.deleteCatWithAllPrescriptions(catId);
     }
 
