@@ -1,6 +1,8 @@
 package be.kdg.pro3.catclinic.application;
 
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
+import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
+import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
@@ -19,10 +21,13 @@ import java.util.List;
 public class DefaultCatService implements CatService{
     private final CatRepository catRepository;
     private final MedicationRepository medicationRepository;
+    private final CatOwnerRepository catOwnerRepository;
 
-    public DefaultCatService(CatRepository catRepository, MedicationRepository medicationRepository){
+    public DefaultCatService(CatRepository catRepository, MedicationRepository medicationRepository,
+                             CatOwnerRepository catOwnerRepository){
         this.catRepository = catRepository;
         this.medicationRepository = medicationRepository;
+        this.catOwnerRepository = catOwnerRepository;
     }
 
     public List<Cat> getAllCats(){
@@ -74,6 +79,16 @@ public class DefaultCatService implements CatService{
         theCat.setWeightInKilos(weightInKilos);
         catRepository.save(theCat);
         log.debug("Cat {} updated", catsId);
+    }
+
+    @Override
+    public void registerNewCat(CatOwnerId ownerId, String name, LocalDate dateOfBirth, Gender gender,
+                               double weightInKilos, String photo) throws OwnerNotFoundException, IllegalArgumentException{
+        log.debug("Registering new cat {} for owner {}", name, ownerId);
+        catOwnerRepository.getCatOwnerById(ownerId)
+                .orElseThrow(OwnerNotFoundException::new);
+        catRepository.save(new Cat(name, dateOfBirth, gender, CatId.random(),
+                weightInKilos, 0, false, photo, ownerId));
     }
 
     @Override

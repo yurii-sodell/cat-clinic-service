@@ -15,6 +15,7 @@ public interface CatService{
     List<Cat> getCatBySearchRequest(String catName, Integer minAge, Integer maxAge, Integer minWeight, Integer maxWeight);
     Cat getCatById(CatId id);
     void updateCat(CatId id, String name, LocalDate dateOfBirth, Gender gender, double weightInKilos, String photo);
+    void registerNewCat(CatOwnerId ownerId, String name, LocalDate dateOfBirth, Gender gender, double weightInKilos, String photo);
     List<Cat> getCatsForOwner(CatOwnerId catOwnerId);
     void deleteCatById(CatId catId);
 }

@@ -2,10 +2,13 @@ package be.kdg.pro3.catclinic.presentation.controllers;
 
 import be.kdg.pro3.catclinic.application.CatService;
 import be.kdg.pro3.catclinic.application.exceptions.CatNotFoundException;
+import be.kdg.pro3.catclinic.application.exceptions.OwnerNotFoundException;
 import be.kdg.pro3.catclinic.domain.Cat;
 import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.Gender;
 import be.kdg.pro3.catclinic.presentation.web.CatEditForm;
+import be.kdg.pro3.catclinic.presentation.web.CatRegistrationForm;
 import be.kdg.pro3.catclinic.presentation.web.CatSearchRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -128,6 +131,43 @@ public class CatController{
             log.error("Error occurred while editing cat: {}", e.getMessage());
             return "redirect:/error";
         }
+    }
+
+    @GetMapping("/new/{ownerId}")
+    public String getCatRegistration(@PathVariable CatOwnerId ownerId, Model model){
+        log.info("Received request for cat registration form for owner {}", ownerId);
+        model.addAttribute("catRegistrationForm", new CatRegistrationForm());
+        model.addAttribute("ownerId", ownerId);
+        return "cat-registration-form";
+    }
+
+    @PostMapping("/new/{ownerId}")
+    public String addCat(@PathVariable CatOwnerId ownerId,
+                         @Valid @ModelAttribute("catRegistrationForm") CatRegistrationForm form,
+                         BindingResult bindingResult,
+                         Model model){
+        log.info("Received request for new cat for owner {} with values: {}", ownerId, form);
+        model.addAttribute("ownerId", ownerId);
+
+        if(bindingResult.hasErrors()){
+            log.error("Cat registration form was corrupted");
+            return "cat-registration-form";
+        }
+
+        try{
+            catService.registerNewCat(ownerId,
+                    form.getName(),
+                    form.getDateOfBirth(),
+                    form.getGender(),
+                    form.getWeightInKilos(),
+                    form.getPhoto());
+        }catch (OwnerNotFoundException | IllegalArgumentException e) {
+            log.error("Error occurred while registering cat: {}", e.getMessage());
+            return "redirect:/error";
+        }
+
+        log.info("New cat is registered");
+        return "redirect:/owners/" + ownerId.id();
     }
 
     @DeleteMapping("/{catId}")
