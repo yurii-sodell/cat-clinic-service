@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:replace="~{components/general-imports :: head-common('Oops')}"/>
+    <th:block th:replace="~{components/general-imports :: head-common(#{error.title})}"/>
 </head>
 <body>
 <header>
@@ -9,8 +9,8 @@
 </header>
 <main>
     <section>
-        <h1>Oops!</h1>
-        <p>If you got there, then something went wrong!</p>
+        <h1 th:text="#{error.heading}">Oops!</h1>
+        <p th:text="#{error.text}">If you got there, then something went wrong!</p>
         <p th:if="! ${#strings.isEmpty(errorMessage)}" th:text="${errorMessage}"></p>
     </section>
 </main>

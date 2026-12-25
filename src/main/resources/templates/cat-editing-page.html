@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:replace="~{components/general-imports :: head-common(#{cat-owner-registration-form.title})}"/>
+    <th:block th:replace="~{components/general-imports :: head-common(#{cat-editing-page.title})}"/>
     <script th:src="@{/js/cat-edit.js}" defer></script>
 </head>
 <body class="bg-milk d-flex flex-column min-vh-100">
@@ -11,7 +11,7 @@
 
 <main class="container flex-grow-1 py-5">
     <div class="col-lg-8 mx-auto">
-        <h1 class="display-6 fw-bold text-indigo-dark mb-4">Edit cat</h1>
+        <h1 class="display-6 fw-bold text-indigo-dark mb-4" th:text="#{cat-editing-page.title}">Edit cat</h1>
 
         <form th:action="@{/cats/edit/{catId}(catId=${catBeingEdited})}" th:object="${catEditForm}" method="post"
               class="card border-0 shadow rounded-4">
@@ -25,26 +25,29 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="cats-name" class="form-label fw-bold text-indigo-dark">Cats name</label>
+                        <label for="cats-name" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cat-editing-page.name}">Cats name</label>
                         <input id="cats-name" type="text" th:field="*{keptName}"
                                class="form-control" required>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="date-of-birth" class="form-label fw-bold text-indigo-dark">Date of birth</label>
+                        <label for="date-of-birth" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cat-editing-page.dateofbirth}">Date of birth</label>
                         <input id="date-of-birth" type="date" th:field="*{keptDateOfBirth}"
                                class="form-control" required>
                     </div>
 
                     <div class="col-12">
-                        <label for="photo" class="form-label fw-bold text-indigo-dark">Photo</label>
-                        <input id="photo" type="text" th:field="*{keptPhoto}"
+                        <label for="photo" class="form-label fw-bold text-indigo-dark"
+                               th:text="#{cat-editing-page.photo}">Photo</label>
+                        <input id="photo" type="url" th:field="*{keptPhoto}"
                                class="form-control" required>
                     </div>
 
                     <div class="col-12">
                         <label for="weight-in-kilos" class="form-label fw-bold text-indigo-dark">
-                            Weight in kilos
+                            <span th:text="#{cat-editing-page.weight}">Weight in kilos</span>
                             <span class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill ms-2">
                                 <output id="weight-output" th:text="*{keptWeightInKilos}">0</output> kg
                             </span>
@@ -55,7 +58,8 @@
 
                     <div class="col-12">
                         <fieldset class="rounded-4 bg-soft-yellow p-3">
-                            <legend class="fs-6 fw-bold text-indigo-dark mb-2 float-none w-auto">Gender</legend>
+                            <legend class="fs-6 fw-bold text-indigo-dark mb-2 float-none w-auto"
+                                    th:text="#{cat-editing-page.gender}">Gender</legend>
                             <div class="d-flex flex-wrap gap-4">
                                 <div th:each="gender : ${genders}" class="form-check">
                                     <input type="radio" th:value="${gender}" th:field="*{keptGender}"
@@ -70,7 +74,8 @@
 
                     <div class="col-12 text-end">
                         <button type="submit"
-                                class="btn bg-soft-yellow text-indigo-dark fw-bold px-5 rounded-3 shadow-sm">Save
+                                class="btn bg-soft-yellow text-indigo-dark fw-bold px-5 rounded-3 shadow-sm"
+                                th:text="#{cat-editing-page.submit}">Save
                         </button>
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:replace="~{components/general-imports :: head-common(#{cat-owner-registration-form.title})}"/>
+    <th:block th:replace="~{components/general-imports :: head-common(#{cats.title})}"/>
 </head>
 <body class="bg-milk d-flex flex-column min-vh-100">
 <header>
@@ -39,14 +39,14 @@
                     <div class="col-6 col-md-3">
                         <label for="cat-search-min-weight" class="form-label fw-bold text-indigo-dark"
                                th:text="#{cats.minweight}">Min weight</label>
-                        <input id="cat-search-min-weight" name="minWeight" type="number" min="0" max="99"
+                        <input id="cat-search-min-weight" name="minWeight" type="number" min="0" max="99" step="0.1"
                                class="form-control" th:field="*{minWeight}"/>
                     </div>
 
                     <div class="col-6 col-md-3">
                         <label for="cat-search-max-weight" class="form-label fw-bold text-indigo-dark"
                                th:text="#{cats.maxweight}">Max weight</label>
-                        <input id="cat-search-max-weight" name="maxWeight" type="number" min="0" max="99"
+                        <input id="cat-search-max-weight" name="maxWeight" type="number" min="0" max="99" step="0.1"
                                class="form-control" th:field="*{maxWeight}"/>
                     </div>
 

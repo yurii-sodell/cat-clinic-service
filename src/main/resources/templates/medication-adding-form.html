@@ -34,7 +34,7 @@
                     <div class="col-md-4">
                         <label for="medication-form-price" class="form-label fw-bold text-indigo-dark"
                                th:text="#{medication-adding-form.price}">Price</label>
-                        <input id="medication-form-price" type="number" step="0.01" th:field="*{price}"
+                        <input id="medication-form-price" type="number" step="0.01" min="0" th:field="*{price}"
                                class="form-control" required/>
                     </div>
 
@@ -42,7 +42,7 @@
                         <label for="medication-form-weeks-after-birth" class="form-label fw-bold text-indigo-dark"
                                th:text="#{medication-adding-form.weeksafterbirth}">Weeks after birth to start
                             medication</label>
-                        <input id="medication-form-weeks-after-birth" type="number"
+                        <input id="medication-form-weeks-after-birth" type="number" min="0"
                                th:field="*{weeksAfterBirthToStartMedication}"
                                class="form-control" required/>
                     </div>

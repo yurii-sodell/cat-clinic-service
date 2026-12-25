@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <th:block th:replace="~{components/general-imports :: head-common(#{cat})}"/>
-    <title>History</title>
+    <th:block th:replace="~{components/general-imports :: head-common(#{session-history.title})}"/>
 </head>
 <body>
     <header>
         <block th:replace="~{components/navigation::navigation}"></block>
     </header>
     <main class="container py-4">
-        <h1 class="mb-4 text-deep-green">Your actions</h1>
+        <h1 class="mb-4 text-deep-green" th:text="#{session-history.heading}">Your actions</h1>
 
         <ol class="list-group list-group-flush">
             <li class="list-group-item m-1 border-soft-yellow border-4 shadow-sm" th:each="event : ${sessionHistory}" th:text="${event}">
@@ -18,7 +16,8 @@
 
         </ol>
 
-        <p class="text-muted fst-italic" th:if="${#lists.isEmpty(sessionHistory)}">
+        <p class="text-muted fst-italic" th:if="${#lists.isEmpty(sessionHistory)}"
+           th:text="#{session-history.empty}">
             No actions yet.
         </p>
     </main>
