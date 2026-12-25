@@ -94,6 +94,7 @@
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.tableprice}">Price</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4 text-end" th:text="#{medications.tabletype}">Type</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4"></th>
+                <th class="bg-indigo text-neutral fs-5 py-3 px-4"></th>
             </tr>
             </thead>
             <tbody>
@@ -109,6 +110,12 @@
                     <form th:action="@{/medications/{id}(id=${medication.medicationId})}" th:method="delete">
                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-3"
                                 th:text="#{medications.delete}">Delete</button>
+                    </form>
+                </td>
+                <td class="py-3 px-4 text-end">
+                    <form th:action="@{/medications/{id}(id=${medication.medicationId})}" th:method="get">
+                        <button type="submit" class="btn btn-sm btn-outline-primary rounded-3"
+                                th:text="#{medications.view}">View</button>
                     </form>
                 </td>
             </tr>

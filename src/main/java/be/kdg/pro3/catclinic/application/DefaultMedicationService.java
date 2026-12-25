@@ -61,4 +61,11 @@ public class DefaultMedicationService implements MedicationService{
         medicationRepository.deleteMedicationById(medicationId);
     }
 
+    @Override
+    public Medication getMedicationById(MedicationId medicationId){
+        return medicationRepository.getMedicationById(medicationId)
+                .orElseThrow(MedicationNotFoundException::new);
+    }
+
+
 }

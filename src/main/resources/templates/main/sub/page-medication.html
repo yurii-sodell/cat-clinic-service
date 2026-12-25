@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{components/general-imports :: head-common(#{medication-page.title})}"/>
+</head>
+<body class="bg-milk d-flex flex-column min-vh-100">
+<header>
+    <div th:replace="~{components/navigation :: navigation}"></div>
+</header>
+
+<main class="container flex-grow-1 py-5">
+    <div class="col-lg-8 mx-auto" th:object="${medication}">
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="card-header bg-indigo text-neutral d-flex flex-wrap justify-content-between align-items-center gap-2 p-4">
+                <h1 class="h2 fw-bold mb-0" th:text="*{title}">Medication</h1>
+                <span class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill"
+                      th:text="#{'medicationTypeEnum.' + *{medicationType.displayName}}">type</span>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div th:if="*{photo != null and !photo.isBlank()}" class="col-md-4">
+                        <img th:src="*{photo}" th:alt="*{title}" class="img-fluid rounded-4">
+                    </div>
+
+                    <div class="col">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.price}">Price</dt>
+                            <dd class="col-sm-6" th:text="*{price} + ' €'">0</dd>
+
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.releasedate}">Release date</dt>
+                            <dd class="col-sm-6" th:text="*{marketReleaseDate}">date</dd>
+
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.weeks}">Start after weeks</dt>
+                            <dd class="col-sm-6" th:text="*{weeksAfterBirthToStartMedication}">0</dd>
+
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.prescription}">Prescription</dt>
+                            <dd class="col-sm-6">
+                                <span class="badge rounded-pill px-3 py-2"
+                                      th:classappend="*{prescriptionNeeded} ? 'bg-soft-yellow text-indigo-dark' : 'bg-deep-green text-neutral'"
+                                      th:text="*{prescriptionNeeded} ? #{medication-page.needed} : #{medication-page.notneeded}">needed</span>
+                            </dd>
+
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.gift}">Birthday gift</dt>
+                            <dd class="col-sm-6 mb-0"
+                                th:text="*{canBeGiftedOnCatsBirthday} ? #{medication-page.yes} : #{medication-page.no}">yes</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-milk border-0 text-end p-4">
+                <a th:href="@{/medications}" th:text="#{medication-page.back}"
+                   class="btn bg-soft-yellow text-indigo-dark fw-bold px-4 rounded-3 shadow-sm">Back</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
