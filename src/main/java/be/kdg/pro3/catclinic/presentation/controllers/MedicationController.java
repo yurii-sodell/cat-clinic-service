@@ -42,7 +42,7 @@ public class MedicationController{
         model.addAttribute("medications", List.of());
         model.addAttribute("currentPage", 0);
         model.addAttribute("totalPages", 0);
-        return "medications";
+        return "main/medications";
     }
 
     @GetMapping
@@ -59,7 +59,7 @@ public class MedicationController{
             model.addAttribute("medications", List.of());
             model.addAttribute("currentPage", 0);
             model.addAttribute("totalPages", 0);
-            return "medications";
+            return "main/medications";
         }
         log.debug("Params: {}", request);
 
@@ -81,14 +81,14 @@ public class MedicationController{
         model.addAttribute("medications", medications);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
-        return "medications";
+        return "main/medications";
     }
 
     @GetMapping("/new")
     public String showMedicationForm(Model model){
         log.info("Created new medication form");
         model.addAttribute("medicationForm", new MedicationRegistrationForm());
-        return "medication-adding-form";
+        return "forms/registration-medication-form";
     }
 
     @ModelAttribute("medicationTypes")
@@ -105,7 +105,7 @@ public class MedicationController{
 
         if(bindingResult.hasErrors()){
             log.error("The data in medication form where corrupted");
-            return "medication-adding-form";
+            return "forms/registration-medication-form";
         }
 
         service.registerNewMedication(
@@ -130,5 +130,15 @@ public class MedicationController{
         log.info("Received request to delete medication {}", medicationId);
         medicationService.deleteMedication(medicationId);
         return "redirect:/medications";
+    }
+
+    @GetMapping("/{medicationId}")
+    public String getMedicationPage(
+            @PathVariable("medicationId") MedicationId medicationId,
+            Model model
+    ){
+        log.info("Medication {} was requested", medicationId);
+        model.addAttribute("medication", medicationService.getMedicationById(medicationId));
+        return "main/sub/page-medication";
     }
 }

@@ -19,4 +19,5 @@ public interface CatRepository{
     List<Cat> getCatByName(String name);
     List<Cat> getCatByIdOfOwner(CatOwnerId id);
     void deleteCatWithAllPrescriptions(CatId catId);
+    void deleteCatsByOwnerId(CatOwnerId ownerId);
 }

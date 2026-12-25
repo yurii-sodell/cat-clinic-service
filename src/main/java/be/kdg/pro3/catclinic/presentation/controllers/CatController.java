@@ -40,7 +40,7 @@ public class CatController{
     public String handleException(IllegalArgumentException e, Model model){
         log.error(e.getMessage());
         model.addAttribute("cats", List.of());
-        return "cats";
+        return "main/cats";
     }
 
     @ModelAttribute("genders")
@@ -57,7 +57,7 @@ public class CatController{
         log.info("Requested cats with searchParameters");
         if(bindingResult.hasErrors()){
             log.error("some request fields were corrupted");
-            return "cats";
+            return "main/cats";
         }
         log.debug("Params: {}", request);
 
@@ -74,10 +74,10 @@ public class CatController{
 
         model.addAttribute("cats", cats);
 
-        return "cats";
+        return "main/cats";
     }
 
-    @GetMapping("/edit/{catId}")
+    @GetMapping("/{catId}")
     public String editCat(
             @PathVariable CatId catId,
             Model model
@@ -100,10 +100,10 @@ public class CatController{
         );
         model.addAttribute("catBeingEdited", catId);
         log.info("Form to update cat was created");
-        return "cat-editing-page";
+        return "main/sub/page-cat-with-edit";
     }
 
-    @PostMapping("/edit/{catId}")
+    @PostMapping("/{catId}")
     public String editCat(@PathVariable CatId catId,
                           @Valid @ModelAttribute("catEditForm") CatEditForm catEditForm,
                           BindingResult bindingResult,
@@ -114,7 +114,7 @@ public class CatController{
 
         if(bindingResult.hasErrors()){
             log.error("Cat editing form was corrupted");
-            return "cat-editing-page";
+            return "main/sub/page-cat-with-edit";
         }
 
         try{
@@ -126,7 +126,7 @@ public class CatController{
                     catEditForm.getKeptPhoto());
             redirectAttributes.addFlashAttribute("successMessage", "Cat updated.");
             log.info("Cat successfully updated");
-            return "redirect:/cats/edit/" + catId;
+            return "redirect:/cats/" + catId;
         }catch (CatNotFoundException | IllegalArgumentException e) {
             log.error("Error occurred while editing cat: {}", e.getMessage());
             return "redirect:/error";
@@ -138,7 +138,7 @@ public class CatController{
         log.info("Received request for cat registration form for owner {}", ownerId);
         model.addAttribute("catRegistrationForm", new CatRegistrationForm());
         model.addAttribute("ownerId", ownerId);
-        return "cat-registration-form";
+        return "forms/registration-cat-form";
     }
 
     @PostMapping("/new/{ownerId}")
@@ -151,7 +151,7 @@ public class CatController{
 
         if(bindingResult.hasErrors()){
             log.error("Cat registration form was corrupted");
-            return "cat-registration-form";
+            return "forms/registration-cat-form";
         }
 
         try{

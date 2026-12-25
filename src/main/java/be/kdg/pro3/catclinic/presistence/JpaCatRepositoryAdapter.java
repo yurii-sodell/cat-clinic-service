@@ -80,4 +80,9 @@ public class JpaCatRepositoryAdapter implements CatRepository{
     public void deleteCatWithAllPrescriptions(CatId catId){
         jpa.deleteById(catId);
     }
+
+    @Override
+    public void deleteCatsByOwnerId(CatOwnerId ownerId){
+        jpa.deleteByOwnerId(ownerId);
+    }
 }

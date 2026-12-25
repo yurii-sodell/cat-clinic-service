@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 @Component
-@ConditionalOnProperty(name="control.cons", havingValue="true")
+@ConditionalOnProperty(name = "control.cons", havingValue = "true")
 public class Presenter implements CommandLineRunner{
     private final ConsoleView view;
     private final CatOwnerService catOwnerService;
@@ -36,16 +36,16 @@ public class Presenter implements CommandLineRunner{
     }
 
     @Override
-    public void run(String... args) {
+    public void run(String... args){
         show();
     }
 
     public void show(){
         boolean keepRunning = true;
-        while (keepRunning) {
+        while(keepRunning){
             view.showMainMenu();
             String choice = view.inputString();
-            switch (choice) {
+            switch(choice){
                 case "1" -> workWithCats();
                 case "2" -> workWithOwners();
                 case "3" -> workWithMedication();
@@ -57,12 +57,12 @@ public class Presenter implements CommandLineRunner{
     }
 
 
-    private void workWithCats() {
+    private void workWithCats(){
         boolean keepRunning = true;
-        while (keepRunning) {
+        while(keepRunning){
             view.showCatMenu();
             String choice = view.inputString();
-            switch (choice) {
+            switch(choice){
                 case "1" -> showAllCats();
                 case "2" -> filterCatsByAgeAndWeight();
                 case "3" -> filterCatsByMedicationName();
@@ -72,14 +72,14 @@ public class Presenter implements CommandLineRunner{
         }
     }
 
-    private void showAllCats() {
-       catService.getAllCats().forEach(view::show);
+    private void showAllCats(){
+        catService.getAllCats().forEach(view::show);
     }
 
-    private void filterCatsByAgeAndWeight() {
+    private void filterCatsByAgeAndWeight(){
         int ageMin, ageMax, weightMin, weightMax;
-        try {
-            view.show("Provide filter (Leave empty to ignored the criteria)\n");
+        try{
+            view.show("Provide filter (Leave empty to ignore the criteria)\n");
             view.show("Enter minimum and max age.\n");
             view.show("Min: ");
             ageMin = view.getIntInput(0);
@@ -90,12 +90,12 @@ public class Presenter implements CommandLineRunner{
             weightMin = view.getIntInput(0);
             view.show("Max: ");
             weightMax = view.getIntInput(Integer.MAX_VALUE);
-        } catch (InputMismatchException e) {
+        }catch (InputMismatchException e) {
             view.showUnknownChoiceMessage();
             return;
         }
 
-        if (ageMin < 0 || weightMin < 0 || ageMin > ageMax || weightMin > weightMax) {
+        if(ageMin < 0 || weightMin < 0 || ageMin > ageMax || weightMin > weightMax){
             view.show("Age and weight should be a number above 0, and min can't be higher than max\n");
             return;
         }
@@ -108,18 +108,23 @@ public class Presenter implements CommandLineRunner{
         cats.forEach(view::show);
     }
 
-    private void filterCatsByMedicationName() {
+    private void filterCatsByMedicationName(){
         view.show("Enter the medication name: ");
         String medicationName = view.inputString();
-        catService.getCatsFilteredByMedicationName(medicationName).forEach(view::show);
+        List<Cat> cats = catService.getCatsFilteredByMedicationName(medicationName);
+        if(cats.isEmpty()){
+            view.showNoResultsMessage();
+            return;
+        }
+        cats.forEach(view::show);
     }
 
-    private void workWithOwners() {
+    private void workWithOwners(){
         boolean keepRunning = true;
-        while (keepRunning) {
+        while(keepRunning){
             view.showOwnerMenu();
             String choice = view.inputString();
-            switch (choice) {
+            switch(choice){
                 case "1" -> showAllOwners();
                 case "2" -> filterOwnersByFamilyName();
                 case "3" -> filterOwnersByLanguage();
@@ -130,38 +135,38 @@ public class Presenter implements CommandLineRunner{
         }
     }
 
-    private void showAllOwners() {
+    private void showAllOwners(){
         catOwnerService.getAllOwners().forEach(view::show);
     }
 
-    private void filterOwnersByFamilyName() {
+    private void filterOwnersByFamilyName(){
         view.show("Enter (part of) the family name: ");
         String familyNamePart = view.inputString();
 
         List<CatOwner> owners = catOwnerService.getCatOwnerByItsName(familyNamePart);
 
-        if (owners.isEmpty()) {
+        if(owners.isEmpty()){
             view.showNoResultsMessage();
             return;
         }
         owners.forEach(view::show);
     }
 
-    private void filterOwnersByLanguage() {
+    private void filterOwnersByLanguage(){
         view.show("Enter preferred communication language (e.g. EN, NL, FR, DE or OTHER): ");
         String language = view.inputString().toUpperCase().trim();
 
         PreferredCommunicationLanguage preferredLanguage;
-        try {
+        try{
             preferredLanguage = PreferredCommunicationLanguage.valueOf(language);
-        } catch (IllegalArgumentException e) {
+        }catch (IllegalArgumentException e) {
             view.show("Unknown language filter\n");
             return;
         }
 
         List<CatOwner> owners = catOwnerService.getCatOwnerByItsLanguage(preferredLanguage);
 
-        if (owners.isEmpty()) {
+        if(owners.isEmpty()){
             view.showNoResultsMessage();
             return;
         }
@@ -171,11 +176,11 @@ public class Presenter implements CommandLineRunner{
     private void filterOwnersByRegistrationDate(){
         view.show("Enter registration date (yyyy-mm-dd): ");
         String date = view.inputString();
-        DateTimeFormatter format =   DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate registrationDate;
         try{
-            registrationDate = LocalDate.parse(date,format);
-        }catch (DateTimeParseException e){
+            registrationDate = LocalDate.parse(date, format);
+        }catch (DateTimeParseException e) {
             view.show("Wrong date format provided\n");
             return;
         }
@@ -187,12 +192,12 @@ public class Presenter implements CommandLineRunner{
         owners.forEach(view::show);
     }
 
-    private void workWithMedication() {
+    private void workWithMedication(){
         boolean keepRunning = true;
-        while (keepRunning) {
+        while(keepRunning){
             view.showMedicationMenu();
             String choice = view.inputString();
-            switch (choice) {
+            switch(choice){
                 case "1" -> showAllMedications();
                 case "2" -> filterMedicationsByPrescriptionNeeded();
                 case "3" -> filterMedicationsByPrice();
@@ -217,31 +222,31 @@ public class Presenter implements CommandLineRunner{
         }
 
         if(price <= 0){
-            view.show("Price must be above 0");
+            view.show("Price must be above 0\n");
             return;
         }
 
         view.show("Enter number of weeks after birth to start medication: ");
         int weeksAfterBirthToStartMedication;
         try{
-            weeksAfterBirthToStartMedication = view.getIntInput();
+            weeksAfterBirthToStartMedication = view.getIntInput(0);
         }catch (InputMismatchException e) {
             view.show(e.getMessage());
             return;
         }
 
         if(weeksAfterBirthToStartMedication < 0){
-            view.show("Weeks cannot be less then 0");
+            view.show("Weeks cannot be less than 0\n");
             return;
         }
 
         view.show("Enter market release date (yyyy-mm-dd): ");
         String date = view.inputString();
-        DateTimeFormatter format =   DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate marketReleaseDate;
         try{
-            marketReleaseDate = LocalDate.parse(date,format);
-        }catch (DateTimeParseException e){
+            marketReleaseDate = LocalDate.parse(date, format);
+        }catch (DateTimeParseException e) {
             view.show("Wrong date format provided\n");
             return;
         }
@@ -255,15 +260,22 @@ public class Presenter implements CommandLineRunner{
         view.show("\n");
 
         int typeChoice;
-        do {
-            typeChoice = view.getIntInput();
-        } while (typeChoice < 1 || typeChoice > types.length);
+
+
+        do{
+            try{
+                typeChoice = view.getIntInput();
+            }catch (InputMismatchException e) {
+                view.show(e.getMessage());
+                return;
+            }
+        }while(typeChoice < 1 || typeChoice > types.length);
         MedicationType medicationType = types[typeChoice - 1];
 
         view.show("Is prescription needed? (yes/no): ");
         String inputPrescription = view.inputString();
-        boolean needsPrescription;
-        if (!((needsPrescription = inputPrescription.equalsIgnoreCase("yes")) || inputPrescription.equalsIgnoreCase("no"))) {
+        boolean needsPrescription = inputPrescription.equalsIgnoreCase("yes");
+        if(!(inputPrescription.equalsIgnoreCase("yes") || inputPrescription.equalsIgnoreCase("no"))){
             view.show("yes or no was expected\n");
             return;
         }
@@ -271,49 +283,55 @@ public class Presenter implements CommandLineRunner{
 
         view.show("Can it be gifted on cat's birthday? (yes/no): ");
         String inputGiftable = view.inputString();
-        boolean canBeGiftedOnCatsBirthday;
-        if (!((canBeGiftedOnCatsBirthday = inputGiftable.equalsIgnoreCase("yes")) || inputGiftable.equalsIgnoreCase("no"))) {
+        boolean canBeGiftedOnCatsBirthday = inputGiftable.equalsIgnoreCase("yes");
+        if(!(inputGiftable.equalsIgnoreCase("yes") || inputGiftable.equalsIgnoreCase("no"))){
             view.show("yes or no was expected\n");
             return;
         }
-        view.show("Enter photo path or URL (can be ignore): ");
+
+        view.show("Enter photo path or URL (can be ignored): ");
         String photo = view.inputString();
 
         medicationService.registerNewMedication(title, BigDecimal.valueOf(price), weeksAfterBirthToStartMedication,
                 marketReleaseDate, medicationType, needsPrescription,
                 canBeGiftedOnCatsBirthday, photo);
-        view.show("Medication registered successfully!");
+        view.show("Medication registered successfully!\n");
     }
 
-    private void showAllMedications() {
+    private void showAllMedications(){
         medicationService.getAllMedications().forEach(view::show);
     }
 
-    private void filterMedicationsByPrescriptionNeeded() {
+    private void filterMedicationsByPrescriptionNeeded(){
         view.show("Prescription needed? (yes/no) : ");
-        boolean needsPrescription;
         String input = view.inputString();
-        if (!((needsPrescription = input.equalsIgnoreCase("yes")) || input.equalsIgnoreCase("no"))) {
+        boolean needsPrescription = input.equalsIgnoreCase("yes");
+        if(!(input.equalsIgnoreCase("yes") || input.equalsIgnoreCase("no"))){
             view.show("yes or no was expected\n");
             return;
         }
-        medicationService.getMedicationFilteredByPrescriptionNeed(needsPrescription).forEach(view::show);
+        List<Medication> found = medicationService.getMedicationFilteredByPrescriptionNeed(needsPrescription);
+        if(found.isEmpty()){
+            view.showNoResultsMessage();
+            return;
+        }
+        found.forEach(view::show);
     }
 
-    private void filterMedicationsByPrice() {
+    private void filterMedicationsByPrice(){
         double priceMin, priceMax;
-        try {
+        try{
             view.show("Enter minimum and max price\n");
             view.show("Min: ");
             priceMin = view.getDoubleInput(0);
             view.show("Max: ");
             priceMax = view.getDoubleInput(Double.MAX_VALUE);
-        } catch (InputMismatchException e) {
+        }catch (InputMismatchException e) {
             view.show(e.getMessage());
             return;
         }
 
-        if (priceMin < 0 || priceMin > priceMax) {
+        if(priceMin < 0 || priceMin > priceMax){
             view.show("Price should be a number above 0, and min can't be higher than max\n");
             return;
         }

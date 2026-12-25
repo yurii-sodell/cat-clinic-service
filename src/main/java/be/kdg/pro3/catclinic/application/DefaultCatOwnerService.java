@@ -7,6 +7,7 @@ import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -91,7 +92,10 @@ public class DefaultCatOwnerService implements CatOwnerService{
     }
 
     @Override
+    @Transactional
     public void deleteCatOwnerById(CatOwnerId catOwnerId){
+        log.debug("Deleting cats of owner {}", catOwnerId);
+        catRepository.deleteCatsByOwnerId(catOwnerId);
         log.debug("Deleting owner {}", catOwnerId);
         catOwnerRepository.deleteOwner(catOwnerId);
     }

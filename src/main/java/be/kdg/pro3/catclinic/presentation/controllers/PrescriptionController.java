@@ -41,7 +41,7 @@ public class PrescriptionController{
          }
 
          log.info("Prescription page is returned");
-         return "prescriptions";
+         return "main/prescriptions";
     }
 
     @PostMapping("/{id}")

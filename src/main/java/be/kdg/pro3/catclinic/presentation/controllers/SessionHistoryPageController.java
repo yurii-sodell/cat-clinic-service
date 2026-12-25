@@ -20,6 +20,6 @@ public class SessionHistoryPageController{
     public String getHistoryForCurrentSession(Model model){
         log.info("Received request for session history page");
         model.addAttribute("sessionHistory", history.getHistory());
-        return "session-history";
+        return "main/session-history";
     }
 }

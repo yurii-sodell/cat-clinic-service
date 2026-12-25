@@ -5,6 +5,7 @@ import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -56,9 +57,17 @@ public class DefaultMedicationService implements MedicationService{
     }
 
     @Override
+    @Transactional
     public void deleteMedication(MedicationId medicationId){
         log.debug("Deleting medication {}", medicationId);
         medicationRepository.deleteMedicationById(medicationId);
     }
+
+    @Override
+    public Medication getMedicationById(MedicationId medicationId){
+        return medicationRepository.getMedicationById(medicationId)
+                .orElseThrow(MedicationNotFoundException::new);
+    }
+
 
 }
