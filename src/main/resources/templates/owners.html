@@ -22,6 +22,9 @@
         </div>
     </div>
 
+    <p th:unless="${#lists.isEmpty(owners)}"
+       th:text="#{owners.found} + ' ' + ${#lists.size(owners)}">Found: 0</p>
+
     <div th:unless="${#lists.isEmpty(owners)}" class="card border-0 shadow rounded-4 overflow-hidden">
         <table class="table table-hover align-middle mb-0">
             <thead>

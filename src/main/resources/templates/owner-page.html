@@ -9,7 +9,7 @@
 </header>
 
 <main class="container flex-grow-1 py-5">
-    <section th:object="${ownerOnPage}" th:unless="ownerOnPage == null">
+    <section th:object="${ownerOnPage}" th:unless="${ownerOnPage == null}">
 
         <div class="card mb-2">
             <div class="card-header">
@@ -24,7 +24,7 @@
                 <table class="table align-middle mb-0">
                     <tbody>
                     <tr>
-                        <th  class="py-3 px-4 text-indigo-dark w-50">Name Family</th>
+                        <th  class="py-3 px-4 text-indigo-dark w-50" th:text="#{owner-page.fullname}">Name Family</th>
                         <td  class="py-3 px-4" th:text="*{name + ' ' + familyName}">Name</td>
                     </tr>
                     <tr>
@@ -75,14 +75,17 @@
                class="btn bg-soft-yellow text-indigo-dark fw-bold px-4 rounded-pill shadow-sm">Add cat</a>
         </div>
 
-        <div th:if="${cats.isEmpty()}"
+        <div th:if="${#lists.isEmpty(catsOfOwnerOnPage)}"
              class="card border-0 rounded-4 bg-soft-yellow text-indigo-dark text-center">
             <div class="card-body py-4">
                 <p class="h5 mb-0" th:text="#{owner-page.nocats}">No cats registered</p>
             </div>
         </div>
 
-        <div th:unless="${cats.isEmpty()}" class="card border-0 shadow rounded-4 overflow-hidden">
+        <p th:unless="${#lists.isEmpty(catsOfOwnerOnPage)}"
+           th:text="#{owner-page.found} + ' ' + ${#lists.size(catsOfOwnerOnPage)}">Found: 0</p>
+
+        <div th:unless="${#lists.isEmpty(catsOfOwnerOnPage)}" class="card border-0 shadow rounded-4 overflow-hidden">
             <table class="table table-hover align-middle mb-0">
                 <thead>
                 <tr>
