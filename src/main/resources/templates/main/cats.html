@@ -61,8 +61,10 @@
     <div th:unless="${#lists.isEmpty(cats)}" class="row row-cols-lg-4 row-cols-md-3 row-cols-md-2 g-4">
         <div th:each="cat : ${cats}" th:unless="${cat == null}" class="col">
             <div class="card border-0 shadow rounded-4">
-                <div class="card-header ratio ratio-1x1">
-                    <img th:src="${cat.photo}" th:alt="${cat.photo}" class="img-fluid rounded-circle ratio ratio-1x1">
+                <div class="card-header">
+                    <div class="ratio ratio-1x1 w-75 mx-auto">
+                        <img th:src="${cat.photo}" th:alt="#{cats.photo}" class="rounded-circle object-fit-cover">
+                    </div>
                 </div>
                 <div class="card-body">
                     <p th:text="${cat.name}" class="text-center fs-2">Cats name</p>
