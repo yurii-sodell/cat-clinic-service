@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Profile({"list", "jpa"})
+@Profile({"list", "jpa", "em"})
 @Service
 @Slf4j
 public class DefaultPrescriptionsService implements PrescriptionService{

@@ -27,7 +27,7 @@ import java.util.Objects;
 public class Cat{
     @Getter
     @Embedded
-    @AttributeOverride(name = "id", column = @Column(name = "owner_id", nullable = false))
+    @AttributeOverride(name = "id", column = @Column(name = "belonging_owner_id", nullable = false))
     private CatOwnerId ownerId;
 
     @ElementCollection

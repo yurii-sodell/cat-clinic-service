@@ -27,7 +27,7 @@ import java.util.stream.IntStream;
 
 @Component
 @ConditionalOnProperty(name = "db.autofill", havingValue = "true")
-@Profile({"list", "jpa"})
+@Profile({"list", "jpa", "em"})
 @Slf4j
 public class DataFactory{
     private final CatOwnerRepository catOwnerRepository;

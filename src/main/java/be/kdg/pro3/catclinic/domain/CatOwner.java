@@ -47,7 +47,7 @@ public class CatOwner{
     private PreferredCommunicationLanguage preferredCommunicationLanguage;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    @JoinColumn(name = "belonging_owner_id", insertable = false, updatable = false)
     private Set<Cat> cats  = new HashSet<>();
 
     public CatOwner(int amountOfKids, String familyName, double livingSpaceSquareMeters, String name,

@@ -9,11 +9,20 @@ DB_PASSWORD=yourpassword
 DB_USER=username
 ```
 ## All scenarios
+##### Default run (same as dev: H2 + schema.sql + data.sql)
+./gradlew bootRun
+
 ##### H2 + schema.sql + data.sql
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=h2'
 
 ##### H2 + Hibernate + DataFactory
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=hibernate --spring.sql.init.mode=never --db.autofill=true'
+
+##### H2 + EntityManager + DataFactory
+./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=em --db.autofill=true'
+
+##### H2 + schema.sql + data.sql + EntityManager, Hibernate only validates the schema
+./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=em --spring.jpa.hibernate.ddl-auto=validate --spring.sql.init.mode=always --spring.sql.init.schema-locations=classpath:schema.sql'
 
 ##### In-memory lists + DataFactory
 ./gradlew bootRun --args='--spring.profiles.active=dev --spring.profiles.group.dev=list --db.autofill=true'
