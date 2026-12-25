@@ -63,7 +63,7 @@
             <div class="card border-0 shadow rounded-4">
                 <div class="card-header">
                     <div class="ratio ratio-1x1 w-75 mx-auto">
-                        <img th:src="${cat.photo}" th:alt="#{cats.photo}" class="rounded-circle object-fit-cover">
+                        <img th:src="@{'/images/cats/' + ${cat.photo}}" th:alt="#{cats.photo}" class="rounded-circle object-fit-cover">
                     </div>
                 </div>
                 <div class="card-body">
