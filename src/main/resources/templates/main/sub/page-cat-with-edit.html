@@ -14,9 +14,9 @@
         <h1 class="text-indigo-dark mb-4" th:text="#{cat-editing-page.title}">Edit cat</h1>
 
         <form th:action="@{/cats/{catId}(catId=${catBeingEdited})}" th:object="${catEditForm}" method="post"
-              class="card shadow p-4">
+              class="card border-0 shadow rounded-4 p-4">
 
-            <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+            <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger rounded-3">
                 <ul class="mb-0">
                     <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
                 </ul>
@@ -41,7 +41,7 @@
                 <div class="col-12">
                     <label for="weight-in-kilos" class="form-label">
                         <span th:text="#{cat-editing-page.weight}">Weight in kilos</span>
-                        <span class="badge bg-soft-yellow text-indigo-dark fs-6 ms-2">
+                        <span class="badge bg-soft-yellow text-indigo-dark fs-6 rounded-pill ms-2">
                             <output id="weight-output" th:text="*{keptWeightInKilos}">0</output> kg
                         </span>
                     </label>
@@ -50,7 +50,7 @@
                 </div>
 
                 <div class="col-12">
-                    <fieldset class="bg-soft-yellow rounded p-3">
+                    <fieldset class="bg-soft-yellow rounded-4 p-3">
                         <legend class="fs-6 float-none w-auto" th:text="#{cat-editing-page.gender}">Gender</legend>
                         <div class="d-flex flex-wrap gap-4">
                             <div th:each="gender : ${genders}" class="form-check">
@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="col-12 text-end">
-                    <button type="submit" class="btn bg-soft-yellow px-5" th:text="#{cat-editing-page.submit}">Save</button>
+                    <button type="submit" class="btn bg-soft-yellow px-5 rounded-3" th:text="#{cat-editing-page.submit}">Save</button>
                 </div>
             </div>
         </form>
