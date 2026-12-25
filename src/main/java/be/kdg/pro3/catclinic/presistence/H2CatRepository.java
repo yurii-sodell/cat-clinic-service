@@ -1,6 +1,13 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.*;
+import be.kdg.pro3.catclinic.domain.Cat;
+import be.kdg.pro3.catclinic.domain.CatId;
+import be.kdg.pro3.catclinic.domain.CatOwnerId;
+import be.kdg.pro3.catclinic.domain.Gender;
+import be.kdg.pro3.catclinic.domain.Medication;
+import be.kdg.pro3.catclinic.domain.MedicationId;
+import be.kdg.pro3.catclinic.domain.MedicationType;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
@@ -15,6 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Profile("h2")
 @Repository
@@ -36,7 +44,7 @@ public class H2CatRepository implements CatRepository{
     private final RowMapper<Medication> medicationRowMapper = (rs, rowNum) -> new Medication(
             rs.getString("title"),
             rs.getBigDecimal("price"),
-            new MedicationId(rs.getObject("product_id", UUID.class)),
+            new MedicationId(rs.getObject("medication_id", UUID.class)),
             rs.getInt("weeks_after_birth_to_start_medication"),
             rs.getObject("market_release_date", LocalDate.class),
             MedicationType.valueOf(rs.getString("medication_type")),
@@ -67,6 +75,7 @@ public class H2CatRepository implements CatRepository{
     }
 
     @Override
+    @Transactional
     public void saveCats(List<Cat> cats){
         cats.forEach(this::save);
     }
@@ -176,7 +185,7 @@ public class H2CatRepository implements CatRepository{
                            p.quantity,
                            m.title,
                            m.price,
-                           m.product_id,
+                           m.medication_id,
                            m.weeks_after_birth_to_start_medication,
                            m.market_release_date,
                            m.medication_type,
@@ -184,7 +193,7 @@ public class H2CatRepository implements CatRepository{
                            m.can_be_gifted_on_cats_birthday,
                            m.photo
                     FROM prescriptions p
-                    JOIN medications m ON m.product_id = p.medication_id
+                    JOIN medications m ON m.medication_id = p.medication_id
                     WHERE p.cat_id IN (:cat_ids)
                     """)
                 .param("cat_ids", catsById.keySet().stream().map(CatId::id).toList())
@@ -193,9 +202,7 @@ public class H2CatRepository implements CatRepository{
                     Medication medication = medicationRowMapper.mapRow(rs, rs.getRow());
 
                     int quantity = rs.getInt("quantity");
-                    for(int i = 0; i < quantity; i++){
-                        cat.prescribe(medication);
-                    }
+                    IntStream.range(0, quantity).forEach(i -> cat.prescribe(medication));
                 });
 
         return cats;
@@ -205,6 +212,13 @@ public class H2CatRepository implements CatRepository{
     public void deleteCatWithAllPrescriptions(CatId catId){
         client.sql("DELETE FROM CATS WHERE CAT_ID = :cat_id")
                 .param("cat_id", catId.id())
+                .update();
+    }
+
+    @Override
+    public void deleteCatsByOwnerId(CatOwnerId ownerId){
+        client.sql("DELETE FROM cats WHERE belonging_owner_id = :owner_id")
+                .param("owner_id", ownerId.id())
                 .update();
     }
 }

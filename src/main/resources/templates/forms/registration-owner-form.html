@@ -24,45 +24,45 @@
                 </div>
 
                 <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="owner-form-name" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.name}">Name</label>
+                    <label for="owner-form-name" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.name}">Name</label>
+                    <div class="col-lg-4">
                         <input id="owner-form-name" type="text" th:field="*{name}"
                                class="form-control" required/>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="owner-form-family-name" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.familyname}">Family name</label>
+                    <label for="owner-form-family-name" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.familyname}">Family name</label>
+                    <div class="col-lg-4">
                         <input id="owner-form-family-name" type="text" th:field="*{familyName}"
                                class="form-control" required/>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="owner-form-living-space" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.livingspace}">Living space (square meters)</label>
+                    <label for="owner-form-living-space" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.livingspace}">Living space (square meters)</label>
+                    <div class="col-lg-4">
                         <input id="owner-form-living-space" type="number" step="any" min="0"
                                th:field="*{livingSpaceSquareMeters}" class="form-control" required/>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="owner-form-amount-of-kids" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.kids}">Amount of kids</label>
+                    <label for="owner-form-amount-of-kids" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.kids}">Amount of kids</label>
+                    <div class="col-lg-4">
                         <input id="owner-form-amount-of-kids" type="number" min="0"
                                th:field="*{amountOfKids}" class="form-control" required/>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="owner-form-phone" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.phone}">Phone</label>
+                    <label for="owner-form-phone" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.phone}">Phone</label>
+                    <div class="col-lg-4">
                         <input id="owner-form-phone" type="tel" th:field="*{ownerPersonsPhone}"
                                class="form-control" required/>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="owner-form-language" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.language}">Choose a preferred communication
-                            language:</label>
+                    <label for="owner-form-language" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.language}">Choose a preferred communication
+                        language:</label>
+                    <div class="col-lg-4">
                         <select id="owner-form-language" th:field="*{preferredCommunicationLanguage}"
                                 class="form-select">
                             <option th:each="language : ${preferredCommunicationLanguages}"
@@ -72,9 +72,9 @@
                         </select>
                     </div>
 
-                    <div class="col-12">
-                        <label for="owner-form-id-photo" class="form-label fw-bold text-indigo-dark"
-                               th:text="#{cat-owner-registration-form.idphoto}">Photo of ID card</label>
+                    <label for="owner-form-id-photo" class="col-lg-2 col-form-label fw-bold text-indigo-dark"
+                           th:text="#{cat-owner-registration-form.idphoto}">Photo of ID card</label>
+                    <div class="col-lg-10">
                         <input id="owner-form-id-photo" type="url" th:field="*{photoOfOwnersIdCard}"
                                class="form-control" required/>
                     </div>
@@ -102,5 +102,7 @@
         </form>
     </div>
 </main>
+
+<div th:replace="~{components/footer :: footer}"></div>
 </body>
 </html>

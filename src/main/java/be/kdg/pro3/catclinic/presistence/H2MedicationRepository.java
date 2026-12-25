@@ -1,6 +1,9 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.*;
+import be.kdg.pro3.catclinic.domain.Medication;
+import be.kdg.pro3.catclinic.domain.MedicationId;
+import be.kdg.pro3.catclinic.domain.MedicationType;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -8,7 +11,9 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -51,6 +56,7 @@ public class H2MedicationRepository implements MedicationRepository{
     }
 
     @Override
+    @Transactional
     public void saveMedications(List<Medication> medications){
         medications.forEach(this::save);
     }
@@ -84,6 +90,57 @@ public class H2MedicationRepository implements MedicationRepository{
     }
 
     @Override
+    public List<Medication> getMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int pageNumber){
+        StringBuilder sql = new StringBuilder("SELECT * FROM medications WHERE 1 = 1");
+        Map<String, Object> params = new HashMap<>();
+
+        if(minPrice != null){
+            sql.append(" AND price >= :min_price");
+            params.put("min_price", minPrice);
+        }
+        if(maxPrice != null){
+            sql.append(" AND price <= :max_price");
+            params.put("max_price", maxPrice);
+        }
+        if(prescriptionNeeded != null){
+            sql.append(" AND is_prescription_needed = :is_prescription_needed");
+            params.put("is_prescription_needed", prescriptionNeeded);
+        }
+        sql.append(" ORDER BY title LIMIT :size OFFSET :offset");
+        params.put("size", size);
+        params.put("offset", pageNumber * size);
+
+        return client.sql(sql.toString())
+                .params(params)
+                .query(medicationRowMapper)
+                .list();
+    }
+
+    @Override
+    public int getTotalAmountOfMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded){
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM medications WHERE 1 = 1");
+        Map<String, Object> params = new HashMap<>();
+
+        if(minPrice != null){
+            sql.append(" AND price >= :min_price");
+            params.put("min_price", minPrice);
+        }
+        if(maxPrice != null){
+            sql.append(" AND price <= :max_price");
+            params.put("max_price", maxPrice);
+        }
+        if(prescriptionNeeded != null){
+            sql.append(" AND is_prescription_needed = :is_prescription_needed");
+            params.put("is_prescription_needed", prescriptionNeeded);
+        }
+
+        return client.sql(sql.toString())
+                .params(params)
+                .query(Integer.class)
+                .single();
+    }
+
+    @Override
     public Optional<Medication> getMedicationByName(String name){
         return client.sql("SELECT * FROM medications WHERE LOWER(title) = LOWER(:title) LIMIT 1")
                 .param("title", name.trim())
@@ -93,8 +150,8 @@ public class H2MedicationRepository implements MedicationRepository{
 
     @Override
     public Optional<Medication> getMedicationById(MedicationId medicationId){
-        return client.sql("SELECT * FROM medications WHERE product_id = :product_id")
-                .param("product_id", medicationId.id())
+        return client.sql("SELECT * FROM medications WHERE medication_id = :medication_id")
+                .param("medication_id", medicationId.id())
                 .query(medicationRowMapper)
                 .optional();
     }
@@ -116,20 +173,5 @@ public class H2MedicationRepository implements MedicationRepository{
                 .param("id", id.id())
                 .update();
     }
-
-    @Override
-    public List<Medication> getMedicationsPaged(int size, int pageNumber){
-        return client.sql("SELECT * FROM medications OFFSET :offset LIMIT :size")
-                .param("offset", pageNumber*size)
-                .param("size", size)
-                .query(medicationRowMapper)
-                .list();
-    }
-
-    @Override
-    public int getTotalAmountOfMedications(){
-        return (int) client.sql("SELECT COUNT(*) FROM medications").query().singleValue();
-    }
-
 
 }

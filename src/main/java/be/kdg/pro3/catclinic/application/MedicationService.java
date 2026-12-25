@@ -10,14 +10,14 @@ import java.util.List;
 
 public interface MedicationService{
     List<Medication> getAllMedications();
-    List<Medication> getAllMedicationsPaged(int page, int offset);
-    Medication getMedicationById(MedicationId medicationId);
     List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded);
     List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice);
+    List<Medication> getMedicationBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int page);
+    int getTotalAmountOfMedicationBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded);
     void registerNewMedication(String title, BigDecimal price,
                                int weeksAfterBirthToStartMedication, LocalDate marketReleaseDate,
                                MedicationType medicationType, boolean isPrescriptionNeeded,
                                boolean canBeGiftedOnCatsBirthday, String photo);
     void deleteMedication(MedicationId medicationId);
-    int getTotalAmountOfMedication();
+    Medication getMedicationById(MedicationId medicationId);
 }

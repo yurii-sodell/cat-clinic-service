@@ -9,7 +9,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 @Component
-public class ConsoleView{
+class ConsoleView{
     private final Scanner sc;
     private static final String MAIN_MENU;
     private static final String CAT_MENU;
@@ -18,7 +18,7 @@ public class ConsoleView{
     private static final String UNKNOWN_CHOICE_MESSAGE;
     private static final String NO_RESULTS_MESSAGE;
 
-    public ConsoleView(){
+    ConsoleView(){
         this.sc = new Scanner(System.in);
     }
 
@@ -32,32 +32,32 @@ public class ConsoleView{
     }
 
 
-    public void showCatMenu() {
+    void showCatMenu() {
         System.out.println(CAT_MENU);
     }
 
-    public void showMainMenu() {
+    void showMainMenu() {
         System.out.println(MAIN_MENU);
     }
 
-    public void showMedicationMenu() {
+    void showMedicationMenu() {
         System.out.println(MEDICATION_MENU);
     }
 
-    public void showNoResultsMessage() {
+    void showNoResultsMessage() {
         System.out.println(NO_RESULTS_MESSAGE);
     }
 
-    public void showOwnerMenu() {
+    void showOwnerMenu() {
         System.out.println(OWNER_MENU);
     }
 
-    public void showUnknownChoiceMessage() {
+    void showUnknownChoiceMessage() {
         System.out.println(UNKNOWN_CHOICE_MESSAGE);
     }
 
     void show(String message) {
-        if(message != null) System.out.printf(message);
+        if(message != null) System.out.print(message);
     }
 
     void show(Cat cat) {
@@ -72,7 +72,7 @@ public class ConsoleView{
         if(medication != null) System.out.println(medication);
     }
 
-    public int getIntInput() throws InputMismatchException{
+    int getIntInput() throws InputMismatchException{
         try {
             int value = sc.nextInt();
             sc.nextLine();
@@ -83,7 +83,7 @@ public class ConsoleView{
         }
     }
 
-    public int getIntInput(int defaultValue) throws InputMismatchException {
+    int getIntInput(int defaultValue) throws InputMismatchException {
         String input = sc.nextLine().trim();
         if (input.isEmpty()) return defaultValue;
 
@@ -94,7 +94,7 @@ public class ConsoleView{
         }
     }
 
-    public double getDoubleInput(double defaultValue) throws InputMismatchException {
+    double getDoubleInput(double defaultValue) throws InputMismatchException {
         String input = sc.nextLine().trim();
         if (input.isEmpty()) return defaultValue;
 
@@ -105,7 +105,7 @@ public class ConsoleView{
         }
     }
 
-    public String inputString(){
+    String inputString(){
         return sc.nextLine();
     }
 }

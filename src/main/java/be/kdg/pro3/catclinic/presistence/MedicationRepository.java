@@ -13,10 +13,10 @@ public interface MedicationRepository{
     List<Medication> getMedications();
     List<Medication> getMedicationFilteredByPrescriptionNeed(boolean isPrescriptionNeeded);
     List<Medication> getMedicationFilteredByPrice(BigDecimal minPrice, BigDecimal maxPrice);
+    List<Medication> getMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int pageNumber);
+    int getTotalAmountOfMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded);
     Optional<Medication> getMedicationByName(String name);
     Optional<Medication> getMedicationById(MedicationId medicationId);
     List<Medication> getMedicationsByAgeAllowance(long weeks);
     void deleteMedicationById(MedicationId id);
-    List<Medication> getMedicationsPaged(int size, int pageNumber);
-    int getTotalAmountOfMedications();
 }

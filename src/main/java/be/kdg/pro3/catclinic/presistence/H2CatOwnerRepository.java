@@ -1,22 +1,18 @@
 package be.kdg.pro3.catclinic.presistence;
 
-import be.kdg.pro3.catclinic.domain.CatId;
 import be.kdg.pro3.catclinic.domain.CatOwner;
 import be.kdg.pro3.catclinic.domain.CatOwnerId;
 import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Profile("h2")
 @Repository
@@ -59,6 +55,7 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
     }
 
     @Override
+    @Transactional
     public void saveOwners(List<CatOwner> owners){
         owners.forEach(this::save);
     }
@@ -109,10 +106,6 @@ public class H2CatOwnerRepository implements CatOwnerRepository{
 
     @Override
     public void deleteOwner(CatOwnerId catOwnerId){
-        client.sql("DELETE FROM CATS WHERE BELONGING_OWNER_ID = :owner_id")
-                .param("owner_id", catOwnerId.id())
-                .update();
-
         client.sql("DELETE FROM cat_owners WHERE owner_id = :owner_id")
                 .param("owner_id", catOwnerId.id())
                 .update();

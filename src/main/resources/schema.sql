@@ -1,31 +1,7 @@
-DROP TABLE IF EXISTS cats CASCADE;
-DROP TABLE IF EXISTS cat_owners CASCADE;
-DROP TABLE IF EXISTS medications CASCADE;
 DROP TABLE IF EXISTS prescriptions CASCADE;
-
-CREATE TABLE cats
-(
-    cat_id             UUID
-        CONSTRAINT pk_cats PRIMARY KEY,
-    name               VARCHAR(100)
-        CONSTRAINT nn_name NOT NULL,
-    date_of_birth      DATE
-        CONSTRAINT nn_date_of_birth NOT NULL,
-    gender             VARCHAR(10)
-        CONSTRAINT nn_gender NOT NULL
-        CONSTRAINT ch_gender CHECK (gender IN ('MALE', 'FEMALE')),
-    weight_in_kilos    DOUBLE PRECISION DEFAULT 0
-        CONSTRAINT nn_weight_in_kilos NOT NULL
-        CONSTRAINT ch_weight_in_kilos CHECK (weight_in_kilos >= 0),
-    visits             INT              DEFAULT 0
-        CONSTRAINT nn_visits NOT NULL
-        CONSTRAINT ch_visits CHECK (visits >= 0),
-    is_hospitalized    BOOLEAN          DEFAULT FALSE
-        CONSTRAINT nn_is_hospitalized NOT NULL,
-    photo              VARCHAR(500),
-    belonging_owner_id UUID
-        CONSTRAINT nn_belonging_owner_id NOT NULL
-);
+DROP TABLE IF EXISTS medications CASCADE;
+DROP TABLE IF EXISTS cat_owners CASCADE;
+DROP TABLE IF EXISTS cats CASCADE;
 
 CREATE TABLE cat_owners
 (
@@ -83,6 +59,31 @@ CREATE TABLE medications
         CONSTRAINT nn_medications_giftable NOT NULL,
     photo                                 VARCHAR(500) DEFAULT ''
         CONSTRAINT nn_medications_photo NOT NULL
+);
+
+CREATE TABLE cats
+(
+    cat_id             UUID
+        CONSTRAINT pk_cats PRIMARY KEY,
+    name               VARCHAR(100)
+        CONSTRAINT nn_name NOT NULL,
+    date_of_birth      DATE
+        CONSTRAINT nn_date_of_birth NOT NULL,
+    gender             VARCHAR(10)
+        CONSTRAINT nn_gender NOT NULL
+        CONSTRAINT ch_gender CHECK (gender IN ('MALE', 'FEMALE')),
+    weight_in_kilos    DOUBLE PRECISION DEFAULT 0
+        CONSTRAINT nn_weight_in_kilos NOT NULL
+        CONSTRAINT ch_weight_in_kilos CHECK (weight_in_kilos >= 0),
+    visits             INT              DEFAULT 0
+        CONSTRAINT nn_visits NOT NULL
+        CONSTRAINT ch_visits CHECK (visits >= 0),
+    is_hospitalized    BOOLEAN          DEFAULT FALSE
+        CONSTRAINT nn_is_hospitalized NOT NULL,
+    photo              VARCHAR(500),
+    belonging_owner_id UUID
+        CONSTRAINT nn_belonging_owner_id NOT NULL
+        CONSTRAINT fk_cats_cat_owners REFERENCES cat_owners (owner_id) ON DELETE CASCADE
 );
 
 CREATE TABLE prescriptions

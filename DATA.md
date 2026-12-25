@@ -22,7 +22,7 @@ cats * - 1 cat_owner
 
 ## medications
 
-- product_id (STRING) (UNIQUE) (PK)
+- medication_id (STRING) (UNIQUE) (PK)
 - price (DOUBLE)
 - title (STRING)
 - weeks_after_birth_to_start_medication (INT)

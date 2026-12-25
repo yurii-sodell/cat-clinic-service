@@ -3,7 +3,6 @@ package be.kdg.pro3.catclinic.presistence;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import jakarta.transaction.Transactional;
-import org.springframework.boot.data.autoconfigure.web.DataWebProperties;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
@@ -47,6 +46,27 @@ public class JpaMedicationRepositroyAdapter implements MedicationRepository{
     }
 
     @Override
+    public List<Medication> getMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded, int size, int pageNumber){
+        BigDecimal priceFrom = minPrice == null ? BigDecimal.ZERO : minPrice;
+        BigDecimal priceTo = maxPrice == null ? BigDecimal.valueOf(Integer.MAX_VALUE) : maxPrice;
+        Pageable pageable = Pageable.ofSize(size).withPage(pageNumber);
+
+        return prescriptionNeeded == null
+                ? jpa.findByPriceBetweenOrderByTitleAsc(priceFrom, priceTo, pageable)
+                : jpa.findByPriceBetweenAndIsPrescriptionNeededOrderByTitleAsc(priceFrom, priceTo, prescriptionNeeded, pageable);
+    }
+
+    @Override
+    public int getTotalAmountOfMedicationsBySearchRequest(BigDecimal minPrice, BigDecimal maxPrice, Boolean prescriptionNeeded){
+        BigDecimal priceFrom = minPrice == null ? BigDecimal.ZERO : minPrice;
+        BigDecimal priceTo = maxPrice == null ? BigDecimal.valueOf(Integer.MAX_VALUE) : maxPrice;
+
+        return prescriptionNeeded == null
+                ? (int) jpa.countByPriceBetween(priceFrom, priceTo)
+                : (int) jpa.countByPriceBetweenAndIsPrescriptionNeeded(priceFrom, priceTo, prescriptionNeeded);
+    }
+
+    @Override
     public Optional<Medication> getMedicationByName(String name){
         return jpa.findByTitleIsIgnoreCase(name);
     }
@@ -62,19 +82,8 @@ public class JpaMedicationRepositroyAdapter implements MedicationRepository{
     }
 
     @Override
-    @Transactional
     public void deleteMedicationById(MedicationId id){
         jpa.deletePrescriptions(id);
         jpa.deleteById(id);
-    }
-
-    @Override
-    public List<Medication> getMedicationsPaged(int size, int pageNumber){
-        return jpa.findAll(Pageable.ofSize(size).withPage(pageNumber)).toList();
-    }
-
-    @Override
-    public int getTotalAmountOfMedications(){
-        return (int) jpa.count();
     }
 }

@@ -1,7 +1,11 @@
 package be.kdg.pro3.catclinic.presentation.web;
 
 import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Getter;
 import lombok.Setter;
 
