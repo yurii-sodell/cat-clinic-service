@@ -23,28 +23,28 @@
             </div>
 
             <div class="row g-3">
-                <div class="col-md-6">
-                    <label for="cats-name" class="form-label" th:text="#{cat-registration-form.name}">Cats name</label>
+                <label for="cats-name" class="col-lg-2 col-form-label" th:text="#{cat-registration-form.name}">Cats name</label>
+                <div class="col-lg-4">
                     <input id="cats-name" type="text" th:field="*{name}" class="form-control" required>
                 </div>
 
-                <div class="col-md-6">
-                    <label for="date-of-birth" class="form-label" th:text="#{cat-registration-form.dateofbirth}">Date of birth</label>
+                <label for="date-of-birth" class="col-lg-2 col-form-label" th:text="#{cat-registration-form.dateofbirth}">Date of birth</label>
+                <div class="col-lg-4">
                     <input id="date-of-birth" type="date" th:field="*{dateOfBirth}" class="form-control" required>
                 </div>
 
-                <div class="col-12">
-                    <label for="photo" class="form-label" th:text="#{cat-registration-form.photo}">Photo</label>
+                <label for="photo" class="col-lg-2 col-form-label" th:text="#{cat-registration-form.photo}">Photo</label>
+                <div class="col-lg-10">
                     <input id="photo" type="url" th:field="*{photo}" class="form-control" required>
                 </div>
 
-                <div class="col-12">
-                    <label for="weight-in-kilos" class="form-label">
-                        <span th:text="#{cat-registration-form.weight}">Weight in kilos</span>
-                        <span class="badge bg-soft-yellow text-indigo-dark fs-6 rounded-pill ms-2">
-                            <output id="weight-output" th:text="*{weightInKilos}">0</output> kg
-                        </span>
-                    </label>
+                <label for="weight-in-kilos" class="col-lg-2 col-form-label">
+                    <span th:text="#{cat-registration-form.weight}">Weight in kilos</span>
+                    <span class="badge bg-soft-yellow text-indigo-dark fs-6 rounded-pill ms-2">
+                        <output id="weight-output" th:text="*{weightInKilos}">0</output> kg
+                    </span>
+                </label>
+                <div class="col-lg-10 align-self-center">
                     <input id="weight-in-kilos" type="range" min="0.1" max="30" step="0.1"
                            th:field="*{weightInKilos}" class="form-range" required>
                 </div>

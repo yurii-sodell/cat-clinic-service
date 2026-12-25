@@ -14,7 +14,7 @@
         <div class="card mb-2">
             <div class="card-header">
                 <img th:if="*{photoOfOwnersIdCard != null}"
-                     th:text="*{photoOfOwnersIdCard}"
+                     th:src="@{'/images/owners/' + *{photoOfOwnersIdCard}}"
                      th:alt="#{owner-page.idcard}"
                      class="img-fluid rounded-3 shadow-sm"
                      width="200">
