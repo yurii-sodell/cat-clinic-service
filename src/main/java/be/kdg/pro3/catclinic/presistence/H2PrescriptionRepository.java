@@ -61,20 +61,15 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
 
     @Override
     public void assignPrescription(MedicationId medicationId, CatId catId){
-        int updatedRows = client.sql("""
-                        UPDATE prescriptions
-                        SET quantity = quantity + 1
-                        WHERE cat_id = :cat_id AND medication_id = :medication_id
+        client.sql("""
+                        MERGE INTO prescriptions p
+                        USING (SELECT CAST(:cat_id AS UUID) AS cat_id, CAST(:medication_id AS UUID) AS medication_id) s
+                        ON p.cat_id = s.cat_id AND p.medication_id = s.medication_id
+                        WHEN MATCHED THEN UPDATE SET quantity = p.quantity + 1
+                        WHEN NOT MATCHED THEN INSERT (cat_id, medication_id, quantity) VALUES (s.cat_id, s.medication_id, 1)
                         """)
                 .param("cat_id", catId.id())
                 .param("medication_id", medicationId.id())
                 .update();
-
-        if(updatedRows == 0){
-            client.sql("INSERT INTO prescriptions (cat_id, medication_id, quantity) VALUES (:cat_id, :medication_id, 1)")
-                    .param("cat_id", catId.id())
-                    .param("medication_id", medicationId.id())
-                    .update();
-        }
     }
 }

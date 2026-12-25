@@ -82,7 +82,6 @@ public class JpaMedicationRepositroyAdapter implements MedicationRepository{
     }
 
     @Override
-    @Transactional
     public void deleteMedicationById(MedicationId id){
         jpa.deletePrescriptions(id);
         jpa.deleteById(id);

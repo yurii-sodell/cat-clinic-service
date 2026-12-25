@@ -7,6 +7,7 @@ import be.kdg.pro3.catclinic.domain.Gender;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
@@ -74,6 +75,7 @@ public class H2CatRepository implements CatRepository{
     }
 
     @Override
+    @Transactional
     public void saveCats(List<Cat> cats){
         cats.forEach(this::save);
     }
@@ -210,6 +212,13 @@ public class H2CatRepository implements CatRepository{
     public void deleteCatWithAllPrescriptions(CatId catId){
         client.sql("DELETE FROM CATS WHERE CAT_ID = :cat_id")
                 .param("cat_id", catId.id())
+                .update();
+    }
+
+    @Override
+    public void deleteCatsByOwnerId(CatOwnerId ownerId){
+        client.sql("DELETE FROM cats WHERE belonging_owner_id = :owner_id")
+                .param("owner_id", ownerId.id())
                 .update();
     }
 }

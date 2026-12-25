@@ -26,8 +26,9 @@ public class MedicationRegistrationForm{
     @Digits(integer = 10, fraction = 2, message = "Invalid price format")
     private BigDecimal price;
 
+    @NotNull(message = "Weeks after birth cannot be empty")
     @PositiveOrZero(message = "Weeks after birth cannot be negative")
-    private int weeksAfterBirthToStartMedication;
+    private Integer weeksAfterBirthToStartMedication;
 
     @NotNull(message = "Market release date cannot be empty")
     @PastOrPresent(message = "Market release date cannot be in the future")

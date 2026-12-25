@@ -13,6 +13,7 @@ import java.util.List;
 public interface SpringDataCatRepository extends JpaRepository<Cat, CatId>{
     List<Cat> findByName(String name);
     List<Cat> findByOwnerId(CatOwnerId id);
+    void deleteByOwnerId(CatOwnerId id);
     List<Cat> findByNameContainingIgnoreCaseAndDateOfBirthBetweenAndWeightInKilosBetween(String name, LocalDate start, LocalDate end, Double min, Double max);
 
     @Query("select c from Cat c join c.medicationsThatWasAssignedToCat m where key(m).medicationId = :medicationId")

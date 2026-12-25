@@ -86,4 +86,9 @@ public class InMemoryCatRepository implements CatRepository{
         getCatById(catId).ifPresent(cats::remove);
     }
 
+    @Override
+    public void deleteCatsByOwnerId(CatOwnerId ownerId){
+        cats.removeIf(cat -> cat.getOwnerId().equals(ownerId));
+    }
+
 }

@@ -3,6 +3,7 @@ package be.kdg.pro3.catclinic.presistence;
 import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
+import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -55,6 +56,7 @@ public class H2MedicationRepository implements MedicationRepository{
     }
 
     @Override
+    @Transactional
     public void saveMedications(List<Medication> medications){
         medications.forEach(this::save);
     }
