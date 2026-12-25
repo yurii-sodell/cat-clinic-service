@@ -3,7 +3,7 @@
 <head>
     <th:block th:replace="~{components/general-imports :: head-common(#{error.title})}"/>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <header>
     <div th:replace="~{components/navigation :: navigation}"></div>
 </header>
@@ -14,5 +14,7 @@
         <p th:if="! ${#strings.isEmpty(errorMessage)}" th:text="${errorMessage}"></p>
     </section>
 </main>
+
+<div th:replace="~{components/footer :: footer}"></div>
 </body>
 </html>
