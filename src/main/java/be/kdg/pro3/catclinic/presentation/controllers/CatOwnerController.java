@@ -46,7 +46,6 @@ public class CatOwnerController{
         try{
             model.addAttribute("ownerOnPage", ownerService.getCatOwnerById(ownerId));
             model.addAttribute("catsOfOwnerOnPage", catService.getCatsForOwner(ownerId));
-            model.addAttribute("cats", catService.getCatsForOwner(ownerId));
         }catch (OwnerNotFoundException e) {
             log.error(e.getMessage());
             model.addAttribute("errorMessage", e.getMessage());

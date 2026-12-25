@@ -43,7 +43,7 @@ public class H2CatRepository implements CatRepository{
     private final RowMapper<Medication> medicationRowMapper = (rs, rowNum) -> new Medication(
             rs.getString("title"),
             rs.getBigDecimal("price"),
-            new MedicationId(rs.getObject("product_id", UUID.class)),
+            new MedicationId(rs.getObject("medication_id", UUID.class)),
             rs.getInt("weeks_after_birth_to_start_medication"),
             rs.getObject("market_release_date", LocalDate.class),
             MedicationType.valueOf(rs.getString("medication_type")),
@@ -183,7 +183,7 @@ public class H2CatRepository implements CatRepository{
                            p.quantity,
                            m.title,
                            m.price,
-                           m.product_id,
+                           m.medication_id,
                            m.weeks_after_birth_to_start_medication,
                            m.market_release_date,
                            m.medication_type,
@@ -191,7 +191,7 @@ public class H2CatRepository implements CatRepository{
                            m.can_be_gifted_on_cats_birthday,
                            m.photo
                     FROM prescriptions p
-                    JOIN medications m ON m.product_id = p.medication_id
+                    JOIN medications m ON m.medication_id = p.medication_id
                     WHERE p.cat_id IN (:cat_ids)
                     """)
                 .param("cat_ids", catsById.keySet().stream().map(CatId::id).toList())

@@ -24,7 +24,7 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
             new Medication(
                     rs.getString("title"),
                     rs.getBigDecimal("price"),
-                    new MedicationId(rs.getObject("product_id", UUID.class)),
+                    new MedicationId(rs.getObject("medication_id", UUID.class)),
                     rs.getInt("weeks_after_birth_to_start_medication"),
                     rs.getObject("market_release_date", LocalDate.class),
                     MedicationType.valueOf(rs.getString("medication_type")),
@@ -44,7 +44,7 @@ public class H2PrescriptionRepository implements PrescriptionsRepository{
         return client.sql("""
                         SELECT m.*, p.quantity
                         FROM prescriptions p
-                        JOIN medications m ON m.product_id = p.medication_id
+                        JOIN medications m ON m.medication_id = p.medication_id
                         WHERE p.cat_id = :cat_id
                         """)
                 .param("cat_id", catId.id())
