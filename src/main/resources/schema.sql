@@ -91,7 +91,7 @@ CREATE TABLE vaccines
 (
     medication_id UUID
         CONSTRAINT pk_vaccines PRIMARY KEY
-        constraint fk_vaccines REFERENCES medications(medication_id),
+        constraint fk_vaccines REFERENCES medications(medication_id) ON DELETE CASCADE,
     activation_window NUMERIC
         constraint nn_activation_window
         NOT NULL,

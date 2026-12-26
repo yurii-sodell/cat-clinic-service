@@ -1,5 +1,28 @@
 # CatClinic
 
+Author: Sodel Yurii
+
+Start url: http://localhost:8081
+
+## Domain
+
+A small clinic app for cats, their owners and medications.
+
+- **Cat owner** - name, phone, living space, number of kids, registration date, whether they smoke at home, preferred language and a photo of their ID card.
+- **Cat** - name, date of birth, gender, weight, number of visits, hospitalization status and a photo. Every cat belongs to one owner.
+- **Medication** - title, price, type (pills, ointment, drops, syrup, powder, injection), release date, from which age (weeks) it can be given, whether it needs a prescription and whether it can be a birthday gift.
+- **Vaccine** - a special kind of medication with an activation window and a description.
+
+Relations:
+
+```
+cat_owner 1 - * cat
+cat       * - * medication   (prescriptions, with quantity)
+vaccine   is a medication    (own table, same id)
+```
+
+Deleting an owner also deletes their cats, deleting a cat or a medication also deletes its prescriptions.
+
 ## Prod (PostgreSQL)
 
 Use `cat_clinic` as a name of database, set your password and user in `src/main/resources/.env`:
