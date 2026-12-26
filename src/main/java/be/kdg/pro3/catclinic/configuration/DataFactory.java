@@ -9,6 +9,7 @@ import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.domain.MedicationType;
 import be.kdg.pro3.catclinic.domain.PreferredCommunicationLanguage;
+import be.kdg.pro3.catclinic.domain.Vaccine;
 import be.kdg.pro3.catclinic.presistence.CatOwnerRepository;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
@@ -176,8 +177,21 @@ public class DataFactory{
                 number, date, type, flag1, flag2, image);
     }
 
+    private static Vaccine vaccine(String name, String price, int number, LocalDate date,
+                                         MedicationType type, boolean flag1, boolean flag2, String image, int activationWindow,String description) {
+        return new Vaccine(name, new BigDecimal(price), MedicationId.random(),
+                number, date, type, flag1, flag2, image, activationWindow, description);
+    }
+
     private static List<Medication> extraMedications() {
         return List.of(
+                // VACCINES
+                vaccine("AV-Purevax RCP", "38.50", 8, LocalDate.of(2009, 5, 18),
+                        MedicationType.INJECTION, true, false, "purevaxrcp.jpg",
+                        21, "Against cat flu and panleukopenia"),
+                vaccine("AV-Nobivac Rabies", "29.90", 12, LocalDate.of(2004, 9, 7),
+                        MedicationType.INJECTION, true, false, "nobivacrabies.jpg",
+                        14, "Against rabies"),
                 // PILLS
                 medication("Clavamox", "12.40", 8, LocalDate.of(2001, 3, 12),
                         MedicationType.PILLS, true, false, "clavamox.jpg"),
@@ -284,6 +298,7 @@ public class DataFactory{
                 medication("Royal Canin Renal", "32.40", 0, LocalDate.of(2018, 6, 4),
                         MedicationType.POWDER, false, true, "royalcaninrenal.jpg")
         );
+
     }
 
 }

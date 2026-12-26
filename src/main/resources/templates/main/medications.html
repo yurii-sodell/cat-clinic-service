@@ -93,6 +93,8 @@
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.tabletitle}">Title</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.tableprice}">Price</th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4 text-end" th:text="#{medications.tabletype}">Type</th>
+                <th class="bg-indigo text-neutral fs-5 py-3 px-4" th:text="#{medications.isvaccinetitle}">Is vaccine?
+                </th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4"></th>
                 <th class="bg-indigo text-neutral fs-5 py-3 px-4"></th>
             </tr>
@@ -105,17 +107,28 @@
                     <span class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill"
                           th:text="#{'medicationTypeEnum.' + ${medication.medicationType.displayName}}">type</span>
                 </td>
+                <td class="py-3 px-4 text-center">
+                    <span th:if="${medication instanceof T(be.kdg.pro3.catclinic.domain.Vaccine)}"
+                          class="badge bg-soft-yellow text-indigo-dark fs-6 px-3 py-2 rounded-pill"
+                          th:text="#{medications.isvaccineyes}">Yes</span>
+
+                    <span th:if="${!(medication instanceof T(be.kdg.pro3.catclinic.domain.Vaccine))}"
+                          class="badge bg-milk-dark text-indigo-dark fs-6 px-3 py-2 rounded-pill"
+                          th:text="#{medications.isvaccineno}">No</span>
+                </td>
                 <td class="py-3 px-4 text-end">
 
                     <form th:action="@{/medications/{id}(id=${medication.medicationId})}" th:method="delete">
                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-3"
-                                th:text="#{medications.delete}">Delete</button>
+                                th:text="#{medications.delete}">Delete
+                        </button>
                     </form>
                 </td>
                 <td class="py-3 px-4 text-end">
                     <form th:action="@{/medications/{id}(id=${medication.medicationId})}" th:method="get">
                         <button type="submit" class="btn btn-sm btn-outline-primary rounded-3"
-                                th:text="#{medications.view}">View</button>
+                                th:text="#{medications.view}">View
+                        </button>
                     </form>
                 </td>
             </tr>

@@ -29,6 +29,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
         log.debug("Getting all prescriptions for cat {}", catId);
         Cat cat = catRepository.getCatById(catId)

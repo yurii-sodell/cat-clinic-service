@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS prescriptions CASCADE;
 DROP TABLE IF EXISTS medications CASCADE;
+DROP TABLE IF EXISTS VACCINES CASCADE;
 DROP TABLE IF EXISTS cat_owners CASCADE;
 DROP TABLE IF EXISTS cats CASCADE;
 
@@ -84,6 +85,17 @@ CREATE TABLE cats
     belonging_owner_id UUID
         CONSTRAINT nn_belonging_owner_id NOT NULL
         CONSTRAINT fk_cats_cat_owners REFERENCES cat_owners (owner_id) ON DELETE CASCADE
+);
+
+CREATE TABLE vaccines
+(
+    medication_id UUID
+        CONSTRAINT pk_vaccines PRIMARY KEY
+        constraint fk_vaccines REFERENCES medications(medication_id),
+    activation_window NUMERIC
+        constraint nn_activation_window
+        NOT NULL,
+    description VARCHAR(500)
 );
 
 CREATE TABLE prescriptions
