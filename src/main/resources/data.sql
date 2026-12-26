@@ -17,7 +17,13 @@ VALUES ('d0000000-0000-0000-0000-000000000001', 'Amoxicillin',       2.50,  4, D
        ('d0000000-0000-0000-0000-000000000005', 'Vitamin Cat Treats', 9.99, 0, DATE '2019-04-05', 'POWDER',    FALSE, TRUE,  'vitamintreats.jpg'),
        ('d0000000-0000-0000-0000-000000000006', 'Panacur',           15.30, 5, DATE '2016-08-12', 'PILLS',     TRUE,  FALSE, 'panacur.jpg'),
        ('d0000000-0000-0000-0000-000000000007', 'Convenia',          45.00, 3, DATE '2013-11-02', 'INJECTION', TRUE,  FALSE, 'convenia.jpg'),
-       ('d0000000-0000-0000-0000-000000000008', 'Hill''s z/d Diet',  21.40, 0, DATE '2020-02-17', 'POWDER',    FALSE, TRUE,  'hillszd.jpg');
+       ('d0000000-0000-0000-0000-000000000008', 'Hill''s z/d Diet',  21.40, 0, DATE '2020-02-17', 'POWDER',    FALSE, TRUE,  'hillszd.jpg'),
+       ('d0000000-0000-0000-0000-000000000009', 'AV-Purevax RCP',    38.50, 8, DATE '2009-05-18', 'INJECTION', TRUE,  FALSE, 'purevaxrcp.jpg'),
+       ('d0000000-0000-0000-0000-000000000010', 'AV-Nobivac Rabies', 29.90, 12, DATE '2004-09-07', 'INJECTION', TRUE, FALSE, 'nobivacrabies.jpg');
+
+INSERT INTO vaccines (medication_id, activation_window, description)
+VALUES ('d0000000-0000-0000-0000-000000000009', 21, 'Against cat flu and panleukopenia'),
+       ('d0000000-0000-0000-0000-000000000010', 14, 'Against rabies');
 
 INSERT INTO cats (cat_id, name, date_of_birth, gender, weight_in_kilos, visits,
                   is_hospitalized, photo, belonging_owner_id)
