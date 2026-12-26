@@ -19,6 +19,7 @@ public class GlobalExceptionHandler{
     public String handleNotFound(RuntimeException e, Model model){
         log.warn("Not found: {}", e.getMessage());
         model.addAttribute("errorMessage", e.getMessage());
+        model.addAttribute("errorCode", HttpStatus.NOT_FOUND.value());
         return "error";
     }
 }

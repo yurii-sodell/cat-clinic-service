@@ -12,6 +12,7 @@
         <h1 th:text="#{error.heading}">Oops!</h1>
         <p th:text="#{error.text}">If you got there, then something went wrong!</p>
         <p th:if="! ${#strings.isEmpty(errorMessage)}" th:text="#{__${errorMessage}__}"></p>
+        <p th:if="! ${#strings.isEmpty(errorCode)}" th:text="${errorCode}"></p>
     </section>
 </main>
 
