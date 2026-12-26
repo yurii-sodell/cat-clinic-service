@@ -7,11 +7,11 @@
 <header>
     <div th:replace="~{components/navigation :: navigation}"></div>
 </header>
-<main>
+<main class="container flex-grow-1 py-5">
     <section>
         <h1 th:text="#{error.heading}">Oops!</h1>
         <p th:text="#{error.text}">If you got there, then something went wrong!</p>
-        <p th:if="! ${#strings.isEmpty(errorMessage)}" th:text="${errorMessage}"></p>
+        <p th:if="! ${#strings.isEmpty(errorMessage)}" th:text="#{__${errorMessage}__}"></p>
     </section>
 </main>
 
