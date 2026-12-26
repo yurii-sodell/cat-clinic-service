@@ -60,14 +60,14 @@
 
         <div class="card border-0 shadow rounded-4 overflow-hidden mt-4"
              th:if="${medication instanceof T(be.kdg.pro3.catclinic.domain.Vaccine)}">
-            <div class="card-header text-center bg-indigo rounded-top-4 fs-2 text-neutral"> Vaccine Details (NON TRANSATED)</div>
+            <div class="card-header text-center bg-indigo rounded-top-4 fs-2 text-neutral" th:text="#{medication-page.vaccinedetails}">Vaccine details</div>
             <div class="card-body">
                     <dl class="row mb-0">
-                        <dd class="col-sm-6">Activation window</dd>
-                        <dt class="col-sm-6 text-center" th:text="*{activationWindow}"></dt>
+                        <dt class="col-sm-6" th:text="#{medication-page.activationwindow}">Activation window</dt>
+                        <dd class="col-sm-6 text-center" th:text="*{activationWindow}"></dd>
 
-                        <dd class="col-sm-6">Description</dd>
-                        <dt class="col-sm-6 text-center" th:text="*{description}"></dt>
+                        <dt class="col-sm-6" th:text="#{medication-page.description}">Description</dt>
+                        <dd class="col-sm-6 text-center" th:text="*{description}"></dd>
                     </dl>
             </div>
         </div>
