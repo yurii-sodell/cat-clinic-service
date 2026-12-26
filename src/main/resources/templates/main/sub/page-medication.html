@@ -20,7 +20,8 @@
             <div class="card-body p-4">
                 <div class="row g-4">
                     <div th:if="*{photo != null and !photo.isBlank()}" class="col-md-4">
-                        <img th:src="@{'/images/medications/' + *{photo}}" th:alt="*{title}" class="img-fluid rounded-4">
+                        <img th:src="@{'/images/medications/' + *{photo}}" th:alt="*{title}"
+                             class="img-fluid rounded-4">
                     </div>
 
                     <div class="col">
@@ -28,13 +29,18 @@
                             <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.price}">Price</dt>
                             <dd class="col-sm-6" th:text="*{price} + ' €'">0</dd>
 
-                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.releasedate}">Release date</dt>
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.releasedate}">Release
+                                date
+                            </dt>
                             <dd class="col-sm-6" th:text="*{marketReleaseDate}">date</dd>
 
-                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.weeks}">Start after weeks</dt>
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.weeks}">Start after weeks
+                            </dt>
                             <dd class="col-sm-6" th:text="*{weeksAfterBirthToStartMedication}">0</dd>
 
-                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.prescription}">Prescription</dt>
+                            <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.prescription}">
+                                Prescription
+                            </dt>
                             <dd class="col-sm-6">
                                 <span class="badge rounded-pill px-3 py-2"
                                       th:classappend="*{prescriptionNeeded} ? 'bg-soft-yellow text-indigo-dark' : 'bg-deep-green text-neutral'"
@@ -43,17 +49,29 @@
 
                             <dt class="col-sm-6 text-indigo-dark" th:text="#{medication-page.gift}">Birthday gift</dt>
                             <dd class="col-sm-6 mb-0"
-                                th:text="*{canBeGiftedOnCatsBirthday} ? #{medication-page.yes} : #{medication-page.no}">yes</dd>
+                                th:text="*{canBeGiftedOnCatsBirthday} ? #{medication-page.yes} : #{medication-page.no}">
+                                yes
+                            </dd>
                         </dl>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="card-footer bg-milk border-0 text-end p-4">
-                <a th:href="@{/medications}" th:text="#{medication-page.back}"
-                   class="btn bg-soft-yellow text-indigo-dark fw-bold px-4 rounded-3 shadow-sm">Back</a>
+        <div class="card border-0 shadow rounded-4 overflow-hidden mt-4"
+             th:if="${medication instanceof T(be.kdg.pro3.catclinic.domain.Vaccine)}">
+            <div class="card-header text-center bg-indigo rounded-top-4 fs-2 text-neutral" th:text="#{medication-page.vaccinedetails}">Vaccine details</div>
+            <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-6" th:text="#{medication-page.activationwindow}">Activation window</dt>
+                        <dd class="col-sm-6 text-center" th:text="*{activationWindow}"></dd>
+
+                        <dt class="col-sm-6" th:text="#{medication-page.description}">Description</dt>
+                        <dd class="col-sm-6 text-center" th:text="*{description}"></dd>
+                    </dl>
             </div>
         </div>
+
     </div>
 </main>
 

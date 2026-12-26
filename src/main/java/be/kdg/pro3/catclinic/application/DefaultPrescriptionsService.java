@@ -9,14 +9,14 @@ import be.kdg.pro3.catclinic.domain.Medication;
 import be.kdg.pro3.catclinic.domain.MedicationId;
 import be.kdg.pro3.catclinic.presistence.CatRepository;
 import be.kdg.pro3.catclinic.presistence.MedicationRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Profile({"list", "jpa"})
+@Profile({"list", "jpa", "em"})
 @Service
 @Slf4j
 public class DefaultPrescriptionsService implements PrescriptionService{
@@ -29,6 +29,7 @@ public class DefaultPrescriptionsService implements PrescriptionService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public GroupedPrescriptionResponseEntity getAllPrescriptionsFor(CatId catId){
         log.debug("Getting all prescriptions for cat {}", catId);
         Cat cat = catRepository.getCatById(catId)
